@@ -2,6 +2,11 @@ name = "lunaneleholdings-website"
 main = "worker.js"
 compatibility_date = "2026-11-11"
 
+# Security protocol (Dec 2026): serve only on lunaneleholdings.com / www (custom domains), never on a
+# public workers.dev or preview URL, which would bypass the zone's WAF, rate limits and bot rules.
+workers_dev = false
+preview_urls = false
+
 # Serves everything in ./public (index.html, logo, sitemap) as the website.
 # Requests that don't match a file fall through to worker.js (API routes).
 [assets]
