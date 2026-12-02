@@ -1,0 +1,29 @@
+name: Site checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: JavaScript syntax
+        run: for f in worker.js admin.js public/app.js; do node --check "$f"; done
+      - name: Sitemap and manifest are valid
+        run: |
+          python3 -c "import xml.dom.minidom as m; m.parse('public/sitemap.xml')"
+          python3 -c "import json; json.load(open('public/site.webmanifest'))"
+      - name: Worker builds with all bindings
+        run: npx -y wrangler@4 deploy --dry-run --outdir "$RUNNER_TEMP/out"
