@@ -44,7 +44,7 @@ async function notify(env, e) {
 // Worker. Serving them here keeps visitors on lunaneleholdings.com, which is the
 // address on the flyer and QR code. The gateway sees the original URL, so links it
 // builds (such as emailed report links) also use lunaneleholdings.com.
-const GATEWAY_ORIGIN = "https://lunanele-gateway.limekayawelile.workers.dev";
+const GATEWAY_ORIGIN = "https://tech.lunaneleholdings.com";
 const GATEWAY_PATHS = new Set(["/security", "/quote", "/pricing", "/privacy", "/terms"]);
 
 function isGatewayPath(pathname) {
