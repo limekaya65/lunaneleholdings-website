@@ -1,0 +1,30 @@
+name: Enterprise checks
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  platform:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+      - name: Syntax and platform tests
+        run: |
+          find enterprise -name '*.mjs' -print0 | xargs -0 -n1 node --check
+          bash -n enterprise/ops/backup.sh
+          node --test enterprise/test/*.test.mjs
+      - name: Apply enterprise migration to disposable local D1
+        run: npx --yes wrangler@4.170.0 d1 migrations apply lunanele-enterprise-local --config enterprise/wrangler.toml --local --persist-to "$RUNNER_TEMP/lunanele-d1"
+      - name: Bundle enterprise Worker without deployment
+        run: npx --yes wrangler@4.170.0 deploy --config enterprise/wrangler.toml --dry-run --outdir "$RUNNER_TEMP/lunanele-worker"
