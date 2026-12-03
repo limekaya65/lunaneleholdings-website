@@ -5,18 +5,19 @@ if (!["staging", "production"].includes(target) || !manifest) {
   throw new Error("Usage: node enterprise/ops/config.mjs staging|production /private/manifest.json");
 }
 const config = JSON.parse(readFileSync(manifest, "utf8"));
-const entries = [config.staging, config.production];
+const entries = [["staging", config.staging]];
+if (config.production !== undefined || target === "production") entries.push(["production", config.production]);
 if (!/^[a-z0-9][a-z0-9-]{1,30}$/.test(config.entity ?? "") ||
     !["standard", "restricted-fx"].includes(config.profile) ||
-    entries.some(entry => !entry || typeof entry !== "object")) throw new Error("Invalid entity manifest");
+    (/(^|-)fx(-|$)/.test(config.entity) && config.profile !== "restricted-fx") ||
+    entries.some(([, entry]) => !entry || typeof entry !== "object")) throw new Error("Invalid entity manifest");
 
 const legacyIds = new Set([
   "734b24ca-0af8-4339-b01e-f0baa92e9a83",
   "6e0459e1-58c1-4045-ad4a-b1bf98474ce6",
   "00000000-0000-0000-0000-000000000001",
 ]);
-for (const [index, item] of entries.entries()) {
-  const stage = index === 0 ? "staging" : "production";
+for (const [stage, item] of entries) {
   if (!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(item.databaseId ?? "") ||
       legacyIds.has(item.databaseId) ||
       item.databaseName !== "lunanele-enterprise-" + config.entity + "-" + stage ||
@@ -28,10 +29,14 @@ for (const [index, item] of entries.entries()) {
     throw new Error("Invalid deployment entry or legacy binding");
   }
 }
-for (const key of ["databaseId", "databaseName", "hostname", "audience", "rateNamespace"]) {
-  if (entries[0][key] === entries[1][key]) throw new Error("Environment resources must differ: " + key);
+if (config.production) {
+  for (const key of ["databaseId", "databaseName", "hostname", "audience", "rateNamespace"]) {
+    if (config.staging[key] === config.production[key]) throw new Error("Environment resources must differ: " + key);
+  }
+  if (config.staging.ollama && config.staging.ollama === config.production.ollama) {
+    throw new Error("Separate Ollama gateway bindings required");
+  }
 }
-if (entries[0].ollama && entries[0].ollama === entries[1].ollama) throw new Error("Separate Ollama gateway bindings required");
 const item = config[target];
 console.log(JSON.stringify({
   name: "lunanele-enterprise-" + config.entity + "-" + target,
