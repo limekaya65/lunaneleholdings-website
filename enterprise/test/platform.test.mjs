@@ -135,7 +135,11 @@ test("Access verifies signed identity and rejects forged, expired, wrong audienc
     publicExponent: new Uint8Array([1, 0, 1]),
   }, true, ["sign", "verify"]);
   const publicKey = await crypto.subtle.exportKey("jwk", pair.publicKey);
-  const keys = async () => Response.json({ keys: [{ ...publicKey, kid: "test" }] });
+  const keys = async (url, options) => {
+    assert.equal(url, env.ACCESS_ISSUER + "/cdn-cgi/access/certs");
+    assert.equal(options.redirect, "manual");
+    return Response.json({ keys: [{ ...publicKey, kid: "test" }] });
+  };
   const encode = value => Buffer.from(JSON.stringify(value)).toString("base64url");
   const now = Math.floor(Date.now() / 1000);
   const claims = { sub: "test-subject", email: "staff@example.test", iss: env.ACCESS_ISSUER,

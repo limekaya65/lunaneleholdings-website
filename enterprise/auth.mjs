@@ -25,7 +25,7 @@ export async function subjectFor(request, env, fetchKeys = fetch) {
         typeof claims.email !== "string" || !claims.email) return null;
 
     const response = await fetchKeys(env.ACCESS_ISSUER + "/cdn-cgi/access/certs", {
-      redirect: "error", signal: AbortSignal.timeout(4500),
+      redirect: "manual", signal: AbortSignal.timeout(4500),
     });
     if (!response.ok) return null;
     const { keys } = await response.json();

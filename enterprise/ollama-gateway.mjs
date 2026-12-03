@@ -15,7 +15,7 @@ export default {
     }
     const response = await fetch(env.OLLAMA_ACCESS_ORIGIN + "/api/generate", {
       method: "POST",
-      redirect: "error",
+      redirect: "manual",
       signal: AbortSignal.timeout(8000),
       headers: {
         "Content-Type": "application/json",
