@@ -1,0 +1,106 @@
+{
+  "www": {
+    "path": "/",
+    "restricted": false
+  },
+  "tech": {
+    "path": null,
+    "restricted": false
+  },
+  "office": {
+    "path": "/leadership/",
+    "restricted": false
+  },
+  "relations": {
+    "path": "/contact/",
+    "restricted": false
+  },
+  "contact": {
+    "path": "/contact/",
+    "restricted": false
+  },
+  "communications": {
+    "path": "/communications/",
+    "restricted": false
+  },
+  "media": {
+    "path": "/media/",
+    "restricted": false
+  },
+  "partnerships": {
+    "path": "/partnerships/",
+    "restricted": false
+  },
+  "stakeholders": {
+    "path": "/stakeholders/",
+    "restricted": false
+  },
+  "careers": {
+    "path": "/careers/",
+    "restricted": false
+  },
+  "governance": {
+    "path": "/governance/",
+    "restricted": false
+  },
+  "compliance": {
+    "path": "/compliance/",
+    "restricted": false
+  },
+  "privacy": {
+    "path": "/privacy-centre/",
+    "restricted": false
+  },
+  "report": {
+    "path": "/report/",
+    "restricted": false
+  },
+  "procurement": {
+    "path": "/procurement/",
+    "restricted": false
+  },
+  "support": {
+    "path": "/support/",
+    "restricted": false
+  },
+  "products": {
+    "path": "/products/",
+    "restricted": false
+  },
+  "status": {
+    "path": "/status/",
+    "restricted": false
+  },
+  "agriculture": {
+    "path": "/agriculture/",
+    "restricted": false
+  },
+  "infrastructure": {
+    "path": "/infrastructure/",
+    "restricted": false
+  },
+  "technology": {
+    "path": "/technology/",
+    "restricted": false
+  },
+  "capital": {
+    "path": "/capital/",
+    "restricted": false
+  },
+  "fx": {
+    "path": "/fx-trading/",
+    "restricted": false
+  },
+  "mail": {
+    "path": null,
+    "restricted": true
+  },
+  "identity": {
+    "path": "/admin",
+    "restricted": true
+  },
+  "audit": {
+    "path": "/admin",
+    "restricted": true
+  }
+}

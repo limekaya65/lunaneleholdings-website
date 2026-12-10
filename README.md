@@ -4,9 +4,15 @@ Website and admin backend for Lunanele Holdings Pty Ltd, served by one Cloudflar
 
 ## What's in here
 
-- `public/` — the public website (index.html, app.js, logo, security headers, sitemap)
+- `site/` — page generator (plain Node, no packages). `node site/build.mjs` writes the pages into `public/`
+  - `site/data.mjs` — company facts, subsidiaries, products, email directory, subdomains
+- `public/` — the generated website (61 pages), stylesheet, app.js, logo, security headers, sitemap
 - `worker.js` — public API and routing
-  - `POST /api/enquiry` — saves an enquiry and emails it to relations@lunaneleholdings.com
+  - `POST /api/enquiry` — saves an enquiry, returns a reference and emails it to relations@lunaneleholdings.com
+  - `GET /api/status` — public component health for /status/
+  - Institutional subdomains, old-address redirects and real 404 pages
+- `tests/` — link/metadata checks and Worker unit tests (run in CI)
+- `docs/OPERATIONS.md` — adding logos, switching on subdomains and email addresses, rollback
 - `admin.js` — the admin backend at **/admin**
   - Sign in with email + password (PBKDF2-hashed, stored in D1); 12-hour sessions
   - Lock-out after 5 failed sign-ins in 15 minutes

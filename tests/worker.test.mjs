@@ -1,0 +1,155 @@
+// Unit tests for worker.js routing and enquiry rules. Plain Node (node --test), no dependencies.
+// worker.js imports JSON the way Wrangler bundles it, so the test loads a copy with an import attribute.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, writeFileSync, mkdtempSync, copyFileSync, mkdirSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, dirname } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const dir = mkdtempSync(join(tmpdir(), "lh-worker-"));
+mkdirSync(join(dir, "site"));
+copyFileSync(join(root, "admin.js"), join(dir, "admin.js"));
+copyFileSync(join(root, "site/subdomains.json"), join(dir, "site/subdomains.json"));
+writeFileSync(join(dir, "worker.mjs"), readFileSync(join(root, "worker.js"), "utf8")
+  .replace('from "./site/subdomains.json";', 'from "./site/subdomains.json" with { type: "json" };'));
+writeFileSync(join(dir, "package.json"), '{"type":"module"}');
+const W = await import(pathToFileURL(join(dir, "worker.mjs")));
+const worker = W.default;
+const SUBS = JSON.parse(readFileSync(join(root, "site/subdomains.json"), "utf8"));
+
+const u = (s) => new URL(s);
+
+test("apex, www and tech hostnames are not rerouted", () => {
+  for (const h of ["https://lunaneleholdings.com/", "https://www.lunaneleholdings.com/", "https://tech.lunaneleholdings.com/products"])
+    assert.equal(W.routeHost(u(h)), null);
+  assert.equal(W.routeHost(u("https://example.com/")), null);
+  assert.equal(W.routeHost(u("https://evil-lunaneleholdings.com/")), null);
+});
+
+test("public subdomains redirect permanently to one canonical page on the main domain", () => {
+  const [sub, r] = Object.entries(SUBS).find(([k, v]) => !v.restricted && v.path && k !== "www" && k !== "tech");
+  const res = W.routeHost(u(`https://${sub}.lunaneleholdings.com/`));
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get("Location"), "https://lunaneleholdings.com" + r.path);
+  assert.match(res.headers.get("X-Robots-Tag"), /noindex/);
+});
+
+test("restricted subdomains never serve content", () => {
+  for (const [sub, r] of Object.entries(SUBS).filter(([, v]) => v.restricted)) {
+    const res = W.routeHost(u(`https://${sub}.lunaneleholdings.com/anything?x=1`));
+    assert.ok(res, sub);
+    if (r.path) { assert.equal(res.status, 302); assert.equal(res.headers.get("Location"), "https://lunaneleholdings.com" + r.path); }
+    else assert.equal(res.status, 404);
+  }
+});
+
+test("redirect table targets are canonical paths", () => {
+  for (const [from, to] of Object.entries(W.REDIRECTS)) {
+    assert.ok(from.startsWith("/") && to.startsWith("/") && to.endsWith("/"), from);
+    assert.notEqual(from, to);
+  }
+  assert.equal(W.REDIRECTS["/financial/"], "/capital/");
+});
+
+test("gateway paths are preserved", () => {
+  for (const p of ["/security", "/security/", "/security/scan", "/quote", "/pricing", "/privacy", "/terms", "/app", "/app/login"])
+    assert.ok(W.isGatewayPath(p), p);
+  for (const p of ["/", "/products/", "/privacy-centre/", "/report/security/", "/apple"])
+    assert.ok(!W.isGatewayPath(p), p);
+});
+
+test("confidential topics are recognised and kept away from LunaCore", () => {
+  for (const t of ["Whistleblowing", "Data breach", "Bribery", "Protected disclosure"]) assert.ok(W.CONFIDENTIAL_TOPIC.test(t), t);
+  assert.ok(!W.CONFIDENTIAL_TOPIC.test("Procurement"));
+  for (const t of ["Careers", "Traineeships", "Privacy request", "Fraud report", "Security disclosure"]) assert.ok(W.LUNACORE_EXCLUDED.test(t), t);
+  assert.ok(!W.LUNACORE_EXCLUDED.test("Partnerships"));
+});
+
+test("plain() escapes HTML and clean() trims and limits", () => {
+  assert.equal(W.plain(`<a href="x">'&`), "&lt;a href=&quot;x&quot;&gt;&#39;&amp;");
+  assert.equal(W.clean("  abcdef ", 3), "abc");
+  assert.equal(W.clean(undefined, 5), "");
+});
+
+// --- request-level tests with stub bindings ---
+function env(over = {}) {
+  const calls = { db: [], emailer: 0 };
+  const db = {
+    prepare(sql) {
+      const st = { args: [], bind(...a) { st.args = a; return st; },
+        async first() { calls.db.push(sql); return /count/i.test(sql) ? { n: 0 } : { ok: 1 }; },
+        async run() { calls.db.push(sql); return { meta: { last_row_id: 42 } }; },
+        async all() { calls.db.push(sql); return { results: [] }; } };
+      return st;
+    },
+  };
+  return { calls, env: {
+    DB: db,
+    ASSETS: { fetch: async (req) => new URL(req.url).pathname === "/404.html" ? new Response("<h1>404</h1>", { status: 200 }) : new Response("asset", { status: 200 }) },
+    EMAILER: { fetch: async () => { calls.emailer++; return new Response("ok"); } },
+    GATEWAY: { fetch: async () => new Response("gateway") },
+    ...over } };
+}
+const ctx = { waitUntil() {}, passThroughOnException() {} };
+const post = (body, type = "application/json") => new Request("https://lunaneleholdings.com/api/enquiry", { method: "POST", headers: { "Content-Type": type, "CF-Connecting-IP": "203.0.113.9" }, body: typeof body === "string" ? body : JSON.stringify(body) });
+const good = { name: "Test Person", email: "test@example.com", topic: "Partnerships", message: "A real enquiry about partnerships.", consent: true, source: "/partnerships/" };
+
+test("unknown paths return a real 404, not the homepage", async () => {
+  const { env: e } = env();
+  const res = await worker.fetch(new Request("https://lunaneleholdings.com/no-such-page"), e, ctx);
+  assert.equal(res.status, 404);
+  assert.match(res.headers.get("X-Robots-Tag"), /noindex/);
+});
+
+test("old addresses redirect", async () => {
+  const { env: e } = env();
+  const res = await worker.fetch(new Request("https://lunaneleholdings.com/financial/"), e, ctx);
+  assert.equal(res.status, 301);
+  assert.equal(new URL(res.headers.get("Location")).pathname, "/capital/");
+});
+
+test("gateway paths still go to the gateway service", async () => {
+  const { env: e } = env();
+  const res = await worker.fetch(new Request("https://lunaneleholdings.com/security"), e, ctx);
+  assert.equal(await res.text(), "gateway");
+});
+
+test("/products API is admin-only and sends visitors to the catalogue", async () => {
+  const { env: e } = env();
+  const res = await worker.fetch(new Request("https://lunaneleholdings.com/products"), e, ctx);
+  assert.equal(res.status, 301);
+  assert.equal(new URL(res.headers.get("Location")).pathname, "/products/");
+});
+
+test("enquiry: wrong content type, missing consent and confidential topics are refused", async () => {
+  const { env: e, calls } = env();
+  assert.equal((await worker.fetch(post("name=x", "application/x-www-form-urlencoded"), e, ctx)).status, 415);
+  assert.equal((await worker.fetch(post({ ...good, consent: false }), e, ctx)).status, 400);
+  assert.equal((await worker.fetch(post({ ...good, topic: "Whistleblowing" }), e, ctx)).status, 400);
+  assert.ok(!calls.db.some((s) => /insert/i.test(s)), "nothing stored");
+  assert.equal(calls.emailer, 0);
+});
+
+test("enquiry: honeypot is silently accepted but not stored", async () => {
+  const { env: e, calls } = env();
+  const res = await worker.fetch(post({ ...good, website: "http://spam" }), e, ctx);
+  assert.ok(res.status < 300);
+  assert.ok(!calls.db.some((s) => /insert/i.test(s)));
+});
+
+test("enquiry: valid submission is stored and returns a reference", async () => {
+  const { env: e, calls } = env();
+  const res = await worker.fetch(post(good), e, ctx);
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.ref, "LH-000042");
+  assert.ok(calls.db.some((s) => /insert into enquiries/i.test(s)));
+});
+
+test("admin listing of enquiries requires authentication", async () => {
+  const { env: e } = env();
+  const res = await worker.fetch(new Request("https://lunaneleholdings.com/api/enquiries"), e, ctx);
+  assert.equal(res.status, 401);
+});
