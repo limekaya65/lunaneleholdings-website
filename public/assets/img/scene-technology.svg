@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" role="img" aria-label="Connected network nodes and a shield outline on a navy grid">
+<defs><linearGradient id="tb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050c1f"/><stop offset="1" stop-color="#14254a"/></linearGradient>
+<pattern id="tg" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#d4b878" stroke-opacity=".06"/></pattern>
+<radialGradient id="tglow"><stop offset="0" stop-color="#d4b878" stop-opacity=".28"/><stop offset="1" stop-color="#d4b878" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="380" fill="url(#tb)"/><rect width="1200" height="380" fill="url(#tg)"/>
+<circle cx="760" cy="190" r="220" fill="url(#tglow)"/>
+<g stroke="#9aa8c2" stroke-opacity=".45" stroke-width="2"><path d="M120 300L300 210 470 260 640 150 880 230 1080 120"/><path d="M300 210L380 90 640 150"/><path d="M470 260L560 330 880 230"/><path d="M880 230L960 330"/><path d="M640 150L760 70 1080 120"/></g>
+<g fill="#0b1630" stroke="#d4b878" stroke-width="3"><circle cx="120" cy="300" r="9"/><circle cx="300" cy="210" r="11"/><circle cx="380" cy="90" r="8"/><circle cx="470" cy="260" r="10"/><circle cx="560" cy="330" r="8"/><circle cx="640" cy="150" r="12"/><circle cx="760" cy="70" r="8"/><circle cx="880" cy="230" r="11"/><circle cx="960" cy="330" r="8"/><circle cx="1080" cy="120" r="10"/></g>
+<g fill="none" stroke="#e9d4a0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M760 110l84 30v60c0 52-37 84-84 96-47-12-84-44-84-96v-60z"/><path d="M728 196l22 22 44-44"/></g>
+</svg>

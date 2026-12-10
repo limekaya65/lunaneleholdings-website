@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" role="img" aria-label="A ruled research chart with a single trend line on navy">
+<defs><linearGradient id="fb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050c1f"/><stop offset="1" stop-color="#0f1d3c"/></linearGradient></defs>
+<rect width="1200" height="380" fill="url(#fb)"/>
+<g stroke="#d4b878" stroke-opacity=".12"><path d="M80 80H1120M80 150H1120M80 220H1120M80 290H1120"/><path d="M200 50V320M400 50V320M600 50V320M800 50V320M1000 50V320"/></g>
+<path d="M80 320H1120M80 50V320" stroke="#9aa8c2" stroke-opacity=".5" stroke-width="2"/>
+<path d="M80 270C200 250 260 290 380 240S560 200 640 215 820 150 920 160 1060 110 1120 100" fill="none" stroke="#d4b878" stroke-width="4"/>
+<text x="1110" y="350" text-anchor="end" font-family="Georgia,serif" font-size="22" fill="#9aa8c2">Internal research only</text>
+</svg>

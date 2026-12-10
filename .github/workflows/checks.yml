@@ -20,7 +20,13 @@ jobs:
         with:
           node-version: "22"
       - name: JavaScript syntax
-        run: for f in worker.js admin.js public/app.js; do node --check "$f"; done
+        run: for f in worker.js admin.js public/app.js site/*.mjs; do node --check "$f"; done
+      - name: Generated pages match their source (site/*.mjs)
+        run: node site/build.mjs --check
+      - name: Links, metadata, JSON-LD and CSP-safe markup
+        run: node tests/site-check.mjs
+      - name: Worker routing and enquiry tests
+        run: node --test tests/worker.test.mjs
       - name: Sitemap and manifest are valid
         run: |
           python3 -c "import xml.dom.minidom as m; m.parse('public/sitemap.xml')"

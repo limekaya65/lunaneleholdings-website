@@ -12,6 +12,10 @@ preview_urls = false
 [assets]
 directory = "./public"
 binding = "ASSETS"
+# The Worker runs first only for the homepage (hostname routing of institutional subdomains) and
+# /products (admin API that shares its name with the /products/ catalogue). Everything else is
+# served as a static file first, so asset requests stay free and fast.
+run_worker_first = ["/", "/products"]
 
 [[d1_databases]]
 binding = "DB"
