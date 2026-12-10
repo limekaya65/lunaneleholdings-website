@@ -54,7 +54,11 @@ The website was upgraded in place on the existing Cloudflare Worker and reposito
 
 ### Deployed
 
-Nothing yet. All work is on the branch `claude/institutional-headquarters`. Cloudflare deploys to production when this is merged into `main`. That is the one step left for approval.
+- Merged into `main` as `1d73901` on 10 December 2026, with approval. GitHub CI passed.
+- Cloudflare built and published it: the live `lunaneleholdings-website` Worker contains the new code (`routeHost`, `/api/status`).
+- **Live pages could not be checked from outside.** From about 15:30 SAST, every address on lunaneleholdings.com redirects to a Cloudflare Access (Zero Trust) sign-in at `lunaholdings.cloudflareaccess.com`, including the homepage, robots.txt and the stylesheet. Earlier the same day the homepage returned 200 to the same client.
+  - Access runs before the Worker, so this behaviour comes from a Cloudflare Access application covering the whole `lunaneleholdings.com` hostname, not from this code.
+  - If Access was meant only for `/admin` or the restricted tools, the application's domain should be narrowed to those paths. Otherwise the public website, search engines and enquiry forms are locked out.
 
 ### Partially implemented
 
