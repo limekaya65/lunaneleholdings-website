@@ -34,7 +34,14 @@ export function crumbs(trail) {
   return `<nav class="crumbs wrap" aria-label="Breadcrumb">${parts.join('<span aria-hidden="true">/</span>')}</nav>`;
 }
 
-export function page({ path, title, description, body, trail, jsonld, noindex = false, ogType = "website", fullTitle }) {
+// Header/footer identity: a subsidiary page with its own original logo shows that logo and name;
+// every other page (and a subsidiary without a supplied logo) shows Lunanele Holdings.
+const brandLink = (b, tagline) => b && b.logo
+  ? `<a class="brand" href="${b.path}"><img src="${esc(b.logo)}" alt="" width="40" height="40"><span><b>${esc(b.name)}</b><small>A Lunanele Holdings company</small></span></a>`
+  : `<a class="brand" href="/"><img src="/assets/logo-96.jpg" alt="" width="40" height="40"><span><b>Lunanele Holdings</b><small>${tagline}</small></span></a>`;
+
+export function page({ path, title, description, body, trail, jsonld, noindex = false, ogType = "website", fullTitle, brand }) {
+  const sub = brand && brand.logo ? brand : null;
   const url = SITE.origin + path;
   const docTitle = fullTitle || (path === "/" ? title : `${title} | Lunanele Holdings`);
   const ld = [
@@ -58,15 +65,18 @@ ${noindex ? '<meta name="robots" content="noindex, follow">\n' : ""}<link rel="i
 <meta name="theme-color" content="#050c1f">
 <meta name="ga4-id" content="${SITE.ga4}">
 <meta property="og:type" content="${ogType}">
-<meta property="og:site_name" content="Lunanele Holdings">
+<meta property="og:site_name" content="${sub ? esc(sub.name) : "Lunanele Holdings"}">
 <meta property="og:locale" content="en_ZA">
 <meta property="og:title" content="${esc(docTitle)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE.origin}/logo.jpg">
+${sub ? `<meta property="og:image" content="${SITE.origin}${sub.logoFull}">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="${esc(sub.name)} logo">` : `<meta property="og:image" content="${SITE.origin}/logo.jpg">
 <meta property="og:image:width" content="256">
 <meta property="og:image:height" content="256">
-<meta property="og:image:alt" content="Lunanele Holdings logo: a gold mountain peak">
+<meta property="og:image:alt" content="Lunanele Holdings logo: a gold mountain peak">`}
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -78,7 +88,7 @@ ${noindex ? '<meta name="robots" content="noindex, follow">\n' : ""}<link rel="i
 <div class="topbar"><div class="wrap"><span>${esc(SITE.legalName)}<span class="hide-sm"> · CIPC Reg. ${SITE.cipc} · Rustenburg, South Africa</span></span><span class="hide-sm"><a href="/fraud-awareness/">Beware of impersonation</a> · <a href="/status/">Service status</a></span></div></div>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/assets/logo-96.jpg" alt="" width="40" height="40"><span><b>Lunanele Holdings</b><small>Diversified South African group</small></span></a>
+    ${brandLink(sub, "Diversified South African group")}
     <nav class="primary" aria-label="Main">
       ${PRIMARY.map(([t, h]) => `<a href="${h}"${current(h)}>${t}</a>`).join("")}
       <details class="menu">
@@ -97,7 +107,7 @@ ${body}
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="brand" href="/"><img src="/assets/logo-96.jpg" alt="" width="40" height="40"><span><b>Lunanele Holdings</b><small>Built by grace and purpose</small></span></a>
+        ${brandLink(sub, "Built by grace and purpose")}
         <p style="margin-top:14px">${esc(SITE.address)}</p>
         <p><a href="mailto:${PRIMARY_EMAIL}" style="color:var(--gold2)">${PRIMARY_EMAIL}</a><br><a href="${SITE.whatsapp}" target="_blank" rel="noopener" style="color:var(--gold2)">WhatsApp ${SITE.phone}</a></p>
       </div>

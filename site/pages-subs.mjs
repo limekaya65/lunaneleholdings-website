@@ -17,7 +17,7 @@ export default [
 ${band(cards(SUBSIDIARIES.map((s) => ({ top: wordmark(s), text: esc(s.summary), tags: `<div class="tags"><span class="tag${s.publicFacing ? "" : " restricted"}">${esc(s.stage)}</span></div>`, href: s.path, more: `Visit ${s.short}` }))), { eyebrow: "The companies", title: "Our subsidiaries" })}`,
   },
   {
-    path: "/agriculture/", title: "Lunanele Agribusiness | From the Soil to the Shelf", fullTitle: "Lunanele Agribusiness | From the Soil to the Shelf",
+    path: "/agriculture/", brand: S["agribusiness"], title: "Lunanele Agribusiness | From the Soil to the Shelf", fullTitle: "Lunanele Agribusiness | From the Soil to the Shelf",
     trail: [["Subsidiaries", "/subsidiaries/"], ["Lunanele Agribusiness", "/agriculture/"]],
     description: "Lunanele Agribusiness: crop and livestock production, procurement, storage, cold chain, agro-processing and wholesale distribution in the North West. A Lunanele Holdings company.",
     jsonld: [orgLd(S.agribusiness)],
@@ -42,7 +42,7 @@ ${band(cards([
 ${contactBlock({ source: "agriculture", topics: ["Buying produce, eggs or livestock", "Farmer or community partnership", "Land or lease offer", "Supplier", "Careers", "Something else"], title: "Tell us what you have in mind.", subject: "Agribusiness enquiry" })}`,
   },
   {
-    path: "/infrastructure/", title: "Lunanele Infrastructure | Civil, Energy and Industrial", fullTitle: "Lunanele Infrastructure | Civil, Energy and Industrial",
+    path: "/infrastructure/", brand: S["infrastructure"], title: "Lunanele Infrastructure | Civil, Energy and Industrial", fullTitle: "Lunanele Infrastructure | Civil, Energy and Industrial",
     trail: [["Subsidiaries", "/subsidiaries/"], ["Lunanele Infrastructure", "/infrastructure/"]],
     description: "Lunanele Infrastructure: civil engineering, construction, renewable energy, water infrastructure, warehousing and cold storage, with project feasibility and development. A Lunanele Holdings company.",
     jsonld: [orgLd(S.infrastructure)],
@@ -69,7 +69,7 @@ ${band(cards([
 ${contactBlock({ source: "infrastructure", topics: ["A project to price", "Solar, energy or water", "Partnership or joint venture", "Municipality or government", "Mine or industrial operator", "Supplier or subcontractor", "Careers", "Something else"], title: "Tell us about your project.", subject: "Infrastructure enquiry" })}`,
   },
   {
-    path: "/technology/", title: "Lunanele Innovation Technology", trail: [["Subsidiaries", "/subsidiaries/"], ["Lunanele Innovation Technology", "/technology/"]],
+    path: "/technology/", brand: S["technology"], title: "Lunanele Innovation Technology", trail: [["Subsidiaries", "/subsidiaries/"], ["Lunanele Innovation Technology", "/technology/"]],
     description: "Lunanele Innovation Technology builds software, AI and cybersecurity products for South African organisations and runs the Lunanele group's platforms. A Lunanele Holdings company.",
     jsonld: [orgLd(S.technology)],
     body: () => {
@@ -83,7 +83,7 @@ ${contactBlock({ source: "technology", topics: ["Product demonstration or quote"
     },
   },
   {
-    path: "/capital/", title: "Lunanele Capital | Group Treasury and Capital Management", fullTitle: "Lunanele Capital | Group Treasury and Capital Management",
+    path: "/capital/", brand: S["capital"], title: "Lunanele Capital | Group Treasury and Capital Management", fullTitle: "Lunanele Capital | Group Treasury and Capital Management",
     trail: [["Subsidiaries", "/subsidiaries/"], ["Lunanele Capital", "/capital/"]],
     description: "Lunanele Capital manages the Lunanele group's own treasury, liquidity and capital allocation. It does not take deposits, sell investment products or give financial advice.",
     jsonld: [orgLd(S.capital)],
@@ -102,7 +102,7 @@ ${band(cards([
 ${contactBlock({ source: "capital", topics: ["Bank or institutional matter", "Group project funding question", "Something else"], title: "Institutional contact", lead: "This channel is for banks, auditors, institutions and group partners. It is not for investment offers or requests to invest.", subject: "Lunanele Capital" })}`,
   },
   {
-    path: "/fx-trading/", title: "Lunanele FX Trading", trail: [["Subsidiaries", "/subsidiaries/"], ["Lunanele FX Trading", "/fx-trading/"]], noindex: true,
+    path: "/fx-trading/", brand: S["fx-trading"], title: "Lunanele FX Trading", trail: [["Subsidiaries", "/subsidiaries/"], ["Lunanele FX Trading", "/fx-trading/"]], noindex: true,
     description: "Lunanele FX Trading is an internal financial-markets research unit of Lunanele Holdings. It offers no services to the public and accepts no client money.",
     body: () => `${hero({ eyebrow: "Lunanele FX Trading · A Lunanele Holdings company", title: "Internal research. No public services.", lead: "Lunanele FX Trading studies financial markets for the Lunanele group. Its activities are internal and restricted.", scene: S["fx-trading"].scene, sceneAlt: S["fx-trading"].sceneAlt })}
 ${band(note(`<strong>Lunanele FX Trading does not deal with the public.</strong>

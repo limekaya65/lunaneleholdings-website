@@ -122,20 +122,21 @@ export const PRIMARY_EMAIL = email("relations");
 // ---------------------------------------------------------------------------------------------
 // Group structure (lunanele-holdings-db.entities). Subsidiary registration numbers are recorded
 // as "N/A" and status "to_confirm": the site says so and never invents a number.
-// Logos: the five original artworks supplied on 9 Dec 2026 were not found in any connected
-// store. `logo` stays null until the original file is added under /brand/subsidiaries/.
+// Logos: original artwork supplied 11 Dec 2026 for Agribusiness, Infrastructure, Capital and
+// FX Trading. `logo` is the emblem (small sizes), `logoFull` the full lockup (512 × 512).
+// Innovation Technology's `logo` stays null until its original file is added under /brand/subsidiaries/.
 // ---------------------------------------------------------------------------------------------
 export const SUBSIDIARIES = [
   {
     id: "agribusiness", path: "/agriculture/", name: "Lunanele Agribusiness", short: "Agribusiness",
-    sector: "Agriculture and food value chain", logo: null, logoBrief: "Three-leaf seedling above agricultural field rows",
+    sector: "Agriculture and food value chain", logo: "/brand/subsidiaries/agribusiness-mark.jpg", logoFull: "/brand/subsidiaries/agribusiness.jpg", logoBrief: "Three-leaf seedling above agricultural field rows",
     scene: "/assets/img/scene-agriculture.svg", sceneAlt: "Crop rows across rolling hills, a barn and silo, a windmill and grazing cattle at sunrise",
     summary: "Crop and livestock production, procurement, storage, cold chain, agro-processing and wholesale distribution, from the North West to South African tables.",
     stage: "Establishing operations", publicFacing: true,
   },
   {
     id: "infrastructure", path: "/infrastructure/", name: "Lunanele Infrastructure", short: "Infrastructure",
-    sector: "Civil, energy and industrial infrastructure", logo: null, logoBrief: "Four towers with a curved foundation",
+    sector: "Civil, energy and industrial infrastructure", logo: "/brand/subsidiaries/infrastructure-mark.jpg", logoFull: "/brand/subsidiaries/infrastructure.jpg", logoBrief: "Four towers with a curved foundation",
     scene: "/assets/img/scene-infrastructure.svg", sceneAlt: "Solar rows, a warehouse, a crane and a power pylon at dusk",
     summary: "Civil works, construction, renewable energy, water infrastructure, warehousing and cold storage, with project feasibility and development.",
     stage: "Establishing operations", publicFacing: true,
@@ -149,14 +150,14 @@ export const SUBSIDIARIES = [
   },
   {
     id: "capital", path: "/capital/", name: "Lunanele Capital", short: "Capital",
-    sector: "Group treasury and internal capital management", logo: null, logoBrief: "Rising sun behind a mountain peak",
+    sector: "Group treasury and internal capital management", logo: "/brand/subsidiaries/capital-mark.jpg", logoFull: "/brand/subsidiaries/capital.jpg", logoBrief: "Rising sun behind a mountain peak",
     scene: "/assets/img/scene-capital.svg", sceneAlt: "Three columns of stacked blocks rising on a ruled ledger, labelled treasury, income and growth",
     summary: "Treasury, liquidity, capital allocation and project-funding evaluation for the Lunanele group, using the group's own capital only.",
     stage: "Internal group mandate", publicFacing: true,
   },
   {
     id: "fx-trading", path: "/fx-trading/", name: "Lunanele FX Trading", short: "FX Trading",
-    sector: "Financial-markets research (internal)", logo: null, logoBrief: "Trading candlesticks, crescent and upward arrow",
+    sector: "Financial-markets research (internal)", logo: "/brand/subsidiaries/fx-trading-mark.jpg", logoFull: "/brand/subsidiaries/fx-trading.jpg", logoBrief: "Trading candlesticks, crescent and upward arrow",
     scene: "/assets/img/scene-fx.svg", sceneAlt: "A ruled research chart with a single trend line on navy",
     summary: "Internal financial-markets research. It offers no services to the public and accepts no client money.",
     stage: "Restricted: not public-facing", publicFacing: false,

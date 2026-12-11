@@ -15,21 +15,23 @@
   npx -y wrangler@4 deploy --dry-run --outdir /tmp/out
   ```
 
-## Adding the five subsidiary logos
+## Subsidiary logos
 
-The original artwork from 9 December 2026 was not found in the repository, Google Drive, Gmail or Cloudflare R2. Until it is supplied, each subsidiary shows its name with a neutral pictogram. No substitute logos were drawn.
+Original logos for four subsidiaries were added on 11 December 2026, in `public/brand/subsidiaries/`:
 
-1. Put the original files in `public/brand/subsidiaries/`. Suggested names:
+| Company | Emblem (header, cards) | Full logo (media kit, link previews) |
+|---|---|---|
+| Lunanele Agribusiness | `agribusiness-mark.jpg` | `agribusiness.jpg` |
+| Lunanele Infrastructure | `infrastructure-mark.jpg` | `infrastructure.jpg` |
+| Lunanele Capital | `capital-mark.jpg` | `capital.jpg` |
+| Lunanele FX Trading | `fx-trading-mark.jpg` | `fx-trading.jpg` |
 
-   | Company | File | Expected design |
-   |---|---|---|
-   | Lunanele Agribusiness | `agribusiness.jpg` | seedling above field rows |
-   | Lunanele Infrastructure | `infrastructure.jpg` | four towers, curved foundation |
-   | Lunanele Innovation Technology | `technology.jpg` | shield, crescent, arrow, "Guardians of Wealth" |
-   | Lunanele Capital | `capital.jpg` | rising sun behind a mountain |
-   | Lunanele FX Trading | `fx-trading.jpg` | candlesticks, crescent, arrow |
+On each subsidiary's own page the header and footer show that company's logo and name instead of the Lunanele Holdings logo, and link previews (`og:image`) use its full logo. All other pages keep the Holdings logo.
 
-2. In `site/data.mjs`, set `logo: "/brand/subsidiaries/<file>"` on the matching entry in `SUBSIDIARIES`.
+**Still missing: Lunanele Innovation Technology** (shield, crescent, arrow, "Guardians of Wealth"). Until it is supplied, /technology/ keeps the Holdings header and a neutral pictogram. To add it:
+
+1. Put `technology.jpg` (full logo, 512 × 512) and `technology-mark.jpg` (emblem only, 192 × 192) in `public/brand/subsidiaries/`.
+2. In `site/data.mjs`, set `logo: "/brand/subsidiaries/technology-mark.jpg", logoFull: "/brand/subsidiaries/technology.jpg"` on the technology entry.
 3. Run `node site/build.mjs`, commit and push.
 
 ## Institutional subdomains
