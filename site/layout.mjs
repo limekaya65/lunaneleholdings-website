@@ -1,4 +1,11 @@
 import { SITE, PRIMARY_EMAIL, SUBSIDIARIES, ICONS } from "./data.mjs";
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+
+// Short content hashes for cache-busting: the stylesheet and script can be cached for a long time,
+// and a changed file gets a new URL.
+const ver = (rel) => createHash("sha256").update(readFileSync(new URL("../public" + rel, import.meta.url))).digest("hex").slice(0, 10);
+const CSS_V = ver("/assets/site.css"), JS_V = ver("/app.js");
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -61,10 +68,9 @@ ${noindex ? '<meta name="robots" content="noindex, follow">\n' : ""}<link rel="i
 <meta property="og:image:height" content="256">
 <meta property="og:image:alt" content="Lunanele Holdings logo: a gold mountain peak">
 <meta name="twitter:card" content="summary">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=${CSS_V}">
 <script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld).replace(/</g, "\\u003c")}</script>
 </head>
 <body>
@@ -72,7 +78,7 @@ ${noindex ? '<meta name="robots" content="noindex, follow">\n' : ""}<link rel="i
 <div class="topbar"><div class="wrap"><span>${esc(SITE.legalName)}<span class="hide-sm"> · CIPC Reg. ${SITE.cipc} · Rustenburg, South Africa</span></span><span class="hide-sm"><a href="/fraud-awareness/">Beware of impersonation</a> · <a href="/status/">Service status</a></span></div></div>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/logo.jpg" alt="" width="40" height="40"><span><b>Lunanele Holdings</b><small>Diversified South African group</small></span></a>
+    <a class="brand" href="/"><img src="/assets/logo-96.jpg" alt="" width="40" height="40"><span><b>Lunanele Holdings</b><small>Diversified South African group</small></span></a>
     <nav class="primary" aria-label="Main">
       ${PRIMARY.map(([t, h]) => `<a href="${h}"${current(h)}>${t}</a>`).join("")}
       <details class="menu">
@@ -91,7 +97,7 @@ ${body}
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="brand" href="/"><img src="/logo.jpg" alt="" width="40" height="40"><span><b>Lunanele Holdings</b><small>Built by grace and purpose</small></span></a>
+        <a class="brand" href="/"><img src="/assets/logo-96.jpg" alt="" width="40" height="40"><span><b>Lunanele Holdings</b><small>Built by grace and purpose</small></span></a>
         <p style="margin-top:14px">${esc(SITE.address)}</p>
         <p><a href="mailto:${PRIMARY_EMAIL}" style="color:var(--gold2)">${PRIMARY_EMAIL}</a><br><a href="${SITE.whatsapp}" target="_blank" rel="noopener" style="color:var(--gold2)">WhatsApp ${SITE.phone}</a></p>
       </div>
@@ -110,7 +116,7 @@ ${body}
 <a class="wa" href="${SITE.whatsapp}" target="_blank" rel="noopener" aria-label="Chat with Lunanele Holdings on WhatsApp">
   <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm0-21.6A11.8 11.8 0 0 0 1.9 18l-1.7 6 6.2-1.6A11.8 11.8 0 1 0 12 .2z"/></svg>
 </a>
-<script src="/app.js" defer></script>
+<script src="/app.js?v=${JS_V}" defer></script>
 </body>
 </html>
 `;
