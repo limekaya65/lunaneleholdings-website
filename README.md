@@ -12,6 +12,7 @@ Website and admin backend for Lunanele Holdings Pty Ltd, served by one Cloudflar
   - `GET /api/status` — public component health for /status/
   - Institutional subdomains, old-address redirects and real 404 pages
 - `tests/` — link/metadata checks and Worker unit tests (run in CI)
+- `scripts/email-routing.mjs` — creates the Cloudflare Email Routing rules for the 38-address register (dry run by default)
 - `docs/OPERATIONS.md` — adding logos, switching on subdomains and email addresses, rollback
 - `admin.js` — the admin backend at **/admin**
   - Sign in with email + password (PBKDF2-hashed, stored in D1); 12-hour sessions

@@ -12,8 +12,10 @@ const dir = mkdtempSync(join(tmpdir(), "lh-worker-"));
 mkdirSync(join(dir, "site"));
 copyFileSync(join(root, "admin.js"), join(dir, "admin.js"));
 copyFileSync(join(root, "site/subdomains.json"), join(dir, "site/subdomains.json"));
+copyFileSync(join(root, "site/routing.json"), join(dir, "site/routing.json"));
 writeFileSync(join(dir, "worker.mjs"), readFileSync(join(root, "worker.js"), "utf8")
-  .replace('from "./site/subdomains.json";', 'from "./site/subdomains.json" with { type: "json" };'));
+  .replace('from "./site/subdomains.json";', 'from "./site/subdomains.json" with { type: "json" };')
+  .replace('from "./site/routing.json";', 'from "./site/routing.json" with { type: "json" };'));
 writeFileSync(join(dir, "package.json"), '{"type":"module"}');
 const W = await import(pathToFileURL(join(dir, "worker.mjs")));
 const worker = W.default;
@@ -145,7 +147,46 @@ test("enquiry: valid submission is stored and returns a reference", async () => 
   assert.equal(res.status, 200);
   const body = await res.json();
   assert.equal(body.ref, "LH-000042");
+  assert.ok(body.department);
   assert.ok(calls.db.some((s) => /insert into enquiries/i.test(s)));
+});
+
+const ROUTING = JSON.parse(readFileSync(join(root, "site/routing.json"), "utf8"));
+
+test("email register: 38 departmental addresses, confidential ones flagged", () => {
+  const boxes = Object.keys(ROUTING.mailboxes);
+  const register = ["relations", "info", "enquiries", "chairperson", "governance", "legal", "compliance", "privacy", "informationofficer", "whistleblowing", "databreach", "security", "fraud", "careers", "hr", "procurement", "suppliers", "tenders", "finance", "accounts", "billing", "treasury", "sales", "support", "complaints", "partnerships", "media", "marketing", "government", "projects", "research", "innovation", "developers", "agribusiness", "infrastructure", "technology", "capital", "fxtrading"];
+  assert.equal(register.length, 38);
+  assert.deepEqual(boxes.filter((l) => ROUTING.mailboxes[l].register).sort(), [...register].sort());
+  for (const l of register) assert.ok(boxes.includes(l), `${l}@ missing`);
+  assert.equal(ROUTING.mailboxes.whistleblowing.confidential, true);
+  assert.equal(ROUTING.mailboxes.databreach.confidential, true);
+});
+
+test("enquiries route to the right department and never to a confidential mailbox", () => {
+  const cases = [
+    ["Supplier registration: technology", "procurement", "suppliers"],
+    ["Procurement enquiry", "procurement", "procurement"],
+    ["Report impersonation", "fraud", "fraud"],
+    ["Privacy or PAIA request", "contact", "informationofficer"],
+    ["Register interest in future roles", "careers", "careers"],
+    ["Register interest: internship", "traineeships", "careers"],
+    ["Billing", "support", "billing"],
+    ["Luna Cybersecurity account", "support", "support"],
+    ["Interview request", "media", "media"],
+    ["Feedback or complaint", "stakeholders", "complaints"],
+    ["Municipality or government", "infrastructure", "government"],
+    ["Buying produce, eggs or livestock", "agriculture", "agribusiness"],
+    ["A project to price", "infrastructure", "infrastructure"],
+    ["Something else", "product:tender-intelligence", "sales"],
+    ["Demonstration or quote", "product:lunacore", "sales"],
+    ["Security check follow-up", "technology", "security"],
+    ["Group project funding question", "capital", "finance"],
+    ["Something else", "capital", "capital"],
+    ["General enquiry", "contact", "enquiries"],
+  ];
+  for (const [topic, source, want] of cases) assert.equal(W.routeDepartment(topic, source).local, want, `${topic} [${source}]`);
+  for (const [topic, source] of cases) assert.ok(!ROUTING.mailboxes[W.routeDepartment(topic, source).local].confidential);
 });
 
 test("admin listing of enquiries requires authentication", async () => {

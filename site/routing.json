@@ -1,0 +1,358 @@
+{
+  "topics": [
+    [
+      "fraud|impersonat|fake job|verify a message",
+      "fraud"
+    ],
+    [
+      "privacy|paia|popia",
+      "informationofficer"
+    ],
+    [
+      "security check|vulnerab",
+      "security"
+    ],
+    [
+      "career|recruit|trainee|internship|work-integrated|future roles",
+      "careers"
+    ],
+    [
+      "supplier|vendor|subcontractor",
+      "suppliers"
+    ],
+    [
+      "procurement",
+      "procurement"
+    ],
+    [
+      "tender",
+      "tenders"
+    ],
+    [
+      "billing|invoice",
+      "billing"
+    ],
+    [
+      "support",
+      "support"
+    ],
+    [
+      "complaint",
+      "complaints"
+    ],
+    [
+      "interview|request for comment|fact check|brand asset|^media$",
+      "media"
+    ],
+    [
+      "partner|joint venture|reseller",
+      "partnerships"
+    ],
+    [
+      "government|municipalit|regulator|institution",
+      "government"
+    ],
+    [
+      "bank|development finance|funding",
+      "finance"
+    ],
+    [
+      "verification or audit",
+      "governance"
+    ],
+    [
+      "demonstration|quote|early-access|register interest|product",
+      "sales"
+    ]
+  ],
+  "sources": {
+    "agriculture": "agribusiness",
+    "infrastructure": "infrastructure",
+    "technology": "technology",
+    "capital": "capital",
+    "product": "sales",
+    "products": "sales",
+    "support": "support",
+    "careers": "careers",
+    "traineeships": "careers",
+    "procurement": "procurement",
+    "media": "media",
+    "partnerships": "partnerships",
+    "stakeholders": "relations",
+    "investors": "relations",
+    "fraud": "fraud"
+  },
+  "fallback": "enquiries",
+  "mailboxes": {
+    "relations": {
+      "dept": "Stakeholder relations",
+      "verified": true,
+      "confidential": false,
+      "register": true
+    },
+    "info": {
+      "dept": "General information",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "enquiries": {
+      "dept": "General enquiries",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "chairperson": {
+      "dept": "Executive office",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "governance": {
+      "dept": "Corporate governance",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "legal": {
+      "dept": "Legal affairs",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "compliance": {
+      "dept": "Regulatory compliance",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "privacy": {
+      "dept": "Data protection",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "informationofficer": {
+      "dept": "Information Officer",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "whistleblowing": {
+      "dept": "Confidential reporting",
+      "verified": false,
+      "confidential": true,
+      "register": true
+    },
+    "databreach": {
+      "dept": "Data breach reporting",
+      "verified": false,
+      "confidential": true,
+      "register": true
+    },
+    "security": {
+      "dept": "Cybersecurity",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "fraud": {
+      "dept": "Fraud reporting",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "careers": {
+      "dept": "Recruitment",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "hr": {
+      "dept": "Human resources",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "procurement": {
+      "dept": "Procurement",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "suppliers": {
+      "dept": "Supplier management",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "tenders": {
+      "dept": "Tender management",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "finance": {
+      "dept": "Finance",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "accounts": {
+      "dept": "Accounting",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "billing": {
+      "dept": "Customer billing",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "treasury": {
+      "dept": "Treasury",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "sales": {
+      "dept": "Sales",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "support": {
+      "dept": "Customer support",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "complaints": {
+      "dept": "Complaints",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "partnerships": {
+      "dept": "Strategic partnerships",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "media": {
+      "dept": "Media relations",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "marketing": {
+      "dept": "Marketing",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "government": {
+      "dept": "Government relations",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "projects": {
+      "dept": "Project development",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "research": {
+      "dept": "Research",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "innovation": {
+      "dept": "Innovation",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "developers": {
+      "dept": "Developer relations",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "agribusiness": {
+      "dept": "Agribusiness",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "infrastructure": {
+      "dept": "Infrastructure",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "technology": {
+      "dept": "Technology",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "capital": {
+      "dept": "Capital",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "fxtrading": {
+      "dept": "FX Trading",
+      "verified": false,
+      "confidential": false,
+      "register": true
+    },
+    "office": {
+      "dept": "Executive office",
+      "verified": false,
+      "confidential": false,
+      "register": false
+    },
+    "communications": {
+      "dept": "Marketing",
+      "verified": false,
+      "confidential": false,
+      "register": false
+    },
+    "stakeholders": {
+      "dept": "Stakeholder relations",
+      "verified": false,
+      "confidential": false,
+      "register": false
+    },
+    "trainees": {
+      "dept": "Recruitment",
+      "verified": false,
+      "confidential": false,
+      "register": false
+    },
+    "popia": {
+      "dept": "Information Officer",
+      "verified": false,
+      "confidential": false,
+      "register": false
+    },
+    "paia": {
+      "dept": "Information Officer",
+      "verified": false,
+      "confidential": false,
+      "register": false
+    },
+    "abuse": {
+      "dept": "Cybersecurity",
+      "verified": false,
+      "confidential": false,
+      "register": false
+    }
+  }
+}

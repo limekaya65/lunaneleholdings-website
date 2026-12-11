@@ -5,7 +5,7 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { page } from "./layout.mjs";
-import { SITE, SUBDOMAINS } from "./data.mjs";
+import { SITE, SUBDOMAINS, EMAILS, TOPIC_ROUTES, SOURCE_ROUTES, DEFAULT_ROUTE } from "./data.mjs";
 import group from "./pages-group.mjs";
 import subs from "./pages-subs.mjs";
 import products from "./pages-products.mjs";
@@ -41,6 +41,15 @@ emit(".well-known/security.txt", `Contact: mailto:relations@lunaneleholdings.com
 
 // Subdomain routing table for the Worker (kept in one place with the content).
 emit("../site/subdomains.json", JSON.stringify(Object.fromEntries(SUBDOMAINS.map(([sub, path, , state]) => [sub, { path, restricted: state === "restricted" }])), null, 2) + "\n");
+
+// Departmental routing table for the Worker's enquiry API (same source as the email directory).
+const mailboxes = Object.fromEntries(EMAILS.map((e) => [e.local, { dept: e.dept, verified: e.verified, confidential: Boolean(e.confidential), register: !e.legacy }]));
+for (const [, local] of TOPIC_ROUTES) if (!mailboxes[local]) throw new Error(`Route to unknown mailbox ${local}`);
+for (const local of [...Object.values(SOURCE_ROUTES), DEFAULT_ROUTE]) if (!mailboxes[local]) throw new Error(`Route to unknown mailbox ${local}`);
+for (const local of [...TOPIC_ROUTES.map((r) => r[1]), ...Object.values(SOURCE_ROUTES)]) if (mailboxes[local].confidential) throw new Error(`Enquiries must never route to confidential ${local}`);
+emit("../site/routing.json", JSON.stringify({ topics: TOPIC_ROUTES, sources: SOURCE_ROUTES, fallback: DEFAULT_ROUTE, mailboxes }, null, 2) + "\n");
+
+if (EMAILS.filter((e) => !e.legacy).length !== 38) throw new Error("The departmental register must have 38 addresses");
 
 let stale = 0;
 for (const [rel, content] of outputs) {
