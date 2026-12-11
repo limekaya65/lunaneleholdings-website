@@ -1,10 +1,16 @@
+/* Fonts are served from this site (SIL Open Font License, see /assets/fonts/), so no visitor data goes to a font provider. */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 900;font-display:swap;src:url(/assets/fonts/playfair-display-latin.woff2) format('woff2')}
+/* Fallbacks sized like the web fonts, so text does not jump when they load. */
+@font-face{font-family:'Inter Fallback';src:local('Arial');ascent-override:90.49%;descent-override:22.56%;line-gap-override:0%;size-adjust:107.06%}
+@font-face{font-family:'Playfair Fallback';src:local('Times New Roman');ascent-override:97.25%;descent-override:22.56%;line-gap-override:0%;size-adjust:111.03%}
 /* Lunanele Holdings — shared institutional stylesheet.
    Navy and champagne gold; Playfair Display for headings, Inter for text.
    One file for every page so the group reads as one institution. */
 :root{
   --ink:#050c1f;--ink2:#0b1630;--ink3:#111f3f;--line:rgba(212,184,120,.22);--line2:rgba(212,184,120,.45);
   --gold:#d4b878;--gold2:#e9d4a0;--goldDeep:#b8964a;--fog:#9aa8c2;--text:#e9edf5;--ok:#7fd3a0;--warn:#f0c674;--bad:#ff8a80;
-  --serif:'Playfair Display',Georgia,'Times New Roman',serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Playfair Display','Playfair Fallback',Georgia,'Times New Roman',serif;--sans:'Inter','Inter Fallback',system-ui,-apple-system,'Segoe UI',sans-serif;
   --r:10px;--wrap:1140px;color-scheme:dark
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -40,7 +46,7 @@ p+p{margin-top:12px}
 header.site{position:sticky;top:0;z-index:40;background:rgba(5,12,31,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;height:70px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;line-height:1.1;flex:none}
-.brand img{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2)}
+.brand img{width:40px;height:40px;flex:none;object-fit:cover;border-radius:50%;border:1px solid var(--line2)}
 .brand b{display:block;font-family:var(--serif);font-weight:500;font-size:1.16rem;white-space:nowrap}
 .brand small{display:block;color:var(--fog);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
 nav.primary{display:flex;align-items:center;gap:22px;font-size:.93rem}
