@@ -84,7 +84,7 @@ ${band(`<div class="tablewrap"><table><thead><tr><th>Right</th><th>What you can 
 <tr><td>Withdraw consent</td><td>Withdraw consent you gave, for future processing</td><td>Section 11(2)(b)</td></tr>
 <tr><td>Complaint</td><td>Complain to the Information Regulator</td><td>Section 74</td></tr>
 </tbody></table></div>`, { eyebrow: "Data subject rights", title: "What you can ask us" })}
-${band(`<div class="steps"><div><h3>Send your request</h3><p>${emailLine("popia", "POPIA request")}</p></div><div><h3>We verify your identity</h3><p>We confirm who you are before releasing or changing information, to protect you.</p></div><div><h3>We respond</h3><p>Within a reasonable time and the periods the law sets, explaining any refusal and your options.</p></div></div>
+${band(`<div class="steps"><div><h3>Send your request</h3><p>${emailLine("privacy", "POPIA request")}</p></div><div><h3>We verify your identity</h3><p>We confirm who you are before releasing or changing information, to protect you.</p></div><div><h3>We respond</h3><p>Within a reasonable time and the periods the law sets, explaining any refusal and your options.</p></div></div>
 ${note(`If you are not satisfied, you may complain to the ${IR}. Prescribed forms for objections and correction requests are published by the Regulator.`)}`, { alt: true, eyebrow: "How to make a request", title: "Three steps" })}`,
   },
   {
@@ -95,7 +95,7 @@ ${band(`${note("<strong>Our PAIA manual is in preparation.</strong> Draft manual
 <div class="prose"><h3>How to request a record</h3><ol>
 <li>Complete the prescribed request form for a private body (published by the <a href="https://inforegulator.org.za/">Information Regulator</a>).</li>
 <li>Say which records you want, which company holds them, and which right you need them to exercise or protect.</li>
-<li>Send it to the Information Officer: ${emailLine("paia", "PAIA request: attention Information Officer")}</li>
+<li>Send it to the Information Officer: ${emailLine("informationofficer", "PAIA request: attention Information Officer")}</li>
 <li>A prescribed request fee and access fee may apply. We will tell you before any fee is payable.</li></ol>
 <h3>Records that may be refused</h3><p>PAIA protects some records, including other people's personal information, commercially confidential information, privileged legal records and records whose release could endanger security. Any refusal will give reasons and explain your options.</p></div>`, { eyebrow: "Requests", title: "Making a PAIA request" })}`,
   },

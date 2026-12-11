@@ -92,223 +92,223 @@
     },
     "info": {
       "dept": "General information",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "enquiries": {
       "dept": "General enquiries",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "chairperson": {
       "dept": "Executive office",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "governance": {
       "dept": "Corporate governance",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "legal": {
       "dept": "Legal affairs",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "compliance": {
       "dept": "Regulatory compliance",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "privacy": {
       "dept": "Data protection",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "informationofficer": {
       "dept": "Information Officer",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "whistleblowing": {
       "dept": "Confidential reporting",
-      "verified": false,
+      "verified": true,
       "confidential": true,
       "register": true
     },
     "databreach": {
       "dept": "Data breach reporting",
-      "verified": false,
+      "verified": true,
       "confidential": true,
       "register": true
     },
     "security": {
       "dept": "Cybersecurity",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "fraud": {
       "dept": "Fraud reporting",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "careers": {
       "dept": "Recruitment",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "hr": {
       "dept": "Human resources",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "procurement": {
       "dept": "Procurement",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "suppliers": {
       "dept": "Supplier management",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "tenders": {
       "dept": "Tender management",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "finance": {
       "dept": "Finance",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "accounts": {
       "dept": "Accounting",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "billing": {
       "dept": "Customer billing",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "treasury": {
       "dept": "Treasury",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "sales": {
       "dept": "Sales",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "support": {
       "dept": "Customer support",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "complaints": {
       "dept": "Complaints",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "partnerships": {
       "dept": "Strategic partnerships",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "media": {
       "dept": "Media relations",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "marketing": {
       "dept": "Marketing",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "government": {
       "dept": "Government relations",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "projects": {
       "dept": "Project development",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "research": {
       "dept": "Research",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "innovation": {
       "dept": "Innovation",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "developers": {
       "dept": "Developer relations",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "agribusiness": {
       "dept": "Agribusiness",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "infrastructure": {
       "dept": "Infrastructure",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "technology": {
       "dept": "Technology",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "capital": {
       "dept": "Capital",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },
     "fxtrading": {
       "dept": "FX Trading",
-      "verified": false,
+      "verified": true,
       "confidential": false,
       "register": true
     },

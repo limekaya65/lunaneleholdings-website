@@ -80,7 +80,7 @@ ${band(`<div class="grid two">
     <p class="small" style="margin-top:12px">Lunanele will never ask you to pay money into a personal bank account or to deal with someone claiming to act for the founder outside the official channels on this website. <a class="prose-link" href="/fraud-awareness/">Fraud awareness</a></p></div>
   <div class="card"><h3>Subsidiary leadership</h3><p>Subsidiary boards and senior appointments are being formalised as each subsidiary's registration is confirmed. Appointments will be published here once they are made and recorded. Until then, the founder oversees each subsidiary directly through the holding company.</p></div>
 </div>`, { eyebrow: "Leadership", title: "The founder" })}
-${band(`<div class="prose"><p>The executive office handles correspondence for the founder, board matters and requests from government, institutions and partners.</p><p style="margin-top:14px"><strong>Executive office:</strong> ${emailLine("office", "Executive office")}</p><p class="small muted" style="margin-top:10px">Requests for meetings, speaking engagements or interviews: please say who you represent, the purpose and the dates you have in mind.</p></div>`, { alt: true, eyebrow: "Executive office", title: "Contacting the executive office" })}`,
+${band(`<div class="prose"><p>The executive office handles correspondence for the founder, board matters and requests from government, institutions and partners.</p><p style="margin-top:14px"><strong>Executive office:</strong> ${emailLine("chairperson", "Executive office")}</p><p class="small muted" style="margin-top:10px">Requests for meetings, speaking engagements or interviews: please say who you represent, the purpose and the dates you have in mind.</p></div>`, { alt: true, eyebrow: "Executive office", title: "Contacting the executive office" })}`,
   },
   {
     path: "/group-structure/", title: "Group Structure", trail: [["About", "/about/"], ["Group structure", "/group-structure/"]],
@@ -152,6 +152,6 @@ ${band(`<div class="tablewrap"><table><thead><tr><th>Stakeholder</th><th>What ma
 <tr><td>Government and regulators</td><td>Compliance, cooperation, accurate information</td><td>Executive office; timely statutory filings</td></tr>
 <tr><td>Partners</td><td>Shared goals, transparency</td><td>Written agreements and regular reporting</td></tr>
 </tbody></table></div>`, { eyebrow: "Our stakeholders", title: "Who we engage and how" })}
-${contactBlock({ source: "stakeholders", topics: ["Community matter", "Feedback or complaint", "Government or regulator", "Something else"], title: "Raise a matter with us", mailLocal: "stakeholders", subject: "Stakeholder engagement" })}`,
+${contactBlock({ source: "stakeholders", topics: ["Community matter", "Feedback or complaint", "Government or regulator", "Something else"], title: "Raise a matter with us", mailLocal: "relations", subject: "Stakeholder engagement" })}`,
   },
 ];
