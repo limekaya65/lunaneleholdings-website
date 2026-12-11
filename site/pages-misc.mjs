@@ -4,11 +4,10 @@ import { hero, band, cards, list, note, table, emailLine, contactBlock, fmtDate 
 
 const OFFICIAL = `<ul class="list-check">
 <li>Website: <strong>lunaneleholdings.com</strong> and its subdomains, such as tech.lunaneleholdings.com</li>
-<li>Email: addresses ending in <strong>@lunaneleholdings.com</strong>. The verified public address is <a class="mail" href="mailto:${PRIMARY_EMAIL}">${PRIMARY_EMAIL}</a></li>
+<li>Email: addresses ending in <strong>@lunaneleholdings.com</strong>. Every genuine departmental address is listed in our <a href="/contact/">contact directory</a>; the main address is <a class="mail" href="mailto:${PRIMARY_EMAIL}">${PRIMARY_EMAIL}</a></li>
 <li>WhatsApp and phone: <strong>${SITE.phone}</strong></li>
 <li>Social media: Lunanele does not yet operate company social-media accounts. Any account claiming to be an official Lunanele account is not ours unless it is listed on this page.</li>
 </ul>`;
-const NO_SENSITIVE_FIRST_CONTACT = (what) => `<p>Send a short message to <a class="mail" href="mailto:${PRIMARY_EMAIL}?subject=${encodeURIComponent("Request for secure contact")}">${PRIMARY_EMAIL}</a> with the subject “Request for secure contact”. <strong>Do not include any details of the ${what}</strong>: say only how and when you can be safely contacted. The founder will contact you directly to agree a secure way to receive your report.</p>`;
 
 export default [
   {
@@ -22,7 +21,7 @@ ${band(cards([
   { title: "Media resources", text: "Brand assets, facts and the media enquiry channel.", href: "/media/" },
 ]), { eyebrow: "What we publish", title: "Publications" })}
 ${band(`<div class="steps"><div><h3>Draft</h3><p>Content is drafted by staff. AI tools (LunaCore, and LunaMedia when released) may prepare drafts.</p></div><div><h3>Review</h3><p>Facts, figures and any statement about status, regulation or partners are checked against records.</p></div><div><h3>Approve</h3><p>A person with delegated authority approves. AI-generated content is never published without human approval.</p></div><div><h3>Publish and record</h3><p>Content is scheduled, published and the approval kept on record.</p></div></div>`, { alt: true, eyebrow: "Editorial control", title: "How a publication is approved" })}
-${band(OFFICIAL + `<p style="margin-top:14px">Communications enquiries: ${emailLine("communications", "Corporate communications")}</p>`, { eyebrow: "Official channels", title: "Where Lunanele speaks" })}`,
+${band(OFFICIAL + `<p style="margin-top:14px">Communications enquiries: ${emailLine("media", "Corporate communications")}</p>`, { eyebrow: "Official channels", title: "Where Lunanele speaks" })}`,
   },
   {
     path: "/media/", title: "Media Centre", trail: [["News and media", "/media/"]],
@@ -66,7 +65,7 @@ ${band(note("<strong>No programme is open yet, and no funding has been secured.<
     { title: "Traineeships", text: "Structured on-the-job training, including in cybersecurity and agricultural operations." },
   ]), { eyebrow: "Planned programmes", title: "What we are preparing" })}
 ${band(`<div class="prose"><p>Trainees will work under supervision and will not have access to confidential reports, personal information beyond what their role requires, or restricted group systems.</p></div>`, { alt: true, eyebrow: "Safeguards", title: "How trainees are supervised" })}
-${contactBlock({ source: "traineeships", topics: ["Register interest: work-integrated learning", "Register interest: internship", "Register interest: traineeship", "Institution or training partner"], title: "Register your interest", lead: "Tell us your institution, field of study and when you need a placement. Please do not send ID numbers or documents.", mailLocal: "trainees", subject: "Traineeships" })}`,
+${contactBlock({ source: "traineeships", topics: ["Register interest: work-integrated learning", "Register interest: internship", "Register interest: traineeship", "Institution or training partner"], title: "Register your interest", lead: "Tell us your institution, field of study and when you need a placement. Please do not send ID numbers or documents.", mailLocal: "careers", subject: "Traineeships" })}`,
   },
   {
     path: "/procurement/", title: "Supplier and Procurement Portal", trail: [["Procurement", "/procurement/"]],
@@ -110,10 +109,10 @@ ${note("Planned and in-development products are not monitored here because they 
   {
     path: "/contact/", title: "Contact Directory", trail: [["Contact", "/contact/"]],
     description: "Contact Lunanele Holdings: verified email, WhatsApp, address and the purpose of every public contact channel.",
-    body: () => `${hero({ eyebrow: "General contact directory", title: "Contact the group.", lead: "One verified channel today, more on the way. Every enquiry is read by a person." })}
+    body: () => `${hero({ eyebrow: "General contact directory", title: "Contact the group.", lead: "Every department has its own address. Every enquiry is read by a person." })}
 ${band(`<div class="grid"><div class="card"><p class="eyebrow" style="margin:0">Email (verified)</p><p style="margin-top:6px"><a class="mail" href="mailto:${PRIMARY_EMAIL}">${PRIMARY_EMAIL}</a></p></div><div class="card"><p class="eyebrow" style="margin:0">WhatsApp and phone</p><p style="margin-top:6px"><a class="prose-link" href="${SITE.whatsapp}" target="_blank" rel="noopener">${SITE.phone}</a></p></div><div class="card"><p class="eyebrow" style="margin:0">Address</p><p style="margin-top:6px;color:var(--text)">${esc(SITE.address)}</p></div></div>`, { eyebrow: "Main channels", title: "Reach us" })}
-${band(table(["Department", "Status", "Address"], EMAILS.map((e) => [`<a href="${e.page}">${esc(e.dept)}</a><br><small>${esc(e.purpose)}</small>`, e.verified ? '<span class="tag live">Active</span>' : e.confidential ? '<span class="tag restricted">Not yet open</span>' : '<span class="tag planned">Being activated</span>', e.verified ? `<a class="mail" href="mailto:${email(e.local)}">${email(e.local)}</a>` : e.confidential ? "Follow the instructions on the linked page" : `Use ${PRIMARY_EMAIL} meanwhile`])) +
-  note("Dedicated mailboxes are listed with their purpose. Each one is switched on only after a test message confirms it reaches the right person. Until then, the relations office handles every enquiry, except confidential reports, which have their own instructions."), { alt: true, eyebrow: "Directory", title: "Contact channels by purpose" })}
+${band(table(["Department", "Status", "Address"], EMAILS.filter((e) => !e.legacy).map((e) => [`<a href="${e.page}">${esc(e.dept)}</a><br><small>${esc(e.purpose)}</small>`, e.verified ? '<span class="tag live">Active</span>' : e.confidential ? '<span class="tag restricted">Not yet open</span>' : '<span class="tag planned">Being activated</span>', e.verified ? `<a class="mail" href="mailto:${email(e.local)}">${email(e.local)}</a>` : e.confidential ? "Follow the instructions on the linked page" : `Use ${PRIMARY_EMAIL} meanwhile`])) +
+  note("Each address was switched on only after a test message confirmed it reaches the right person. Whistleblowing and data-breach reports go only to a separate confidential inbox, never to the relations office or a shared system. If you are unsure which address to use, write to " + PRIMARY_EMAIL + "."), { alt: true, eyebrow: "Directory", title: "Contact channels by purpose" })}
 ${contactBlock({ source: "contact", topics: ["General enquiry", "Business or government partnership", "Our products and services", "Supplier or vendor", "Careers", "Media", "Privacy or PAIA request", "Something else"], title: "Send an enquiry" })}`,
   },
   {
@@ -134,8 +133,9 @@ ${band(note("<strong>Emergencies.</strong> If someone is in danger, contact the 
     path: "/report/whistleblowing/", title: "Whistleblowing", trail: [["Report a concern", "/report/"], ["Whistleblowing", "/report/whistleblowing/"]],
     description: "How to report suspected wrongdoing at Lunanele Holdings confidentially, and your protections under the Protected Disclosures Act.",
     body: () => `${hero({ eyebrow: "Whistleblowing", title: "Speak up safely.", lead: "If you suspect wrongdoing in the Lunanele group, you can report it. You are protected by law when you make a disclosure in good faith." })}
-${band(note("<strong>The dedicated confidential reporting channel is not yet open.</strong> Until it is, this website does not collect whistleblowing reports through any form or general mailbox, so that your report cannot reach anyone who should not see it.", "stop") +
-`<div class="prose"><h3>How to report now</h3>${NO_SENSITIVE_FIRST_CONTACT("matter")}
+${band(note("<strong>Do not use the website forms or any other Lunanele address for a whistleblowing report.</strong> Only the confidential address below reaches the person authorised to receive reports; it is kept separate from the group's shared mailboxes.", "stop") +
+`<div class="prose"><h3>How to report</h3><p>Email ${emailLine("whistleblowing", "Confidential report")}. Describe what happened, who was involved, when and where, and any evidence that exists. You may report anonymously by writing from an email account that does not identify you; if you do, check that account for questions, because we cannot otherwise follow up.</p>
+<p>If you would rather agree a different secure way to talk first, send a short message to the same address saying only how and when you can be safely contacted.</p>
 <h3>Reporting outside the group</h3><p>The Protected Disclosures Act 26 of 2000 also protects disclosures made in good faith to bodies such as the <a href="https://www.pprotect.org/">Public Protector</a> or the Auditor-General, and to a legal adviser. Criminal matters can be reported to the South African Police Service.</p>
 <h3>Our commitments</h3><ul><li>Reports are seen only by the founder or a person specifically authorised by the board, never by trainees, general staff or AI tools.</li><li>Your identity is kept confidential unless the law requires otherwise or you agree.</li><li>No one will be victimised for a report made in good faith.</li><li>Each report receives a case reference and a record of how it was handled.</li></ul></div>`, { eyebrow: "Confidential reporting", title: "How to make a report" })}`,
   },
@@ -143,8 +143,8 @@ ${band(note("<strong>The dedicated confidential reporting channel is not yet ope
     path: "/report/data-breach/", title: "Data Breach Reporting", trail: [["Report a concern", "/report/"], ["Data breach", "/report/data-breach/"]],
     description: "How to report a suspected personal-information breach involving Lunanele Holdings, and how to complain to the Information Regulator.",
     body: () => `${hero({ eyebrow: "Data breach reporting", title: "Report a suspected data breach.", lead: "If you believe personal information held by Lunanele or one of its subsidiaries has been lost, exposed or accessed without authority, tell us quickly." })}
-${band(note("<strong>The dedicated breach-reporting channel is not yet open.</strong> Do not send personal information, screenshots of exposed data or evidence through the website forms or general email.", "stop") +
-`<div class="prose"><h3>How to report now</h3>${NO_SENSITIVE_FIRST_CONTACT("breach or the exposed information")}
+${band(note("<strong>Use only the breach-reporting address below.</strong> Do not send breach reports through the website forms or any other Lunanele address, and do not attach the exposed personal information itself.", "stop") +
+`<div class="prose"><h3>How to report</h3><p>Email ${emailLine("databreach", "Data breach report")}. Say what information is affected, where and when you saw it, and how to reach you. Describe exposed data instead of copying it; we will ask for anything else we need through a secure route.</p>
 <h3>What we will do</h3><ul><li>Assess and contain the breach.</li><li>Notify the Information Regulator and affected people as soon as reasonably possible, as POPIA section 22 requires.</li><li>Record the incident with a case reference.</li></ul>
 <h3>Complaining to the regulator</h3><p>You may also report or complain directly to the <a href="https://inforegulator.org.za/">Information Regulator</a>.</p></div>`, { eyebrow: "Breach reporting", title: "What to do" })}`,
   },
@@ -152,8 +152,7 @@ ${band(note("<strong>The dedicated breach-reporting channel is not yet open.</st
     path: "/report/security/", title: "Security and Abuse Reporting", trail: [["Report a concern", "/report/"], ["Security and abuse", "/report/security/"]],
     description: "Report a security vulnerability, cybersecurity incident or abuse involving Lunanele Holdings websites and services. Coordinated disclosure policy.",
     body: () => `${hero({ eyebrow: "Security and abuse reporting", title: "Help us keep our systems safe.", lead: "We welcome reports of vulnerabilities in our websites and products, and of abuse involving our domains." })}
-${band(`<div class="prose"><h3>How to report</h3><p>Email <a class="mail" href="mailto:${PRIMARY_EMAIL}?subject=${encodeURIComponent("Security report")}">${PRIMARY_EMAIL}</a> with the subject “Security report”. Describe the issue, the affected address and how to reproduce it. Do not include personal data you may have seen; describe it instead. Our machine-readable contact is at <a href="/.well-known/security.txt">/.well-known/security.txt</a>.</p>
-<p>Dedicated abuse mailbox: ${emailLine("abuse", "Security report")}</p>
+${band(`<div class="prose"><h3>How to report</h3><p>Email ${emailLine("security", "Security report")} with the subject “Security report”. Describe the issue, the affected address and how to reproduce it. Do not include personal data you may have seen; describe it instead. Our machine-readable contact is at <a href="/.well-known/security.txt">/.well-known/security.txt</a>.</p>
 <h3>Rules for testing</h3><ul><li>Test only lunaneleholdings.com and its subdomains, and only to the extent needed to show the issue.</li><li>Do not access, change or delete other people's data, disrupt services, or use social engineering or physical attacks.</li><li>Give us reasonable time to fix the issue before disclosing it.</li></ul>
 <p>Testing outside these rules may be an offence under the Cybercrimes Act 19 of 2020. We will not pursue good-faith researchers who follow them.</p>
 <h3 id="abuse">Abuse and phishing</h3><p>If you received spam or phishing that appears to come from a Lunanele address, forward it as an attachment with the subject “Abuse report”, and read our <a href="/fraud-awareness/">fraud awareness</a> guidance.</p>

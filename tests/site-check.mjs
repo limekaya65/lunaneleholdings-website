@@ -46,7 +46,14 @@ for (const f of pages) {
   if (noindex && inSitemap.has(path)) errors.push(`${rel}: noindex page listed in sitemap`);
 }
 for (const p of inSitemap) if (!resolves(p)) errors.push(`sitemap: ${p} does not resolve`);
-// Confidential addresses must never be published as links.
-for (const f of pages) if (/mailto:(whistleblowing|databreach)@/.test(readFileSync(f, "utf8"))) errors.push(`${f.slice(PUB.length)}: confidential address published`);
+// Confidential addresses may be published only once verified (routed to the confidential inbox),
+// and only on their own reporting page and the contact directory.
+const ROUTING = JSON.parse(readFileSync(new URL("../site/routing.json", import.meta.url), "utf8"));
+const CONF_PAGES = { whistleblowing: ["/report/whistleblowing/index.html", "/contact/index.html"], databreach: ["/report/data-breach/index.html", "/contact/index.html"] };
+for (const f of pages) for (const [local, allowed] of Object.entries(CONF_PAGES)) {
+  if (!new RegExp(`mailto:${local}@`).test(readFileSync(f, "utf8"))) continue;
+  if (!ROUTING.mailboxes[local].verified) errors.push(`${f.slice(PUB.length)}: unverified confidential address ${local}@ published`);
+  else if (!allowed.includes(f.slice(PUB.length))) errors.push(`${f.slice(PUB.length)}: confidential address ${local}@ published outside its reporting page`);
+}
 if (errors.length) { console.error(errors.join("\n")); console.error(`\n${errors.length} problem(s).`); process.exit(1); }
 console.log(`Site check passed: ${pages.length} pages, ${links} internal links, ${inSitemap.size} sitemap URLs.`);

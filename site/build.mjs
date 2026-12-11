@@ -37,7 +37,7 @@ emit("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http
 emit("robots.txt", `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /app/\nDisallow: /products/*?\n\nSitemap: ${SITE.origin}/sitemap.xml\n`);
 
 // RFC 9116 security.txt
-emit(".well-known/security.txt", `Contact: mailto:relations@lunaneleholdings.com\nExpires: 2027-12-10T00:00:00.000Z\nPreferred-Languages: en\nCanonical: ${SITE.origin}/.well-known/security.txt\nPolicy: ${SITE.origin}/report/security/\n`);
+emit(".well-known/security.txt", `Contact: mailto:security@lunaneleholdings.com\nExpires: 2027-12-10T00:00:00.000Z\nPreferred-Languages: en\nCanonical: ${SITE.origin}/.well-known/security.txt\nPolicy: ${SITE.origin}/report/security/\n`);
 
 // Subdomain routing table for the Worker (kept in one place with the content).
 emit("../site/subdomains.json", JSON.stringify(Object.fromEntries(SUBDOMAINS.map(([sub, path, , state]) => [sub, { path, restricted: state === "restricted" }])), null, 2) + "\n");

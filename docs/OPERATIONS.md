@@ -51,7 +51,7 @@ None of these subdomains, apart from www and tech, resolved on 10 December 2026.
 
 The departmental register has **38 addresses** (`EMAILS` in `site/data.mjs`, in register order). Seven earlier addresses that pages already refer to (office@, communications@, stakeholders@, trainees@, popia@, paia@, abuse@) are kept and marked `legacy: true`.
 
-The only address confirmed as working is **relations@lunaneleholdings.com**. Every other address appears on /contact/ as "being activated", and visitors are told to write to relations@ in the meantime.
+**All 38 register addresses are live (11 December 2026).** They are routed with Google Workspace recipient address maps and confirmed with test messages. The 7 legacy addresses are not routed and no page uses them. To add an address later, follow the steps below and set `verified: true` only after its test message arrives.
 
 ### Where mail is hosted
 
