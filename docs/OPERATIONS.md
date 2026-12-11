@@ -53,28 +53,32 @@ The departmental register has **38 addresses** (`EMAILS` in `site/data.mjs`, in 
 
 The only address confirmed as working is **relations@lunaneleholdings.com**. Every other address appears on /contact/ as "being activated", and visitors are told to write to relations@ in the meantime.
 
+### Where mail is hosted
+
+lunaneleholdings.com mail is on **Google Workspace** (Business Standard); relations@ is a Workspace mailbox. Route the departmental addresses **in Google Workspace**. Do **not** enable Cloudflare Email Routing: it replaces the MX records and would cut off relations@. `scripts/email-routing.mjs` refuses to run while Cloudflare Email Routing is off.
+
 ### Routing plan
 
 | Addresses | Destination |
 |---|---|
-| whistleblowing@, databreach@ | The designated **confidential** inbox only. Never the group inbox, never a shared system |
-| The other 36 register addresses | The designated, verified **group** inbox |
+| whistleblowing@, databreach@ | The designated **confidential** inbox only (an outside Gmail account, so reports are not readable by Workspace admins or shared staff). Never relations@ |
+| The other 36 register addresses | relations@lunaneleholdings.com |
 
-### Activating the routes
+### Activating the routes (Google Admin console, no DNS change)
 
-1. Cloudflare dashboard → Email Routing → Destination addresses: add the group inbox and the confidential inbox, then click the verification link Cloudflare emails to each.
-2. Create an API token: My Profile → API Tokens → Create → Custom, permission *Zone · Email Routing Rules · Edit*, zone lunaneleholdings.com.
-3. Dry run, then apply (nothing is deleted or edited; existing rules are reported):
+1. admin.google.com → Apps → Google Workspace → Gmail → **Routing** → **Recipient address map** → Configure.
+2. Name it "Departmental addresses". Messages to affect: **All incoming messages**. Add the mappings in bulk (one `address, destination` per line). The list for relations@ is generated with:
 
    ```
-   CF_API_TOKEN=... CF_ZONE_ID=... GROUP_INBOX=... CONFIDENTIAL_INBOX=... node scripts/email-routing.mjs
-   CF_API_TOKEN=... CF_ZONE_ID=... GROUP_INBOX=... CONFIDENTIAL_INBOX=... node scripts/email-routing.mjs --apply
+   node -e 'const r=require("./site/routing.json");for(const[l,b]of Object.entries(r.mailboxes))if(b.register&&!b.confidential&&l!=="relations")console.log(`${l}@lunaneleholdings.com, relations@lunaneleholdings.com`)'
    ```
 
-4. From an outside account, send a test message to each address and confirm it arrives.
+   Add whistleblowing@ and databreach@ → the confidential inbox as a **separate** recipient address map setting named "Confidential reporting", so it can be audited and restricted separately.
+3. Save. Changes can take up to an hour.
+4. From an outside account, send a test message to each address and confirm it arrives in the right inbox. The confidential addresses must arrive **only** in the confidential inbox.
 5. Set `verified: true` on each confirmed address in `site/data.mjs`, run `node site/build.mjs`, commit and push. Only then does the site publish it as a working address.
 
-**Outgoing mail.** Email Routing only forwards incoming mail. Replying *as* a departmental address needs a separate setup: a "Send mail as" alias in the group inbox (Google Workspace or Gmail) with SMTP, or Cloudflare Email Sending. Until that is set up, replies come from the destination inbox.
+**Outgoing mail.** A recipient address map only delivers incoming mail. To reply *as* a department, add that address as an **alias** of relations@ (Admin console → Directory → Users → relations@ → Alternate email addresses; up to 30 per user), then in relations@'s Gmail: Settings → Accounts → Send mail as → add it. An address that is an alias no longer needs a map entry. Never add whistleblowing@ or databreach@ as aliases of a shared mailbox.
 
 **whistleblowing@ and databreach@.** After their routes are verified, update `/report/whistleblowing/` and `/report/data-breach/` to publish them. The website enquiry API keeps refusing these topics, so confidential reports never enter the general database.
 

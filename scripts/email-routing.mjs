@@ -1,3 +1,8 @@
+// NOTE (11 Dec 2026): lunaneleholdings.com mail is hosted on Google Workspace, so departmental
+// addresses are routed in the Google Admin console (docs/OPERATIONS.md), NOT with this script.
+// It is kept only for the case where mail is ever moved to Cloudflare Email Routing, and it refuses
+// to run unless Email Routing is already enabled on the zone (so it can never displace Workspace MX).
+//
 // Creates the Cloudflare Email Routing rules for the 38-address departmental register.
 // Safe by default: without --apply it only prints what it would do. It never deletes or edits a
 // rule that already exists for an address (it reports it instead), and never touches MX/DNS.
@@ -34,6 +39,12 @@ const api = async (path, init = {}) => {
   return body;
 };
 
+const { result: settings } = await api("");
+if (!settings?.enabled) {
+  console.error("Email Routing is not enabled on this zone: the domain's mail is handled elsewhere (Google Workspace).\nEnabling it would replace the MX records and cut off the existing mailboxes. Nothing was changed.");
+  process.exit(3);
+}
+
 const existing = new Map();
 for (let page = 1; ; page++) {
   const { result, result_info } = await api(`/rules?per_page=50&page=${page}`);
@@ -45,6 +56,7 @@ let created = 0, present = 0, mismatched = 0;
 for (const [local, box] of Object.entries(mailboxes).filter(([, b]) => b.register || LEGACY)) {
   const address = `${local}@lunaneleholdings.com`;
   const dest = box.confidential ? CONFIDENTIAL_INBOX : GROUP_INBOX;
+  if (address.toLowerCase() === dest.toLowerCase()) { console.log(`SKIP     ${address} is the destination itself`); continue; }
   const rule = existing.get(address);
   if (rule) {
     const targets = (rule.actions || []).flatMap((a) => a.value || []);
