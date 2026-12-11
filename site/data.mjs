@@ -31,23 +31,88 @@ export const SITE = {
 //                    verified, the site gives no email address at all for these reports.
 // ---------------------------------------------------------------------------------------------
 export const EMAILS = [
-  { local: "relations", purpose: "Corporate relations and all general correspondence", page: "/contact/", verified: true },
-  { local: "office", purpose: "Executive office", page: "/leadership/", verified: false },
-  { local: "enquiries", purpose: "General enquiries", page: "/contact/", verified: false },
-  { local: "communications", purpose: "Corporate communications", page: "/communications/", verified: false },
-  { local: "media", purpose: "Media and press centre", page: "/media/", verified: false },
-  { local: "partnerships", purpose: "Strategic partnerships", page: "/partnerships/", verified: false },
-  { local: "stakeholders", purpose: "Stakeholder engagement", page: "/stakeholders/", verified: false },
-  { local: "careers", purpose: "Careers portal", page: "/careers/", verified: false },
-  { local: "trainees", purpose: "Internship and traineeship portal", page: "/careers/traineeships/", verified: false },
-  { local: "informationofficer", purpose: "Information Officer (POPIA and PAIA)", page: "/privacy-centre/", verified: false },
-  { local: "privacy", purpose: "Privacy centre", page: "/privacy-centre/", verified: false },
-  { local: "popia", purpose: "POPIA enquiries and data subject requests", page: "/popia/", verified: false },
-  { local: "paia", purpose: "Requests for access to information", page: "/paia/", verified: false },
-  { local: "whistleblowing", purpose: "Confidential whistleblowing reports", page: "/report/whistleblowing/", verified: false, confidential: true },
-  { local: "databreach", purpose: "Personal-information breach reports", page: "/report/data-breach/", verified: false, confidential: true },
-  { local: "abuse", purpose: "Security, abuse and vulnerability reports", page: "/report/security/", verified: false },
+  // The 38-address departmental register (December 2026). Order follows the register.
+  { local: "relations", dept: "Stakeholder relations", purpose: "Corporate relations and all general correspondence", page: "/contact/", verified: true },
+  { local: "info", dept: "General information", purpose: "General information", page: "/contact/", verified: false },
+  { local: "enquiries", dept: "General enquiries", purpose: "General enquiries", page: "/contact/", verified: false },
+  { local: "chairperson", dept: "Executive office", purpose: "Office of the chairperson", page: "/leadership/", verified: false },
+  { local: "governance", dept: "Corporate governance", purpose: "Corporate governance", page: "/governance/", verified: false },
+  { local: "legal", dept: "Legal affairs", purpose: "Legal affairs", page: "/governance/", verified: false },
+  { local: "compliance", dept: "Regulatory compliance", purpose: "Regulatory compliance", page: "/compliance/", verified: false },
+  { local: "privacy", dept: "Data protection", purpose: "Privacy centre", page: "/privacy-centre/", verified: false },
+  { local: "informationofficer", dept: "Information Officer", purpose: "Information Officer (POPIA and PAIA)", page: "/privacy-centre/", verified: false },
+  { local: "whistleblowing", dept: "Confidential reporting", purpose: "Confidential whistleblowing reports", page: "/report/whistleblowing/", verified: false, confidential: true },
+  { local: "databreach", dept: "Data breach reporting", purpose: "Personal-information breach reports", page: "/report/data-breach/", verified: false, confidential: true },
+  { local: "security", dept: "Cybersecurity", purpose: "Cybersecurity and vulnerability reports", page: "/report/security/", verified: false },
+  { local: "fraud", dept: "Fraud reporting", purpose: "Fraud and impersonation reports", page: "/fraud-awareness/", verified: false },
+  { local: "careers", dept: "Recruitment", purpose: "Careers portal", page: "/careers/", verified: false },
+  { local: "hr", dept: "Human resources", purpose: "Human resources", page: "/careers/", verified: false },
+  { local: "procurement", dept: "Procurement", purpose: "Procurement", page: "/procurement/", verified: false },
+  { local: "suppliers", dept: "Supplier management", purpose: "Supplier registration and management", page: "/procurement/", verified: false },
+  { local: "tenders", dept: "Tender management", purpose: "Tender management", page: "/procurement/", verified: false },
+  { local: "finance", dept: "Finance", purpose: "Finance", page: "/investors/", verified: false },
+  { local: "accounts", dept: "Accounting", purpose: "Accounts payable and receivable", page: "/investors/", verified: false },
+  { local: "billing", dept: "Customer billing", purpose: "Customer billing", page: "/support/", verified: false },
+  { local: "treasury", dept: "Treasury", purpose: "Treasury", page: "/capital/", verified: false },
+  { local: "sales", dept: "Sales", purpose: "Sales, demonstrations and quotes", page: "/products/", verified: false },
+  { local: "support", dept: "Customer support", purpose: "Customer support", page: "/support/", verified: false },
+  { local: "complaints", dept: "Complaints", purpose: "Complaints", page: "/stakeholders/", verified: false },
+  { local: "partnerships", dept: "Strategic partnerships", purpose: "Strategic partnerships", page: "/partnerships/", verified: false },
+  { local: "media", dept: "Media relations", purpose: "Media and press centre", page: "/media/", verified: false },
+  { local: "marketing", dept: "Marketing", purpose: "Marketing", page: "/communications/", verified: false },
+  { local: "government", dept: "Government relations", purpose: "Government relations", page: "/stakeholders/", verified: false },
+  { local: "projects", dept: "Project development", purpose: "Project development", page: "/infrastructure/", verified: false },
+  { local: "research", dept: "Research", purpose: "Research", page: "/technology/", verified: false },
+  { local: "innovation", dept: "Innovation", purpose: "Innovation", page: "/technology/", verified: false },
+  { local: "developers", dept: "Developer relations", purpose: "Developer relations", page: "/products/", verified: false },
+  { local: "agribusiness", dept: "Agribusiness", purpose: "Lunanele Agribusiness", page: "/agriculture/", verified: false },
+  { local: "infrastructure", dept: "Infrastructure", purpose: "Lunanele Infrastructure", page: "/infrastructure/", verified: false },
+  { local: "technology", dept: "Technology", purpose: "Lunanele Innovation Technology", page: "/technology/", verified: false },
+  { local: "capital", dept: "Capital", purpose: "Lunanele Capital", page: "/capital/", verified: false },
+  { local: "fxtrading", dept: "FX Trading", purpose: "Lunanele FX Trading", page: "/fx-trading/", verified: false },
+  // Earlier addresses that are already referenced by pages. Kept so no existing page loses its line.
+  { local: "office", dept: "Executive office", purpose: "Executive office", page: "/leadership/", verified: false, legacy: true },
+  { local: "communications", dept: "Marketing", purpose: "Corporate communications", page: "/communications/", verified: false, legacy: true },
+  { local: "stakeholders", dept: "Stakeholder relations", purpose: "Stakeholder engagement", page: "/stakeholders/", verified: false, legacy: true },
+  { local: "trainees", dept: "Recruitment", purpose: "Internship and traineeship portal", page: "/careers/traineeships/", verified: false, legacy: true },
+  { local: "popia", dept: "Information Officer", purpose: "POPIA enquiries and data subject requests", page: "/popia/", verified: false, legacy: true },
+  { local: "paia", dept: "Information Officer", purpose: "Requests for access to information", page: "/paia/", verified: false, legacy: true },
+  { local: "abuse", dept: "Cybersecurity", purpose: "Security, abuse and vulnerability reports", page: "/report/security/", verified: false, legacy: true },
 ];
+export const REGISTER_SIZE = 38;
+
+// ---------------------------------------------------------------------------------------------
+// Departmental routing of website enquiries. Every enquiry gets one department (a mailbox above).
+// The first matching TOPIC rule wins; otherwise the page it came from decides; otherwise
+// enquiries@. Confidential reports never reach this table: the API refuses them.
+// Until a department mailbox is verified, its enquiries are still emailed to relations@,
+// tagged with the department, so nothing is lost.
+// ---------------------------------------------------------------------------------------------
+export const TOPIC_ROUTES = [
+  ["fraud|impersonat|fake job|verify a message", "fraud"],
+  ["privacy|paia|popia", "informationofficer"],
+  ["security check|vulnerab", "security"],
+  ["career|recruit|trainee|internship|work-integrated|future roles", "careers"],
+  ["supplier|vendor|subcontractor", "suppliers"],
+  ["procurement", "procurement"],
+  ["tender", "tenders"],
+  ["billing|invoice", "billing"],
+  ["support", "support"],
+  ["complaint", "complaints"],
+  ["interview|request for comment|fact check|brand asset|^media$", "media"],
+  ["partner|joint venture|reseller", "partnerships"],
+  ["government|municipalit|regulator|institution", "government"],
+  ["bank|development finance|funding", "finance"],
+  ["verification or audit", "governance"],
+  ["demonstration|quote|early-access|register interest|product", "sales"],
+];
+export const SOURCE_ROUTES = {
+  agriculture: "agribusiness", infrastructure: "infrastructure", technology: "technology", capital: "capital",
+  product: "sales", products: "sales", support: "support", careers: "careers", traineeships: "careers",
+  procurement: "procurement", media: "media", partnerships: "partnerships", stakeholders: "relations",
+  investors: "relations", fraud: "fraud",
+};
+export const DEFAULT_ROUTE = "enquiries";
 export const email = (local) => `${local}@lunaneleholdings.com`;
 export const PRIMARY_EMAIL = email("relations");
 

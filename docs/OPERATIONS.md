@@ -49,15 +49,45 @@ None of these subdomains, apart from www and tech, resolved on 10 December 2026.
 
 ## Email addresses
 
-The only address confirmed as working is **relations@lunaneleholdings.com**. Every other address in the directory appears on the site as "being activated", and visitors are told to write to relations@ in the meantime.
+The departmental register has **38 addresses** (`EMAILS` in `site/data.mjs`, in register order). Seven earlier addresses that pages already refer to (office@, communications@, stakeholders@, trainees@, popia@, paia@, abuse@) are kept and marked `legacy: true`.
 
-To mark an address as working:
+The only address confirmed as working is **relations@lunaneleholdings.com**. Every other address appears on /contact/ as "being activated", and visitors are told to write to relations@ in the meantime.
 
-1. Create the route, as a Cloudflare Email Routing rule or a Google Workspace alias.
-2. Send a test message from an outside account and confirm that it arrives.
-3. Set `verified: true` on that address in `site/data.mjs`, rebuild and push.
+### Routing plan
 
-**whistleblowing@ and databreach@** must route only to the specifically authorised confidential destination, never to a shared inbox or a general-purpose system. Their addresses are not published. To open those channels, first confirm who receives the reports and how they are protected; then update `/report/whistleblowing/` and `/report/data-breach/`.
+| Addresses | Destination |
+|---|---|
+| whistleblowing@, databreach@ | The designated **confidential** inbox only. Never the group inbox, never a shared system |
+| The other 36 register addresses | The designated, verified **group** inbox |
+
+### Activating the routes
+
+1. Cloudflare dashboard → Email Routing → Destination addresses: add the group inbox and the confidential inbox, then click the verification link Cloudflare emails to each.
+2. Create an API token: My Profile → API Tokens → Create → Custom, permission *Zone · Email Routing Rules · Edit*, zone lunaneleholdings.com.
+3. Dry run, then apply (nothing is deleted or edited; existing rules are reported):
+
+   ```
+   CF_API_TOKEN=... CF_ZONE_ID=... GROUP_INBOX=... CONFIDENTIAL_INBOX=... node scripts/email-routing.mjs
+   CF_API_TOKEN=... CF_ZONE_ID=... GROUP_INBOX=... CONFIDENTIAL_INBOX=... node scripts/email-routing.mjs --apply
+   ```
+
+4. From an outside account, send a test message to each address and confirm it arrives.
+5. Set `verified: true` on each confirmed address in `site/data.mjs`, run `node site/build.mjs`, commit and push. Only then does the site publish it as a working address.
+
+**Outgoing mail.** Email Routing only forwards incoming mail. Replying *as* a departmental address needs a separate setup: a "Send mail as" alias in the group inbox (Google Workspace or Gmail) with SMTP, or Cloudflare Email Sending. Until that is set up, replies come from the destination inbox.
+
+**whistleblowing@ and databreach@.** After their routes are verified, update `/report/whistleblowing/` and `/report/data-breach/` to publish them. The website enquiry API keeps refusing these topics, so confidential reports never enter the general database.
+
+### Departmental routing of website enquiries
+
+Every form submission is assigned a department (`TOPIC_ROUTES`, then `SOURCE_ROUTES`, then enquiries@ in `site/data.mjs`, built into `site/routing.json`). The department is:
+
+- stored with the enquiry (`topic … → <mailbox>`);
+- shown in the notification email;
+- returned to the visitor with the reference number;
+- passed to LunaCore.
+
+Until department mailboxes are verified, notifications still go to relations@, so nothing is lost. The build fails if a route points at a confidential mailbox.
 
 ## Enquiries and LunaCore
 

@@ -1,5 +1,6 @@
 import { handleAdmin, currentUser } from "./admin.js";
 import SUBDOMAINS from "./site/subdomains.json";
+import ROUTING from "./site/routing.json";
 
 // Lunanele Holdings website worker.
 // Static files in /public are served by Cloudflare first (see wrangler.toml). The Worker runs for:
@@ -31,6 +32,15 @@ export const plain = (v) => String(v).replace(/[<>&"']/g, (c) => ({ "<": "&lt;",
 // Confidential reports must never travel through the general enquiry system.
 export const CONFIDENTIAL_TOPIC = /whistle|breach|corrupt|bribe|protected disclosure/i;
 
+// Departmental routing (site/data.mjs → site/routing.json). Returns { local, dept, address }.
+const TOPIC_RULES = ROUTING.topics.map(([re, local]) => [new RegExp(re, "i"), local]);
+export function routeDepartment(topic, source) {
+  const hit = TOPIC_RULES.find(([re]) => re.test(topic || ""));
+  const local = hit?.[1] || ROUTING.sources[String(source || "").split(":")[0]] || ROUTING.fallback;
+  const box = ROUTING.mailboxes[local];
+  return { local, dept: box.dept, address: `${local}@${APEX}`, verified: box.verified };
+}
+
 // Emails relations@ via the lunanele-email worker (service binding, never public internet).
 async function notify(env, e) {
   if (!env.EMAILER) return;
@@ -41,7 +51,7 @@ async function notify(env, e) {
       body: JSON.stringify({
         name: plain(`${e.name}${e.organisation ? " (" + e.organisation + ")" : ""}`),
         email: plain(e.email),
-        message: plain(`[Website enquiry ${e.ref}: ${e.topic || "General"}]\n\n${e.message}`),
+        message: plain(`[Website enquiry ${e.ref}: ${e.topic || "General"}]\nDepartment: ${e.route.dept} (${e.route.address}${e.route.verified ? "" : ", mailbox not yet verified"})\n\n${e.message}`),
       }),
     });
   } catch (err) {
@@ -61,7 +71,7 @@ async function forwardToLunaCore(env, e) {
     await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: e.name.slice(0, 100), contact: e.email, message: `[${e.ref} · ${e.topic}]\n${e.message}`.slice(0, 3000), consent: true, website: "" }),
+      body: JSON.stringify({ name: e.name.slice(0, 100), contact: e.email, message: `[${e.ref} · ${e.route.dept} · ${e.topic}]\n${e.message}`.slice(0, 3000), consent: true, website: "" }),
     });
   } catch (err) {
     console.error("lunacore forward failed", err);
@@ -202,7 +212,8 @@ export default {
         return json({ error: "Too many enquiries. Please try again later or WhatsApp us." }, 429);
       }
 
-      const storedTopic = source ? `${topic} [${source}]`.slice(0, 140) : topic;
+      const route = routeDepartment(topic, source);
+      const storedTopic = `${source ? `${topic} [${source}]` : topic} → ${route.local}`.slice(0, 160);
       try {
         const res = await env.DB.prepare(
           "INSERT INTO enquiries (name, email, organisation, topic, message, country, user_agent) VALUES (?, ?, ?, ?, ?, ?, ?)"
@@ -210,9 +221,9 @@ export default {
           .bind(name, email, organisation, storedTopic, message, request.cf?.country || null, clean(request.headers.get("User-Agent"), 300))
           .run();
         const ref = `LH-${String(res?.meta?.last_row_id ?? Date.now()).padStart(6, "0")}`;
-        const e = { name, email, organisation, topic: storedTopic, source, message, ref };
+        const e = { name, email, organisation, topic: storedTopic, source, message, ref, route };
         ctx.waitUntil(Promise.all([notify(env, e), forwardToLunaCore(env, e)]));
-        return json({ ok: true, ref });
+        return json({ ok: true, ref, department: route.dept });
       } catch (err) {
         console.error("enquiry insert failed", err);
         return json({ error: "Could not save enquiry" }, 500);
