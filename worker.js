@@ -1,4 +1,4 @@
-import { handleAdmin, currentUser } from "./admin.js";
+import { handleAdmin, currentUser, safeEqual } from "./admin.js";
 import SUBDOMAINS from "./site/subdomains.json";
 import ROUTING from "./site/routing.json";
 
@@ -20,7 +20,8 @@ const json = (data, status = 200, extra = {}) =>
 // Admin = signed-in admin session, or (for scripts) a Bearer ADMIN_TOKEN secret.
 const isAdmin = async (request, env) => {
   const auth = request.headers.get("Authorization") || "";
-  if (env.ADMIN_TOKEN && env.ADMIN_TOKEN.length >= 24 && auth === `Bearer ${env.ADMIN_TOKEN}`) return true;
+  // Compared in constant time, so response timing does not reveal how much of a guess was right.
+  if (env.ADMIN_TOKEN && env.ADMIN_TOKEN.length >= 24 && safeEqual(auth, `Bearer ${env.ADMIN_TOKEN}`)) return true;
   return Boolean(await currentUser(request, env));
 };
 
