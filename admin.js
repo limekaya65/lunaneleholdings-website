@@ -190,7 +190,7 @@ async function pbkdf2(password, saltHex, iterations = PBKDF2_ITERATIONS) {
   return hex(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations }, key, 256));
 }
 
-function safeEqual(a, b) {
+export function safeEqual(a, b) {
   const x = enc.encode(a), y = enc.encode(b);
   let d = x.length ^ y.length;
   for (let i = 0; i < Math.max(x.length, y.length); i++) d |= (x[i] ?? 0) ^ (y[i] ?? 0);
