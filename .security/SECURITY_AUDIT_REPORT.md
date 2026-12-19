@@ -36,4 +36,4 @@ semgrep 0, gitleaks 0 on the changed files.
 This repository is public, so open (unfixed) findings and residual risks are not published here. They are recorded in the group's private security report.
 
 ## Mandate documents not produced
-Threat model, DAST report, infrastructure verification and independent review are not produced in this pass, because they need a deployed test environment, access to live settings or a second reviewer. They are the remaining gates before SECURITY GATE PASSED.
+A threat model is in `THREAT_MODEL.md` (added 2026-12-19, with a second-pass review of the fixes). A DAST report, infrastructure verification and an independent human review are not produced in this pass, because they need a deployed test environment, access to live settings or a second reviewer. They are the remaining gates before SECURITY GATE PASSED.
