@@ -18,9 +18,19 @@ const json = (data, status = 200, extra = {}) =>
   });
 
 // Admin = signed-in admin session, or (for scripts) a Bearer ADMIN_TOKEN secret.
-const isAdmin = async (request, env) => {
+// Constant-time comparison of SHA-256 digests, so response timing reveals nothing about the token.
+const sameSecret = async (a, b) => {
+  const enc = new TextEncoder();
+  const [x, y] = await Promise.all([crypto.subtle.digest("SHA-256", enc.encode(a)), crypto.subtle.digest("SHA-256", enc.encode(b))]);
+  const ua = new Uint8Array(x), ub = new Uint8Array(y);
+  let diff = 0;
+  for (let i = 0; i < ua.length; i++) diff |= ua[i] ^ ub[i];
+  return diff === 0;
+};
+
+export const isAdmin = async (request, env) => {
   const auth = request.headers.get("Authorization") || "";
-  if (env.ADMIN_TOKEN && env.ADMIN_TOKEN.length >= 24 && auth === `Bearer ${env.ADMIN_TOKEN}`) return true;
+  if (env.ADMIN_TOKEN && env.ADMIN_TOKEN.length >= 24 && auth.startsWith("Bearer ") && (await sameSecret(auth.slice(7), env.ADMIN_TOKEN))) return true;
   return Boolean(await currentUser(request, env));
 };
 

@@ -194,3 +194,12 @@ test("admin listing of enquiries requires authentication", async () => {
   const res = await worker.fetch(new Request("https://lunaneleholdings.com/api/enquiries"), e, ctx);
   assert.equal(res.status, 401);
 });
+
+test("admin token: right token works, near misses and other schemes do not (audit 2026-12-18)", async () => {
+  const token = "t".repeat(32);
+  const ok = (h) => W.isAdmin(new Request("https://lunaneleholdings.com/api/enquiries", { headers: h }), { ...env().env, ADMIN_TOKEN: token });
+  assert.equal(await ok({ Authorization: `Bearer ${token}` }), true);
+  assert.equal(await ok({ Authorization: `Bearer ${token}x` }), false);
+  assert.equal(await ok({ Authorization: `Basic ${token}` }), false);
+  assert.equal(await ok({ Authorization: `Bearer ${"t".repeat(31)}` }), false);
+});
