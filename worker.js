@@ -141,7 +141,7 @@ async function status(env) {
   return json({ checked_at: new Date().toISOString(), components: { website: { state: "up" }, enquiries: { state: enquiries }, gateway: { state: gateway }, email: { state: email } } }, 200, { "Cache-Control": "public, max-age=60" });
 }
 
-export default {
+const site = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
@@ -269,5 +269,38 @@ export default {
     // Anything else that isn't a static file: a real 404 (previously the homepage was returned
     // with status 200, which search engines treat as duplicate "soft 404" pages).
     return notFound(request, env);
+  },
+};
+
+// Test copy (Worker lunaneleholdings-website-test, wrangler.toml [env.test]). Same site, served on
+// workers.dev with run_worker_first = true so that every response, static files included, is marked
+// noindex and robots.txt blocks all crawlers. Production (LUNANELE_ENV unset) is unchanged.
+export function isTestCopy(env) {
+  return env?.LUNANELE_ENV === "test";
+}
+
+const TEST_ROBOTS = "User-agent: *\nDisallow: /\n";
+
+async function testCopyFetch(request, env, ctx) {
+  const url = new URL(request.url);
+  if (url.pathname === "/robots.txt") {
+    return new Response(TEST_ROBOTS, { headers: { "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store" } });
+  }
+  let res = await site.fetch(request, env, ctx);
+  // With run_worker_first = true the Worker also sees requests for static files; the site's own
+  // handler answers those with its 404 page, so serve the file instead when one exists.
+  if (res.status === 404 && (request.method === "GET" || request.method === "HEAD") && env.ASSETS) {
+    const file = await env.ASSETS.fetch(request);
+    if (file.status !== 404) res = file;
+  }
+  const out = new Response(res.body, res);
+  out.headers.set("X-Robots-Tag", "noindex, nofollow");
+  return out;
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    if (isTestCopy(env)) return testCopyFetch(request, env, ctx);
+    return site.fetch(request, env, ctx);
   },
 };

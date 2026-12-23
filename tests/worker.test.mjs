@@ -194,3 +194,45 @@ test("admin listing of enquiries requires authentication", async () => {
   const res = await worker.fetch(new Request("https://lunaneleholdings.com/api/enquiries"), e, ctx);
   assert.equal(res.status, 401);
 });
+
+// Test copy (wrangler.toml [env.test]): same site on workers.dev, kept out of search engines.
+const TEST_HOST = "https://lunaneleholdings-website-test.example.workers.dev";
+const testAssets = { fetch: async (req) => {
+  const p = new URL(req.url).pathname;
+  if (p === "/404.html") return new Response("<h1>404</h1>", { status: 200 });
+  if (p === "/about/") return new Response("about page", { status: 200 });
+  return new Response("missing", { status: 404 });
+} };
+
+test("test copy switch is on only for LUNANELE_ENV=test", () => {
+  assert.equal(W.isTestCopy({ LUNANELE_ENV: "test" }), true);
+  for (const v of [undefined, "", "production", "TEST"]) assert.equal(W.isTestCopy({ LUNANELE_ENV: v }), false);
+});
+
+test("production robots.txt and headers are unchanged when the switch is off", async () => {
+  const { env: e } = env();
+  const res = await worker.fetch(new Request("https://lunaneleholdings.com/"), e, ctx);
+  assert.equal(await res.text(), "asset");
+  assert.equal(res.headers.get("X-Robots-Tag"), null);
+});
+
+test("test copy blocks every crawler and marks pages and static files noindex", async () => {
+  const { env: e } = env({ LUNANELE_ENV: "test", ASSETS: testAssets });
+  const robots = await worker.fetch(new Request(`${TEST_HOST}/robots.txt`), e, ctx);
+  assert.equal(await robots.text(), "User-agent: *\nDisallow: /\n");
+  const page = await worker.fetch(new Request(`${TEST_HOST}/about/`), e, ctx);
+  assert.equal(page.status, 200);
+  assert.equal(await page.text(), "about page");
+  assert.equal(page.headers.get("X-Robots-Tag"), "noindex, nofollow");
+  const missing = await worker.fetch(new Request(`${TEST_HOST}/no-such-page`), e, ctx);
+  assert.equal(missing.status, 404);
+  assert.equal(missing.headers.get("X-Robots-Tag"), "noindex, nofollow");
+});
+
+test("test copy sends gateway paths to its gateway binding and emails nobody", async () => {
+  const { env: e, calls } = env({ LUNANELE_ENV: "test", ASSETS: testAssets, EMAILER: undefined, GATEWAY: { fetch: async () => new Response("test gateway") } });
+  assert.equal(await (await worker.fetch(new Request(`${TEST_HOST}/security`), e, ctx)).text(), "test gateway");
+  const res = await worker.fetch(post(good), e, ctx);
+  assert.equal(res.status, 200);
+  assert.equal(calls.emailer, 0);
+});

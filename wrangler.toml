@@ -41,3 +41,41 @@ service = "lunanele-gateway"
 
 [observability]
 enabled = true
+
+# ─────────────────────────────────────────────────────────────────────────────────────────────
+# TEST COPY (Worker "lunaneleholdings-website-test"). Full guide: limekaya65/lunanele-ai,
+# edge/test-copy/README.md.   Deploy with:  npx wrangler deploy --env test
+# Same site and code, but it cannot touch live data or reach anyone:
+#   - the test database (never the live IDs above) and the test gateway (lunanele-gateway-test)
+#   - workers.dev only, never the lunaneleholdings.com custom domains; everything is marked noindex
+#   - no EMAILER binding, so enquiries sent on the test copy are saved in the test database only
+# Wrangler does not copy bindings or [vars] into an environment, so they are listed again here.
+# Test database lunanele-test-db created 23 Dec 2026.
+# ─────────────────────────────────────────────────────────────────────────────────────────────
+[env.test]
+name = "lunaneleholdings-website-test"
+workers_dev = true
+preview_urls = false
+
+[env.test.vars]
+LUNANELE_ENV = "test"
+
+[env.test.assets]
+directory = "./public"
+binding = "ASSETS"
+# Every request reaches the Worker first, so static files are marked noindex too.
+run_worker_first = true
+
+[[env.test.d1_databases]]
+binding = "DB"
+database_name = "lunanele-test-db"
+database_id = "2aff9ecd-c2fb-418f-b66f-6dd1a6ddca2d"
+
+[[env.test.d1_databases]]
+binding = "HDB"
+database_name = "lunanele-test-db"
+database_id = "2aff9ecd-c2fb-418f-b66f-6dd1a6ddca2d"
+
+[[env.test.services]]
+binding = "GATEWAY"
+service = "lunanele-gateway-test"
