@@ -50,7 +50,7 @@ enabled = true
 #   - workers.dev only, never the lunaneleholdings.com custom domains; everything is marked noindex
 #   - no EMAILER binding, so enquiries sent on the test copy are saved in the test database only
 # Wrangler does not copy bindings or [vars] into an environment, so they are listed again here.
-# TEST_D1_ID is filled in once the test database exists.
+# Test database lunanele-test-db created 23 Dec 2026.
 # ─────────────────────────────────────────────────────────────────────────────────────────────
 [env.test]
 name = "lunaneleholdings-website-test"
@@ -69,12 +69,12 @@ run_worker_first = true
 [[env.test.d1_databases]]
 binding = "DB"
 database_name = "lunanele-test-db"
-database_id = "TEST_D1_ID"
+database_id = "2aff9ecd-c2fb-418f-b66f-6dd1a6ddca2d"
 
 [[env.test.d1_databases]]
 binding = "HDB"
 database_name = "lunanele-test-db"
-database_id = "TEST_D1_ID"
+database_id = "2aff9ecd-c2fb-418f-b66f-6dd1a6ddca2d"
 
 [[env.test.services]]
 binding = "GATEWAY"
