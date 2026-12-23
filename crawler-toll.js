@@ -151,7 +151,7 @@ export function paymentRequiredResponse(url, cfg, error = "PAYMENT-SIGNATURE hea
   const body = {
     message: "AI crawlers pay per page to read this site. Pay with x402 (https://www.x402.org) and retry with a PAYMENT-SIGNATURE header. Test network only: no real money.",
     price: { usd: cfg.priceUsd, asset: "USDC", network: "Base Sepolia (testnet)" },
-    licensing: "relations@lunaneleholdings.com",
+    licensing: "https://lunaneleholdings.com/contact/",
     ...required,
   };
   return new Response(JSON.stringify(body), {
