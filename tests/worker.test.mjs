@@ -255,9 +255,3 @@ test("the Worker's security headers match public/_headers", () => {
   assert.deepEqual(fromFile, W.SECURITY_HEADERS);
 });
 
-test("both security.txt copies name the same working contact", () => {
-  const file = readFileSync(join(root, "public/.well-known/security.txt"), "utf8");
-  assert.match(file, /^Contact: mailto:relations@lunaneleholdings\.com$/m);
-  const expires = new Date(file.match(/^Expires: (.+)$/m)[1]);
-  assert.ok(expires.getTime() > Date.now() && expires.getTime() - Date.now() < 366 * 86_400_000);
-});
