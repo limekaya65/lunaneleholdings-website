@@ -12,10 +12,12 @@ preview_urls = false
 [assets]
 directory = "./public"
 binding = "ASSETS"
-# The Worker runs first only for the homepage (hostname routing of institutional subdomains) and
-# /products (admin API that shares its name with the /products/ catalogue). Everything else is
-# served as a static file first, so asset requests stay free and fast.
-run_worker_first = ["/", "/products"]
+# The Worker runs first for the homepage (hostname routing of institutional subdomains), /products
+# (admin API that shares its name with the /products/ catalogue) and the content pages, which all end
+# in "/" (for example /about/), so the crawler toll (crawler-toll.js) can see AI crawlers. Images,
+# stylesheets, scripts and other files are still served straight from ./public, free and fast.
+# Note for the Workers Free plan: each page view now counts as a Worker request (100,000 a day).
+run_worker_first = ["/", "/products", "/*/"]
 
 [[d1_databases]]
 binding = "DB"

@@ -1,4 +1,5 @@
 import { handleAdmin, currentUser } from "./admin.js";
+import { crawlerToll } from "./crawler-toll.js";
 import SUBDOMAINS from "./site/subdomains.json";
 import ROUTING from "./site/routing.json";
 
@@ -148,6 +149,10 @@ const site = {
     const hosted = routeHost(url);
     if (hosted) return hosted;
 
+    // AI crawlers pay to read content pages (crawler-toll.js). Monitor-only unless switched on.
+    const toll = await crawlerToll(request, env, (r) => (env.ASSETS ? env.ASSETS.fetch(r) : notFound(r, env)));
+    if (toll) return toll;
+
     if (isGatewayPath(url.pathname)) {
       try {
         return await toGateway(request, env, url);
@@ -265,6 +270,13 @@ const site = {
 
     // "/" reaches the Worker first (for hostname routing); serve the homepage asset.
     if (url.pathname === "/" && env.ASSETS) return env.ASSETS.fetch(request);
+
+    // Content pages (paths ending in "/") reach the Worker first so the crawler toll can see them
+    // (run_worker_first in wrangler.toml); everyone it lets through gets the page itself.
+    if (url.pathname.endsWith("/") && (request.method === "GET" || request.method === "HEAD") && env.ASSETS) {
+      const page = await env.ASSETS.fetch(request);
+      if (page.status !== 404) return page;
+    }
 
     // Anything else that isn't a static file: a real 404 (previously the homepage was returned
     // with status 200, which search engines treat as duplicate "soft 404" pages).
