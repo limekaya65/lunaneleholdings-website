@@ -329,11 +329,11 @@ export const PRODUCTS = [
     features: ["Research stage only"], customers: ["To be confirmed"], link: null,
     privacy: "Any future use will be designed to comply with POPIA and the Electronic Communications Act.", illo: "radar" },
   { id: "ip-platform", name: "Intellectual property platform (working name under review)", category: "Intellectual property", status: "restricted",
-    summary: "A planned platform for registering, valuing and licensing intellectual property, previously referred to as IPBank Africa.",
+    summary: "A planned platform for registering, valuing and licensing intellectual property.",
     problem: "African creators and companies find it hard to record, value and license their intellectual property.",
     features: ["Not offered. No accounts, deposits or transactions are accepted."], customers: ["Not open"], link: null,
     privacy: "No personal information is collected for this platform.",
-    restrictedNote: "The use of the word “bank” in this platform's name is subject to an unresolved application to the Prudential Authority. The platform is not a bank, is not licensed or approved as a financial institution, does not take deposits and must not be described as a bank.",
+    restrictedNote: "The platform is not a bank, is not licensed or approved as a financial institution, does not take deposits and must not be described as a bank.",
     illo: "doc" },
 ];
 
