@@ -237,3 +237,22 @@ test("test copy sends gateway paths to its gateway binding and emails nobody", a
   assert.equal(res.status, 200);
   assert.equal(calls.emailer, 0);
 });
+
+test("Worker-made responses carry the site's browser security headers", async () => {
+  const env = { ASSETS: { fetch: async () => new Response("<html>home</html>", { headers: { "Content-Type": "text/html" } }) } };
+  for (const path of ["/", "/no-such-page", "/products"]) {
+    const res = await worker.fetch(new Request("https://lunaneleholdings.com" + path, { redirect: "manual" }), { ...env, DB: { prepare: () => ({ all: async () => ({ results: [] }) }) } }, {});
+    for (const [k, v] of Object.entries(W.SECURITY_HEADERS)) assert.equal(res.headers.get(k), v, `${path} ${k}`);
+  }
+  // A header a response already set is kept.
+  const kept = W.withSecurityHeaders(new Response("x", { headers: { "X-Frame-Options": "SAMEORIGIN" } }));
+  assert.equal(kept.headers.get("X-Frame-Options"), "SAMEORIGIN");
+  assert.equal(kept.headers.get("X-Content-Type-Options"), "nosniff");
+});
+
+test("the Worker's security headers match public/_headers", () => {
+  const block = readFileSync(join(root, "public/_headers"), "utf8").split(/\n(?=\S)/).find((b) => b.startsWith("/*\n"));
+  const fromFile = Object.fromEntries(block.split("\n").slice(1).map((l) => l.trim()).filter(Boolean).map((l) => [l.slice(0, l.indexOf(":")), l.slice(l.indexOf(":") + 1).trim()]));
+  assert.deepEqual(fromFile, W.SECURITY_HEADERS);
+});
+
