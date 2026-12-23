@@ -298,9 +298,33 @@ async function testCopyFetch(request, env, ctx) {
   return out;
 }
 
+// public/_headers only reaches responses served straight from static files. The homepage (run
+// Worker-first), /products, the 404 page, redirects, /api/* and /admin are made by this Worker, so
+// it adds the same browser protections to any of them that don't already carry one.
+// Keep in step with the "/*" block in public/_headers (tests/worker.test.mjs checks this).
+export const SECURITY_HEADERS = {
+  "Strict-Transport-Security": "max-age=31536000",
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+  "Cross-Origin-Opener-Policy": "same-origin",
+  "Content-Security-Policy": "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests",
+};
+
+export function withSecurityHeaders(res) {
+  // A 101 (websocket) response can't be rebuilt; nothing here sends one, but stay safe.
+  if (!res || res.status === 101) return res;
+  const missing = Object.keys(SECURITY_HEADERS).filter((k) => !res.headers.has(k));
+  if (!missing.length) return res;
+  const out = new Response(res.body, res);
+  for (const k of missing) out.headers.set(k, SECURITY_HEADERS[k]);
+  return out;
+}
+
 export default {
   async fetch(request, env, ctx) {
-    if (isTestCopy(env)) return testCopyFetch(request, env, ctx);
-    return site.fetch(request, env, ctx);
+    if (isTestCopy(env)) return withSecurityHeaders(await testCopyFetch(request, env, ctx));
+    return withSecurityHeaders(await site.fetch(request, env, ctx));
   },
 };
