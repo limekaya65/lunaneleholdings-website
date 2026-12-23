@@ -11,6 +11,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dir = mkdtempSync(join(tmpdir(), "lh-worker-"));
 mkdirSync(join(dir, "site"));
 copyFileSync(join(root, "admin.js"), join(dir, "admin.js"));
+copyFileSync(join(root, "crawler-toll.js"), join(dir, "crawler-toll.js"));
 copyFileSync(join(root, "site/subdomains.json"), join(dir, "site/subdomains.json"));
 copyFileSync(join(root, "site/routing.json"), join(dir, "site/routing.json"));
 writeFileSync(join(dir, "worker.mjs"), readFileSync(join(root, "worker.js"), "utf8")
