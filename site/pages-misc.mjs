@@ -6,7 +6,7 @@ const OFFICIAL = `<ul class="list-check">
 <li>Website: <strong>lunaneleholdings.com</strong> and its subdomains, such as tech.lunaneleholdings.com</li>
 <li>Email: addresses ending in <strong>@lunaneleholdings.com</strong>. Every genuine departmental address is listed in our <a href="/contact/">contact directory</a>; the main address is <a class="mail" href="mailto:${PRIMARY_EMAIL}">${PRIMARY_EMAIL}</a></li>
 <li>WhatsApp and phone: <strong>${SITE.phone}</strong></li>
-<li>Social media: Lunanele does not yet operate company social-media accounts. Any account claiming to be an official Lunanele account is not ours unless it is listed on this page.</li>
+<li>Social media: Lunanele's social media pages are still being developed. Until they are fully launched, our one official contact is <a href="tel:${SITE.phoneE164}"><strong>0634195979</strong></a> (phone and WhatsApp). If an account or message uses the Lunanele name, confirm it on that number before you rely on it.</li>
 </ul>`;
 
 export default [
