@@ -75,12 +75,12 @@ ${band(`<div class="grid two">${[["Registered name", SITE.legalName], ["Registra
     description: "The founder and leadership of Lunanele Holdings (Pty) Ltd and how the executive office can be contacted.",
     body: () => `${hero({ eyebrow: "Founder and leadership", title: "Accountable leadership, clearly identified.", lead: "Knowing who leads a company, and how to reach them through official channels, protects partners from impersonation and makes accountability clear." })}
 ${band(`<div class="grid two">
-  <div class="card"><div class="wordmark"><span class="mark">${icon("holdings")}</span><span class="name">${esc(SITE.founder.name)}<small>Founder and Director</small></span></div>
+  <div class="card"><div class="wordmark"><span class="mark">${icon("holdings")}</span><span class="name">${esc(SITE.founder.name)}<small>Founder and Executive Chairperson</small></span></div>
     <p>Founded Lunanele Holdings in 2025 and serves as its director. Sets the group's strategy and is accountable for the group's conduct.</p>
     <p class="small" style="margin-top:12px">Lunanele will never ask you to pay money into a personal bank account or to deal with someone claiming to act for the founder outside the official channels on this website. <a class="prose-link" href="/fraud-awareness/">Fraud awareness</a></p></div>
   <div class="card"><h3>Subsidiary leadership</h3><p>The founder leads each subsidiary through the holding company. Senior appointments will be announced here when they are made.</p></div>
 </div>`, { eyebrow: "Leadership", title: "The founder" })}
-${band(`<div class="prose"><p>The executive office handles correspondence for the founder, board matters and requests from government, institutions and partners.</p><p style="margin-top:14px"><strong>Executive office:</strong> ${emailLine("chairperson", "Executive office")}</p><p class="small muted" style="margin-top:10px">Requests for meetings, speaking engagements or interviews: please say who you represent, the purpose and the dates you have in mind.</p></div>`, { alt: true, eyebrow: "Executive office", title: "Contacting the executive office" })}`,
+${band(`<div class="prose"><p>The executive office handles correspondence for the founder, governance matters and requests from government, institutions and partners.</p><p style="margin-top:14px"><strong>Executive office:</strong> ${emailLine("chairperson", "Executive office")}</p><p class="small muted" style="margin-top:10px">Requests for meetings, speaking engagements or interviews: please say who you represent, the purpose and the dates you have in mind.</p></div>`, { alt: true, eyebrow: "Executive office", title: "Contacting the executive office" })}`,
   },
   {
     path: "/group-structure/", title: "Group Structure", trail: [["About", "/about/"], ["Group structure", "/group-structure/"]],
