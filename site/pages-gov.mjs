@@ -7,25 +7,16 @@ const IR = '<a href="https://inforegulator.org.za/">Information Regulator</a>';
 export default [
   {
     path: "/governance/", title: "Corporate Governance", trail: [["Governance", "/governance/"]],
-    description: "How Lunanele Holdings is governed: board oversight, group policies, delegations of authority, records and audit trails, and the King Code applied proportionately.",
-    body: () => `${hero({ eyebrow: "Corporate governance", title: "Clear ownership. Recorded decisions. Accountable people.", lead: "Good governance comes before growth. These are the structures the group has in place and the ones it is still building, stated plainly." })}
-${band(`<div class="tablewrap"><table><thead><tr><th>Element</th><th>What it means at Lunanele</th><th>Status</th></tr></thead><tbody>
-<tr><td>Board of the holding company</td><td>The director of Lunanele Holdings is accountable for strategy, policy and oversight of the subsidiaries.</td><td><span class="tag live">In place</span></td></tr>
-<tr><td>Statutory records</td><td>Company registers kept as the Companies Act requires and filed with CIPC where required.</td><td><span class="tag live">In place</span></td></tr>
-<tr><td>Group policies</td><td>Including: no external borrowing; FX Trading not public-facing; ring-fencing of special-purpose vehicles; documented intercompany billing.</td><td><span class="tag live">Recorded</span></td></tr>
-<tr><td>Audit trail</td><td>Every change to group governance records is written to an audit log.</td><td><span class="tag live">In place</span></td></tr>
-<tr><td>Delegation of Authority</td><td>Written limits on who may approve what, and up to what value.</td><td><span class="tag dev">Being drafted</span></td></tr>
-<tr><td>Board committees</td><td>Committee charters (for example audit and risk) drafted for adoption as the board grows.</td><td><span class="tag dev">Drafted, not yet adopted</span></td></tr>
-<tr><td>Memorandum of Incorporation update</td><td>An updated MOI with group governance protections.</td><td><span class="tag dev">Draft</span></td></tr>
-<tr><td>Subsidiary boards</td><td>Appointments as each subsidiary's registration is confirmed.</td><td><span class="tag planned">Planned</span></td></tr>
-</tbody></table></div>`, { eyebrow: "Governance framework", title: "What is in place and what is in progress" })}
-${band(`<div class="prose"><p>The group applies the principles of the King Code on Corporate Governance proportionately to a young, privately owned group: ethical leadership, accountability, transparency, and controls that match the size and risk of each activity. The group does not claim formal compliance with any governance code or standard. <a href="https://www.iodsa.co.za/">Institute of Directors in South Africa</a></p>
-<h3>Use of AI in governance</h3><p>AI tools in LunaCore may prepare drafts (emails, documents, announcements and reports). People approve them. Nothing is sent, paid, signed or published by AI alone, and every proposal and approval is recorded.</p></div>`, { alt: true, eyebrow: "Principles", title: "Governance principles" })}
+    description: "How Lunanele Holdings is governed: an accountable director, statutory records kept as the Companies Act requires, and the King Code principles applied proportionately.",
+    body: () => `${hero({ eyebrow: "Corporate governance", title: "Clear ownership. Accountable people.", lead: "Good governance comes before growth." })}
+${band(`<div class="prose"><h3>Leadership and accountability</h3><p>The director of Lunanele Holdings is accountable for the group's strategy and for oversight of its subsidiaries.</p>
+<h3>Statutory records</h3><p>Company records are kept as the Companies Act requires and filed with CIPC where required.</p>
+<h3>Principles</h3><p>The group applies the principles of the King Code on Corporate Governance proportionately to a young, privately owned group: ethical leadership, accountability, transparency, and controls that match the size and risk of each activity. The group does not claim formal compliance with any governance code or standard. <a href="https://www.iodsa.co.za/">Institute of Directors in South Africa</a></p></div>`, { eyebrow: "Governance", title: "How the group is governed" })}
 ${band(cards([
   { title: "Regulatory compliance", text: "The South African laws that apply to the group, with links to the official sources.", href: "/compliance/" },
-  { title: "Documents and publications", text: "The registry of public documents, with version, approval status and review dates.", href: "/documents/" },
+  { title: "Documents and publications", text: "The group's published notices.", href: "/documents/" },
   { title: "Report a concern", text: "Whistleblowing, fraud, data breaches, security issues and privacy complaints.", href: "/report/" },
-]), { eyebrow: "Related", title: "More on governance" })}`,
+]), { alt: true, eyebrow: "Related", title: "More on governance" })}`,
   },
   {
     path: "/compliance/", title: "Regulatory Compliance", trail: [["Governance", "/governance/"], ["Regulatory compliance", "/compliance/"]],
@@ -35,19 +26,19 @@ ${band(table(["Framework", "Regulator or custodian", "Why it applies to us"], RE
   note("<strong>What we do not claim.</strong> This website publishes no B-BBEE certificate, tax compliance status, CIDB grading, professional registration or financial-services licence, because none has been verified for publication. When one is issued, it will be listed in the <a href=\"/documents/\">document registry</a> with its number and expiry date. Anyone presenting such a certificate in Lunanele's name that is not listed there should be treated as suspect.", "warn"), { eyebrow: "Frameworks", title: "Applicable legislation and codes" })}
 ${band(cards([
   { title: "Companies Act and CIPC", text: "Registers, annual returns, director changes and beneficial ownership filings are kept and filed by the company secretariat." },
-  { title: "POPIA and PAIA", text: "An Information Officer function, privacy notices, data subject rights and a PAIA manual (in preparation).", href: "/privacy-centre/", more: "Privacy centre" },
+  { title: "POPIA and PAIA", text: "An Information Officer, privacy notices and data subject rights.", href: "/privacy-centre/", more: "Privacy centre" },
   { title: "Financial-sector law", text: "Lunanele Capital and FX Trading offer no financial services, deposits or investments to the public, so no licence is held or claimed.", href: "/capital/", more: "Lunanele Capital" },
-  { title: "Cybercrimes Act", text: "Security testing only with written authorisation and agreed scope; cybercrime incidents reported as the Act requires.", href: "/report/security/", more: "Security reporting" },
+  { title: "Cybercrimes Act", text: "Security testing only with written authorisation; cybercrime incidents reported as the Act requires.", href: "/report/security/", more: "Security reporting" },
   { title: "Employment and safety", text: "Written employment terms, fair procedures and health and safety controls on every workplace and site.", href: "/careers/", more: "Careers" },
   { title: "ECT Act", text: "The information that section 43 requires a website to publish is on the About page.", href: "/about/", more: "Company information" },
 ]), { alt: true, eyebrow: "How we address them", title: "Our approach by area" })}`,
   },
   {
     path: "/documents/", title: "Document and Publication Centre", trail: [["Governance", "/governance/"], ["Documents and publications", "/documents/"]],
-    description: "The Lunanele Holdings document registry: public documents with classification, version, approval status, publication and review dates, and responsible department.",
-    body: () => `${hero({ eyebrow: "Document and publication centre", title: "Document registry.", lead: "Only documents approved for publication can be opened here. Documents in preparation are listed so you know they are coming. Confidential documents are never published." })}
-${band(table(["Document", "Classification", "Version", "Approval status", "Published", "Next review", "Responsible"], DOCUMENTS.map((d) => [d.href ? `<a href="${d.href}">${esc(d.name)}</a>` : esc(d.name), esc(d.cls), esc(d.version), esc(d.status), d.published === "—" ? "—" : fmtDate(d.published), d.review === "—" ? "—" : fmtDate(d.review), esc(d.dept)])) +
-  note("Confidential records, including the Memorandum of Incorporation, ownership registers, identity documents, internal financial information, security procedures and legal correspondence, are not published. Requests for records can be made under <a href=\"/paia/\">PAIA</a>."), { eyebrow: "Registry", title: "Public documents" })}`,
+    description: "The Lunanele Holdings document registry: published notices with their version, publication and review dates.",
+    body: () => `${hero({ eyebrow: "Document and publication centre", title: "Document registry.", lead: "The group's published documents and notices." })}
+${band(table(["Document", "Version", "Published", "Next review"], DOCUMENTS.map((d) => [d.href ? `<a href="${d.href}">${esc(d.name)}</a>` : esc(d.name), esc(d.version), fmtDate(d.published), fmtDate(d.review)])) +
+  note("Requests for other records can be made under <a href=\"/paia/\">PAIA</a>."), { eyebrow: "Registry", title: "Public documents" })}`,
   },
   {
     path: "/privacy-centre/", title: "Privacy Centre and Website Privacy Notice", trail: [["Governance", "/governance/"], ["Privacy centre", "/privacy-centre/"]],
@@ -91,7 +82,7 @@ ${note(`If you are not satisfied, you may complain to the ${IR}. Prescribed form
     path: "/paia/", title: "PAIA Information Centre", trail: [["Governance", "/governance/"], ["Privacy centre", "/privacy-centre/"], ["PAIA", "/paia/"]],
     description: "PAIA information from Lunanele Holdings: how to request access to records of a private body, and the status of our PAIA manual.",
     body: () => `${hero({ eyebrow: "PAIA information centre", title: "Access to information.", lead: "The Promotion of Access to Information Act 2 of 2000 lets you request records held by a private body where you need them to exercise or protect a right." })}
-${band(`${note("<strong>Our PAIA manual is in preparation.</strong> Draft manuals for the holding company and its subsidiaries have been prepared and are awaiting approval. They will be published in the <a href=\"/documents/\">document registry</a> once approved. You do not have to wait for the manual to make a request.", "warn")}
+${band(`${note("<strong>Our PAIA manual</strong> will be published in the <a href=\"/documents/\">document registry</a>. You do not have to wait for the manual to make a request.")}
 <div class="prose"><h3>How to request a record</h3><ol>
 <li>Complete the prescribed request form for a private body (published by the <a href="https://inforegulator.org.za/">Information Regulator</a>).</li>
 <li>Say which records you want, which company holds them, and which right you need them to exercise or protect.</li>
@@ -105,8 +96,8 @@ ${band(`${note("<strong>Our PAIA manual is in preparation.</strong> Draft manual
     body: () => `${hero({ eyebrow: "Website terms of use", title: "Terms of use of this website.", lead: "Version 1.0, effective 10 December 2026. These terms apply to lunaneleholdings.com. Products have their own terms, shown when you sign up." })}
 ${band(`<div class="prose">
 <h3>1. Who we are</h3><p>This website is operated by ${esc(SITE.legalName)}, CIPC ${SITE.cipc}, ${esc(SITE.address)}. Contact: <a href="mailto:${PRIMARY_EMAIL}">${PRIMARY_EMAIL}</a>.</p>
-<h3>2. Information only, not an offer</h3><p>Content on this website is general information about the group. It is not an offer to sell shares, investments or financial products, not financial, legal or tax advice, and not a binding offer to contract. Products marked planned or in development are not available.</p>
-<h3>3. Accuracy</h3><p>We work to keep the website accurate and up to date and mark the status of our activities and products. Information may change without notice.</p>
+<h3>2. Information only, not an offer</h3><p>Content on this website is general information about the group. It is not an offer to sell shares, investments or financial products, not financial, legal or tax advice, and not a binding offer to contract.</p>
+<h3>3. Accuracy</h3><p>We work to keep the website accurate and up to date. Information may change without notice.</p>
 <h3>4. Intellectual property</h3><p>The Lunanele names, logos and website content belong to the group. You may share links and quote short extracts with attribution. Any other use needs our written permission. Logos may be used by media only as described in the <a href="/media/#brand">media centre</a>.</p>
 <h3>5. Acceptable use</h3><p>Do not attempt to gain unauthorised access to our systems, interfere with the website, send malicious code, or use the website to impersonate Lunanele. Report vulnerabilities through the <a href="/report/security/">security reporting page</a>.</p>
 <h3>6. Links</h3><p>Links to official and third-party websites are provided for convenience. We are not responsible for their content.</p>

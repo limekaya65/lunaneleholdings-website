@@ -5,16 +5,17 @@ import { hero, band, cards, list, note, contactBlock, table, statusTag } from ".
 const S = Object.fromEntries(SUBSIDIARIES.map((s) => [s.id, s]));
 const orgLd = (s) => ({ "@context": "https://schema.org", "@type": "Organization", name: s.name, url: SITE.origin + s.path, description: s.summary, parentOrganization: { "@id": SITE.origin + "/#organization" }, address: { "@type": "PostalAddress", addressLocality: "Rustenburg", addressRegion: "North West", addressCountry: "ZA" } });
 const subHero = (s, title, lead, ctas) => hero({ eyebrow: `${s.name} · A Lunanele Holdings company`, title, lead, ctas, scene: s.scene, sceneAlt: s.sceneAlt,
-  facts: [["Owned by Lunanele Holdings", "Holding company"], [esc(s.stage), "Current stage"], ["Registration", "Being confirmed with CIPC"]] });
-const idBand = (s, extra = "") => band(`<div class="grid two"><div class="card">${wordmark(s)}<p>${esc(s.summary)}</p>${extra}</div><div class="card"><h3>Status of this page</h3><p>Activities are marked <strong>Active</strong> only where work is under way today. Everything else is <strong>Planned</strong>: an intention the company is preparing for, not a service it currently provides.</p></div></div>`, { eyebrow: "Identity", title: esc(s.name) });
-const statusTable = (rows) => table(["Activity", "What it covers", "Status"], rows.map(([a, b, st]) => [a, b, st === "active" ? '<span class="tag live">Active</span>' : '<span class="tag planned">Planned</span>']));
+  facts: [["Owned by Lunanele Holdings", "Holding company"], [esc(s.sector), "Sector"], ["Rustenburg", "North West, South Africa"]] });
+const idBand = (s, extra = "") => band(`<div class="card">${wordmark(s)}<p>${esc(s.summary)}</p>${extra}</div>`, { eyebrow: "Identity", title: esc(s.name) });
+// Only activities under way today are shown. Planned activities stay off the public website.
+const statusTable = (rows) => table(["What we do", "What it covers"], rows.filter(([, , st]) => st === "active").map(([a, b]) => [a, b]));
 
 export default [
   {
     path: "/subsidiaries/", title: "Subsidiaries", trail: [["Subsidiaries", "/subsidiaries/"]],
     description: "The five subsidiaries of Lunanele Holdings: Agribusiness, Infrastructure, Innovation Technology, Capital and FX Trading.",
-    body: () => `${hero({ eyebrow: "Subsidiaries", title: "Five companies, each with a clear mandate.", lead: "Every subsidiary is owned by Lunanele Holdings and governed through group policy. Each is described here as it actually stands today." })}
-${band(cards(SUBSIDIARIES.map((s) => ({ top: wordmark(s), text: esc(s.summary), tags: `<div class="tags"><span class="tag${s.publicFacing ? "" : " restricted"}">${esc(s.stage)}</span></div>`, href: s.path, more: `Visit ${s.short}` }))), { eyebrow: "The companies", title: "Our subsidiaries" })}`,
+    body: () => `${hero({ eyebrow: "Subsidiaries", title: "Five companies, each with a clear mandate.", lead: "Every subsidiary is owned by Lunanele Holdings." })}
+${band(cards(SUBSIDIARIES.map((s) => ({ top: wordmark(s), text: esc(s.summary), href: s.path, more: `Visit ${s.short}` }))), { eyebrow: "The companies", title: "Our subsidiaries" })}`,
   },
   {
     path: "/agriculture/", brand: S["agribusiness"], title: "Lunanele Agribusiness | From the Soil to the Shelf", fullTitle: "Lunanele Agribusiness | From the Soil to the Shelf",
@@ -25,14 +26,7 @@ ${band(cards(SUBSIDIARIES.map((s) => ({ top: wordmark(s), text: esc(s.summary), 
 ${idBand(S.agribusiness)}
 ${band(statusTable([
   ["Agricultural procurement and wholesale", "Building relationships with farmers and with wholesale and commercial buyers of produce and eggs", "active"],
-  ["Crop production", "Maize, soybeans and sunflower; vegetables; fodder production", "planned"],
-  ["Livestock", "Cattle, sheep, goats and poultry, with health, feed and movement records per animal", "planned"],
-  ["Storage and warehousing", "Grain and dry-goods storage close to production", "planned"],
-  ["Cold-chain infrastructure", "Cold storage and refrigerated transport, built with Lunanele Infrastructure", "planned"],
-  ["Agro-processing", "Cleaning, grading, packing and processing into shelf-ready products", "planned"],
-  ["Private-label products", "Agricultural products under a Lunanele label, once quality and supply are proven", "planned"],
-  ["Agricultural technology", "Farm records and livestock tools from Lunanele Innovation Technology, including FlockSphere 360", "planned"],
-]) + note("Owning more of the chain means fresher food, steadier prices and more of the value staying in rural communities. We will grow it link by link, and update this table as each activity starts."), { alt: true, eyebrow: "The value chain", title: "What we do, and what is planned", lead: "Crop production, livestock, procurement, storage, cold chain, processing and markets." })}
+]), { alt: true, eyebrow: "The value chain", title: "What we do today" })}
 ${band(cards([
   { title: "Prospective farmers", text: "Smallholder and emerging farmers, and community trusts with land to develop, who want a reliable buyer, inputs and support. Tell us what you farm, where and in what volumes." },
   { title: "Suppliers", text: "Input suppliers, equipment dealers, transporters and service providers. Register your interest through the procurement portal.", href: "/procurement/", more: "Supplier registration" },
@@ -50,14 +44,7 @@ ${contactBlock({ source: "agriculture", topics: ["Buying produce, eggs or livest
 ${idBand(S.infrastructure)}
 ${band(statusTable([
   ["Project feasibility and development", "Site assessment, scoping, costing and approvals for new projects", "active"],
-  ["Civil engineering", "Roads and access, stormwater, earthworks, site preparation, bulk water and sewer services", "planned"],
-  ["Construction", "Building works delivered with qualified, registered professionals and subcontractors", "planned"],
-  ["Commercial infrastructure", "Commercial buildings and facilities for owners who intend to keep them", "planned"],
-  ["Industrial infrastructure", "Workshops, agro-processing plants and industrial facilities, from slab to roof", "planned"],
-  ["Renewable energy", "Rooftop and ground-mounted solar, battery storage and backup power", "planned"],
-  ["Water infrastructure", "Bulk water, boreholes, storage and reticulation", "planned"],
-  ["Warehousing and cold storage", "Warehouses and cold stores, including for the group's own agribusiness", "planned"],
-]) + note("Lunanele Infrastructure is accepting enquiries and preparing projects. It has not yet published completed projects. Professional registrations and CIDB grading will be shown here once obtained, and never before.", "warn"), { alt: true, eyebrow: "Services", title: "What we build", lead: "Every project is designed to be maintained for decades, not just handed over." })}
+]), { alt: true, eyebrow: "Services", title: "What we do today", lead: "Every project is designed to be maintained for decades, not just handed over." })}
 ${band(`<div class="steps"><div><h3>Site visit and scope</h3><p>We walk the site with you and agree what is needed.</p></div><div><h3>Design and costing</h3><p>Drawings, a bill of quantities and a fixed quote.</p></div><div><h3>Approvals</h3><p>Municipal, environmental and grid paperwork handled.</p></div><div><h3>Build</h3><p>Weekly progress reports with photos and spend to date.</p></div><div><h3>Hand over and maintain</h3><p>As-built drawings, training and a maintenance plan.</p></div></div>`, { id: "process", eyebrow: "How we work", title: "One project, five stages." })}
 ${band(cards([
   { title: "Contractors and subcontractors", text: "Register through the procurement portal with your trade, grading and regions.", href: "/procurement/", more: "Register interest" },
@@ -70,41 +57,28 @@ ${contactBlock({ source: "infrastructure", topics: ["A project to price", "Solar
   },
   {
     path: "/technology/", brand: S["technology"], title: "Lunanele Innovation Technology", trail: [["Subsidiaries", "/subsidiaries/"], ["Lunanele Innovation Technology", "/technology/"]],
-    description: "Lunanele Innovation Technology builds software, AI and cybersecurity products for South African organisations and runs the Lunanele group's platforms. A Lunanele Holdings company.",
+    description: "Lunanele Innovation Technology builds software and cybersecurity products for South African organisations, including the Luna Cybersecurity System. A Lunanele Holdings company.",
     jsonld: [orgLd(S.technology)],
-    body: () => {
-      const counts = PRODUCTS.reduce((m, p) => ((m[p.status] = (m[p.status] || 0) + 1), m), {});
-      return `${subHero(S.technology, "Guarding what organisations build.", "Software, AI and cybersecurity for South African organisations, and the platforms that run the Lunanele group itself.", [["Product catalogue →", "/products/"], ["Free security check", "/security", true]])}
-${idBand(S.technology, `<p class="small muted" style="margin-top:10px">Products and pricing are also published at <a class="prose-link" href="https://tech.lunaneleholdings.com/products">tech.lunaneleholdings.com</a>.</p>`)}
-${band(`<div class="grid">${[["live", "Live"], ["pilot", "Early access"], ["dev", "In development"], ["internal", "Internal"], ["planned", "Planned"]].map(([k, l]) => `<div class="card"><p class="eyebrow" style="margin:0">${l}</p><p style="font-family:var(--serif);font-size:2.2rem;color:var(--text);line-height:1.2">${counts[k] || 0}</p><p class="small">products</p></div>`).join("")}</div>
-<p style="margin-top:20px"><a class="btn" href="/products/">Browse the catalogue →</a></p>`, { alt: true, eyebrow: "Catalogue at a glance", title: "Every product shows its real status" })}
-${band(note("<strong>Cybersecurity assessments require authorisation.</strong> Lunanele runs active security testing (LCIS deep scans and penetration tests) only on systems the client owns or controls, after written authorisation and an agreed scope. We never test systems without the owner's permission. Unauthorised access is an offence under the Cybercrimes Act.") + note("<strong>Intellectual property platform.</strong> A planned platform for intellectual property. It is not a bank, is not licensed as a financial institution, and is not offered. <a href=\"/products/ip-platform/\">Details</a>", "warn"), { eyebrow: "Responsible technology", title: "Lines we do not cross" })}
-${contactBlock({ source: "technology", topics: ["Product demonstration or quote", "Security check follow-up", "Partnership or reseller", "Support", "Careers", "Something else"], title: "Talk to Lunanele Technology", subject: "Technology enquiry" })}`;
-    },
+    body: () => `${subHero(S.technology, "Guarding what organisations build.", "Software and cybersecurity for South African organisations.", [["Our products →", "/products/"], ["Free security check", "/security", true]])}
+${idBand(S.technology)}
+${band(`<div class="grid">${PRODUCTS.map((p) => `<div class="card link"><h3><a href="/products/${p.id}/">${esc(p.name)}</a></h3><p>${esc(p.summary)}</p><a class="more" href="/products/${p.id}/">Product details →</a></div>`).join("")}</div>`, { alt: true, eyebrow: "Available now", title: "Our products" })}
+${band(note("<strong>Security testing only with permission.</strong> Lunanele never tests an organisation's systems without the owner's written authorisation and an agreed scope. Unauthorised access is an offence under the Cybercrimes Act."), { eyebrow: "Responsible technology", title: "A line we do not cross" })}
+${contactBlock({ source: "technology", topics: ["Product demonstration or quote", "Security check follow-up", "Partnership or reseller", "Support", "Careers", "Something else"], title: "Talk to Lunanele Technology", subject: "Technology enquiry" })}`,
   },
   {
     path: "/capital/", brand: S["capital"], title: "Lunanele Capital | Group Treasury and Capital Management", fullTitle: "Lunanele Capital | Group Treasury and Capital Management",
     trail: [["Subsidiaries", "/subsidiaries/"], ["Lunanele Capital", "/capital/"]],
     description: "Lunanele Capital manages the Lunanele group's own treasury, liquidity and capital allocation. It does not take deposits, sell investment products or give financial advice.",
     jsonld: [orgLd(S.capital)],
-    body: () => `${subHero(S.capital, "Careful stewardship of the group's own capital.", "Lunanele Capital runs the group's treasury, keeps each company liquid and ring-fenced, and evaluates how the group's own money is allocated between projects.", [["What we do →", "#mandate"], ["What we are not", "#not", true]])}
+    body: () => `${subHero(S.capital, "Careful stewardship of the group's own capital.", "Lunanele Capital looks after the Lunanele group's own money. It does not offer financial services to the public.", [["What we are not →", "#not"], ["Institutional contact", "#contact", true]])}
 ${band(note("<strong>Lunanele Capital does not offer financial services to the public.</strong> It invests only the Lunanele group's own money. It does not take deposits, manage money for anyone else, sell investment products, promise returns or give financial advice. If you are looking to invest your savings, please speak to a financial services provider authorised by the <a href=\"https://www.fsca.co.za/\">FSCA</a>.", "stop"), { id: "not", eyebrow: "Read this first", title: "What we are, and what we are not" })}
 ${idBand(S.capital)}
-${band(cards([
-  { title: "Treasury management", text: "Cash, banking and payments oversight for every group company." },
-  { title: "Group liquidity", text: "Keeping each company able to meet its obligations, and ring-fencing so that one company's risk never becomes another's." },
-  { title: "Capital allocation", text: "Recommending how the group's own capital is allocated between subsidiaries and projects, for board approval." },
-  { title: "Internal investment management", text: "Managing the group's own surplus funds conservatively, within board-approved policy." },
-  { title: "Project funding evaluation", text: "Assessing the business case, risks and funding structure of group projects before they are approved." },
-  { title: "Special-purpose vehicles", text: "Structuring project companies where a project needs its own legal entity, with ring-fenced governance." },
-  { title: "Financial risk management", text: "Identifying and controlling liquidity, counterparty and currency risks across the group." },
-]), { id: "mandate", alt: true, eyebrow: "Internal group mandate", title: "Seven responsibilities" })}
-${contactBlock({ source: "capital", topics: ["Bank or institutional matter", "Group project funding question", "Something else"], title: "Institutional contact", lead: "This channel is for banks, auditors, institutions and group partners. It is not for investment offers or requests to invest.", subject: "Lunanele Capital" })}`,
+${contactBlock({ source: "capital", topics: ["Bank or institutional matter", "Something else"], title: "Institutional contact", lead: "This channel is for banks, auditors, institutions and group partners. It is not for investment offers or requests to invest.", subject: "Lunanele Capital" })}`,
   },
   {
     path: "/fx-trading/", brand: S["fx-trading"], title: "Lunanele FX Trading", trail: [["Subsidiaries", "/subsidiaries/"], ["Lunanele FX Trading", "/fx-trading/"]], noindex: true,
     description: "Lunanele FX Trading is an internal financial-markets research unit of Lunanele Holdings. It offers no services to the public and accepts no client money.",
-    body: () => `${hero({ eyebrow: "Lunanele FX Trading · A Lunanele Holdings company", title: "Internal research. No public services.", lead: "Lunanele FX Trading studies financial markets for the Lunanele group. Its activities are internal and restricted.", scene: S["fx-trading"].scene, sceneAlt: S["fx-trading"].sceneAlt })}
+    body: () => `${hero({ eyebrow: "Lunanele FX Trading · A Lunanele Holdings company", title: "Internal research. No public services.", lead: "Lunanele FX Trading does not offer any services to the public.", scene: S["fx-trading"].scene, sceneAlt: S["fx-trading"].sceneAlt })}
 ${band(note(`<strong>Lunanele FX Trading does not deal with the public.</strong>
 <ul style="margin:10px 0 0 20px">
 <li>It does not open trading accounts or accept deposits or client money.</li>
@@ -114,6 +88,6 @@ ${band(note(`<strong>Lunanele FX Trading does not deal with the public.</strong>
 </ul>
 <p style="margin-top:10px">Anyone using the Lunanele name to offer forex trading, investments or returns is not acting for us. Please <a href="/fraud-awareness/">report it</a>.</p>`, "stop"), { eyebrow: "Restrictions", title: "What this company does not do" })}
 ${idBand(S["fx-trading"])}
-${band(`<div class="prose"><p>Its mandate is internal research into currency and financial markets and the development of a documented, rules-based research process, using the group's own capital only, within board-approved limits and policy.</p></div>`, { alt: true, eyebrow: "Mandate", title: "What it does" })}`,
+`,
   },
 ];

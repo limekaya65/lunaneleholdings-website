@@ -103,6 +103,7 @@ export const REDIRECTS = {
   "/fx": "/fx-trading/", "/agribusiness": "/agriculture/", "/agribusiness/": "/agriculture/",
   "/privacy-policy": "/privacy-centre/", "/whistleblowing": "/report/whistleblowing/",
   "/terms-and-conditions": "/website-terms/", "/catalogue": "/products/",
+  "/status": "/support/", "/status/": "/support/",
 };
 
 // Hostname routing for institutional subdomains (site/subdomains.json). Public subdomains redirect
@@ -276,6 +277,8 @@ const site = {
     if (url.pathname.endsWith("/") && (request.method === "GET" || request.method === "HEAD") && env.ASSETS) {
       const page = await env.ASSETS.fetch(request);
       if (page.status !== 404) return page;
+      // A product page that is no longer listed: send old links to the product list.
+      if (/^\/products\/[a-z0-9-]+\/$/.test(url.pathname)) return Response.redirect(ORIGIN + "/products/", 301);
     }
 
     // Anything else that isn't a static file: a real 404 (previously the homepage was returned

@@ -12,7 +12,7 @@ export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&a
 export const NAV = [
   { title: "The Group", links: [["About Lunanele Holdings", "/about/"], ["Founder and leadership", "/leadership/"], ["Group structure", "/group-structure/"], ["Corporate strategy", "/strategy/"], ["Investor and institutional relations", "/investors/"], ["Strategic partnerships", "/partnerships/"], ["Stakeholder relations", "/stakeholders/"]] },
   { title: "Subsidiaries", links: [["All subsidiaries", "/subsidiaries/"], ...SUBSIDIARIES.map((s) => [s.name, s.path])] },
-  { title: "Products and services", links: [["Technology product catalogue", "/products/"], ["Customer support", "/support/"], ["Software service status", "/status/"], ["Procurement and suppliers", "/procurement/"], ["Free security check", "/security"]] },
+  { title: "Products and services", links: [["Products", "/products/"], ["Free security check", "/security"], ["Customer support", "/support/"], ["Procurement and suppliers", "/procurement/"]] },
   { title: "Governance", links: [["Corporate governance", "/governance/"], ["Regulatory compliance", "/compliance/"], ["Documents and publications", "/documents/"], ["Privacy centre", "/privacy-centre/"], ["POPIA information", "/popia/"], ["PAIA information", "/paia/"], ["Website terms of use", "/website-terms/"]] },
   { title: "News and media", links: [["Communications centre", "/communications/"], ["Media centre", "/media/"], ["Corporate announcements", "/announcements/"]] },
   { title: "Careers", links: [["Careers portal", "/careers/"], ["Internships and traineeships", "/careers/traineeships/"]] },
@@ -85,7 +85,7 @@ ${sub ? `<meta property="og:image" content="${SITE.origin}${sub.logoFull}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="topbar"><div class="wrap"><span>${esc(SITE.legalName)}<span class="hide-sm"> · CIPC Reg. ${SITE.cipc} · Rustenburg, South Africa</span></span><span class="hide-sm"><a href="/fraud-awareness/">Beware of impersonation</a> · <a href="/status/">Service status</a></span></div></div>
+<div class="topbar"><div class="wrap"><span>${esc(SITE.legalName)}<span class="hide-sm"> · CIPC Reg. ${SITE.cipc} · Rustenburg, South Africa</span></span><span class="hide-sm"><a href="/fraud-awareness/">Beware of impersonation</a></span></div></div>
 <header class="site">
   <div class="wrap">
     ${brandLink(sub, "Diversified South African group")}

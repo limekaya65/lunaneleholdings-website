@@ -256,3 +256,16 @@ test("the Worker's security headers match public/_headers", () => {
   assert.deepEqual(fromFile, W.SECURITY_HEADERS);
 });
 
+
+test("an unlisted product page redirects to the product list, and /status/ to support", async () => {
+  const assets = { fetch: async (req) => { const p = new URL(req.url).pathname; if (p === "/404.html") return new Response("<h1>404</h1>", { status: 200 }); if (p === "/products/luna-cybersecurity/") return new Response("ok", { status: 200 }); return new Response("missing", { status: 404 }); } };
+  const e = { ASSETS: assets };
+  const gone = await worker.fetch(new Request("https://lunaneleholdings.com/products/old-product/"), e, ctx);
+  assert.equal(gone.status, 301);
+  assert.equal(new URL(gone.headers.get("Location")).pathname, "/products/");
+  const live = await worker.fetch(new Request("https://lunaneleholdings.com/products/luna-cybersecurity/"), e, ctx);
+  assert.equal(live.status, 200);
+  const status = await worker.fetch(new Request("https://lunaneleholdings.com/status/"), e, ctx);
+  assert.equal(status.status, 301);
+  assert.equal(new URL(status.headers.get("Location")).pathname, "/support/");
+});

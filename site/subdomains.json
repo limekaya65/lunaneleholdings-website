@@ -68,7 +68,7 @@
     "restricted": false
   },
   "status": {
-    "path": "/status/",
+    "path": "/support/",
     "restricted": false
   },
   "agriculture": {

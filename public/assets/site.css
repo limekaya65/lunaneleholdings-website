@@ -173,7 +173,10 @@ textarea{min-height:130px;resize:vertical}
 /* footer */
 footer.site{padding:56px 0 34px;color:var(--fog);font-size:.88rem;background:var(--ink2)}
 footer.site .cols{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:28px}
-@media(max-width:900px){footer.site .cols{grid-template-columns:1fr 1fr}}
+footer.site .cols>div{min-width:0}
+footer.site a{overflow-wrap:anywhere}
+@media(max-width:900px){footer.site .cols{grid-template-columns:1fr 1fr}footer.site .cols>div:first-child{grid-column:1/-1}}
+@media(max-width:520px){footer.site{padding-bottom:110px}footer.site .brand b{white-space:normal}}
 footer.site h4{font:600 .72rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
 footer.site ul{list-style:none}
 footer.site li a{display:block;padding:4px 0;text-decoration:none}

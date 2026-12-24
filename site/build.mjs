@@ -30,7 +30,7 @@ for (const p of PAGES) {
 
 // Sitemap: indexable pages only (noindex pages and the 404 page are left out).
 const urls = PAGES.filter((p) => !p.noindex && p.sitemap !== false).map((p) => p.path);
-urls.push("/security", "/pricing");
+urls.push("/security");
 emit("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE.origin}${u}</loc><lastmod>${SITE.updated}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 
 // Robots: keep restricted and internal systems out of search indexes.
