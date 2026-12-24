@@ -105,9 +105,9 @@ export const TOPIC_ROUTES = [
   ["interview|request for comment|fact check|brand asset|^media$", "media"],
   ["partner|joint venture|reseller", "partnerships"],
   ["government|municipalit|regulator|institution", "government"],
-  ["bank|development finance|funding", "finance"],
+  ["bank|financial institution|funding", "finance"],
   ["verification or audit", "governance"],
-  ["demonstration|quote|early-access|register interest|product", "sales"],
+  ["demonstration|quote|product", "sales"],
 ];
 export const SOURCE_ROUTES = {
   agriculture: "agribusiness", infrastructure: "infrastructure", technology: "technology", capital: "capital",
@@ -143,23 +143,23 @@ export const SUBSIDIARIES = [
   },
   {
     id: "technology", path: "/technology/", name: "Lunanele Innovation Technology", short: "Technology",
-    sector: "Software, AI and cybersecurity", logo: null, logoBrief: "Shield, crescent and arrow with the slogan “Guardians of Wealth”",
+    sector: "Software and cybersecurity", logo: null, logoBrief: "Shield, crescent and arrow with the slogan “Guardians of Wealth”",
     scene: "/assets/img/scene-technology.svg", sceneAlt: "Connected network nodes and a shield outline on a navy grid",
-    summary: "The group's software, AI and cybersecurity company. It builds the platforms that run the group and a catalogue of products for South African organisations.",
+    summary: "The group's software and cybersecurity company, building products for South African organisations.",
     stage: "Trading: early commercial release", publicFacing: true,
   },
   {
     id: "capital", path: "/capital/", name: "Lunanele Capital", short: "Capital",
-    sector: "Group treasury and internal capital management", logo: "/brand/subsidiaries/capital-mark.jpg", logoFull: "/brand/subsidiaries/capital.jpg", logoBrief: "Rising sun behind a mountain peak",
+    sector: "Group capital", logo: "/brand/subsidiaries/capital-mark.jpg", logoFull: "/brand/subsidiaries/capital.jpg", logoBrief: "Rising sun behind a mountain peak",
     scene: "/assets/img/scene-capital.svg", sceneAlt: "Three columns of stacked blocks rising on a ruled ledger, labelled treasury, income and growth",
-    summary: "Treasury, liquidity, capital allocation and project-funding evaluation for the Lunanele group, using the group's own capital only.",
+    summary: "Looks after the Lunanele group's own capital. It offers no financial services to the public.",
     stage: "Internal group mandate", publicFacing: true,
   },
   {
     id: "fx-trading", path: "/fx-trading/", name: "Lunanele FX Trading", short: "FX Trading",
-    sector: "Financial-markets research (internal)", logo: "/brand/subsidiaries/fx-trading-mark.jpg", logoFull: "/brand/subsidiaries/fx-trading.jpg", logoBrief: "Trading candlesticks, crescent and upward arrow",
+    sector: "Financial markets", logo: "/brand/subsidiaries/fx-trading-mark.jpg", logoFull: "/brand/subsidiaries/fx-trading.jpg", logoBrief: "Trading candlesticks, crescent and upward arrow",
     scene: "/assets/img/scene-fx.svg", sceneAlt: "A ruled research chart with a single trend line on navy",
-    summary: "Internal financial-markets research. It offers no services to the public and accepts no client money.",
+    summary: "Offers no services to the public and accepts no client money.",
     stage: "Restricted: not public-facing", publicFacing: false,
   },
 ];
@@ -175,166 +175,25 @@ export const ICONS = {
 };
 
 // ---------------------------------------------------------------------------------------------
-// Technology product catalogue. Status vocabulary (shown on every product):
-//  live      Live: publicly reachable and checked on 10 Dec 2026.
-//  pilot     Early access: priced and delivered on request; scope agreed per client.
-//  dev       In development: working code exists; not generally available.
-//  internal  Internal: used inside the group only.
-//  planned   Planned: product concept; no release date. Not available to buy.
-//  restricted Restricted: not offered; subject to an unresolved regulatory question.
+// Technology product catalogue: finished products that customers can use today, and nothing else.
+// Products still in development, early access, internal tools and planned work are not listed on
+// the public website. Add a product here only once it is finished and publicly available.
 // ---------------------------------------------------------------------------------------------
 export const STATUS = {
-  live: { label: "Live", cls: "live", text: "Publicly available and checked on 10 December 2026." },
-  pilot: { label: "Early access", cls: "pilot", text: "Priced and delivered on request. Scope, service levels and data handling are agreed in writing with each client." },
-  dev: { label: "In development", cls: "dev", text: "Working software exists but is not generally available. Demonstrations by appointment only." },
-  internal: { label: "Internal", cls: "internal", text: "Used inside the Lunanele group only. Not offered to outside customers." },
-  planned: { label: "Planned", cls: "planned", text: "A product concept in the group's roadmap. It is not available and has no committed release date." },
-  restricted: { label: "Restricted", cls: "restricted", text: "Not offered. Subject to an unresolved regulatory question." },
+  live: { label: "Available now", cls: "live", text: "Available to customers today." },
 };
 
-const T = "https://tech.lunaneleholdings.com";
 export const PRODUCTS = [
-  {
-    id: "lunacore", name: "LunaCore", category: "Business operations", status: "pilot",
-    summary: "An AI-assisted operations workspace for running a business: finance, governance, people, customers and reporting in one place.",
-    problem: "Small and growing South African organisations keep their records across spreadsheets, inboxes and paper. Decisions, approvals and compliance deadlines get lost.",
-    features: ["Company records, registers and compliance diary", "Customers, quotes and invoices", "Approvals queue: AI agents prepare drafts; people approve before anything is sent, paid or published", "Signed audit trail of every proposal and decision", "Daily brief of decisions, deadlines and enquiries"],
-    customers: ["Small and medium businesses", "Holding companies with several entities", "Professional practices"],
-    link: `${T}/products/lunacore`, linkLabel: "Product page and pricing",
-    privacy: "Customer contact details are not sent to AI models; agents work from totals and summaries. Data handling is set out in the client agreement.",
-    illo: "core",
-  },
   {
     id: "luna-cybersecurity", name: "Luna Cybersecurity System", category: "Cybersecurity", status: "live",
     summary: "See your organisation the way attackers see it from the outside, and fix what matters first.",
     problem: "Many attacks start with things anyone can see: email that can be forged in your name, a website missing basic protections, or a forgotten subdomain.",
-    features: ["Free external check of a domain's email and website protections", "Plain-language report with prioritised fixes", "Customer dashboard for monitored domains", "Paid monitoring tiers on the pricing page"],
+    features: ["Free external check of a domain's email and website protections", "Plain-language report with prioritised fixes", "Customer dashboard for monitored domains"],
     customers: ["Small and medium businesses", "Professional practices", "Schools, clinics and non-profits"],
     link: "/security", linkLabel: "Run the free check",
     privacy: "The free check reads only public DNS and website information for the domain you enter. See the Luna Cybersecurity privacy notice at /privacy.",
     illo: "shield",
   },
-  {
-    id: "lcis", name: "LCIS: Luna deep-scan assessments", category: "Cybersecurity", status: "dev",
-    summary: "The deep-scan engine behind Luna Cybersecurity: verified, in-depth security testing of an organisation's own systems.",
-    problem: "An outside view is a start. Some risks only show up when a qualified team tests systems directly, with the owner's permission.",
-    features: ["Runs only on systems the client owns or controls", "Written authorisation and an agreed scope before any active test", "Signed results delivered to the client's Luna dashboard", "Critical and high findings raise alerts"],
-    customers: ["Organisations that have completed the free external check", "Clients needing evidence for audits or insurers"],
-    link: null,
-    privacy: "No active assessment is run without signed authorisation from the system owner and an agreed scope. Out-of-scope systems are never tested.",
-    authorisation: true, illo: "radar",
-  },
-  {
-    id: "security-intelligence-centre", name: "Lunanele Security Intelligence Centre", category: "Cybersecurity", status: "pilot",
-    summary: "An outsourced security monitoring service: alerts are watched, investigated and escalated for you.",
-    problem: "Most small organisations cannot staff a security team around the clock, so warning signs go unread.",
-    features: ["Monitoring of agreed systems and alerts", "Investigation and escalation of incidents", "Monthly reporting"],
-    customers: ["Organisations without an in-house security team"],
-    link: `${T}/products/security-intelligence-centre`, linkLabel: "Product page",
-    privacy: "Monitoring covers only the systems named in the client agreement.", illo: "eye",
-  },
-  {
-    id: "device-management", name: "Device Management System", category: "IT operations", status: "pilot",
-    summary: "Track, secure and manage company laptops, phones and tablets from one dashboard.",
-    problem: "Lost or unmanaged devices are a common route to data loss and a POPIA risk.",
-    features: ["Device inventory", "Remote lock and wipe", "App and update control"],
-    customers: ["Organisations with staff devices to manage"],
-    link: `${T}/products/device-management`, linkLabel: "Product page",
-    privacy: "Device data is processed only for the client's device management purposes.", illo: "devices",
-  },
-  {
-    id: "tender-intelligence", name: "Tender Intelligence (AI Tender Procurement Engine)", category: "Procurement", status: "live",
-    summary: "Reads new public tenders each morning and shows which fit your business, whether you qualify, and what you still need before the closing date.",
-    problem: "Public tenders are free to read, but working out which ones fit and what documents are missing takes hours.",
-    features: ["Daily scan of official National Treasury eTenders open data", "Matching to your sectors and province", "Checklist of usual bid documents", "Closing-date tracking"],
-    customers: ["Suppliers and contractors bidding for public work", "Group companies (internal use)"],
-    link: `${T}/products/tender-engine`, linkLabel: "Product page",
-    privacy: "Tender notices are public data. Your business profile is used only to match tenders for you.", illo: "doc",
-  },
-  {
-    id: "ai-procurement-engine", name: "AI Procurement Engine", category: "Procurement", status: "dev",
-    summary: "Buy-side procurement automation: requisitions, supplier sourcing and purchase approvals.",
-    problem: "Manual purchasing slows projects and makes it hard to show fair, documented supplier selection.",
-    features: ["Requisition and approval workflow (in development)", "Supplier sourcing support", "Integration with LunaCore approvals"],
-    customers: ["Group companies first; external release not yet scheduled"],
-    link: null, privacy: "Supplier data will be handled under the group's POPIA controls.", illo: "flow",
-  },
-  {
-    id: "flocksphere-360", name: "FlockSphere 360", category: "Agricultural technology", status: "pilot",
-    summary: "Flock management for poultry and livestock farmers: health, feed, mortality, production and sales records on phone or computer.",
-    problem: "Paper records make it hard to spot disease early, control feed costs and prove production to buyers.",
-    features: ["Health, feed and mortality records", "Production and sales tracking", "Works on phone or computer"],
-    customers: ["Poultry and livestock farmers", "Emerging and smallholder farmers"],
-    link: `${T}/products/flocksphere-360`, linkLabel: "Product page",
-    privacy: "Farm records belong to the farmer and are used only to provide the service.", illo: "leaf",
-  },
-  {
-    id: "lunageo", name: "LunaGeo", category: "Geospatial", status: "internal",
-    summary: "Geospatial and route reasoning: distances, radius search, site maps and shortest paths across sites and routes.",
-    problem: "Logistics, site selection and tender matching all depend on where things are and how far apart they are.",
-    features: ["Distance and radius search", "GeoJSON site features", "Shortest-path routing between sites"],
-    customers: ["Group companies (internal)"], link: null,
-    privacy: "Processes location data of sites and routes, not of private individuals.", illo: "map",
-  },
-  {
-    id: "lunamail", name: "LunaMail", category: "Communications", status: "internal",
-    summary: "The group's internal correspondence and records system, with separate stores for governance, finance, privacy and audit records.",
-    problem: "Group correspondence must be filed, retained and retrievable for governance, audit and POPIA purposes.",
-    features: ["Correspondence filing by company and function", "Evidence storage", "Audit records"],
-    customers: ["Group companies (internal)"], link: null,
-    privacy: "Internal system. Not offered externally. Access is restricted to authorised staff.", illo: "mail",
-  },
-  { id: "lunamedia", name: "LunaMedia", category: "Communications", status: "planned",
-    summary: "Planned content preparation and publishing workflow for group communications.",
-    problem: "Announcements and articles need drafting, approval and scheduled publication with a clear record of who approved what.",
-    features: ["Drafting support", "Editorial approval before publication (people approve, never AI alone)", "Scheduling"],
-    customers: ["Group communications (internal first)"], link: null, privacy: "No personal data processing defined yet.", illo: "media" },
-  { id: "lunaerm", name: "LunaERM", category: "Governance, risk and compliance", status: "planned",
-    summary: "Planned enterprise risk management: risk registers, controls and board reporting.", problem: "Boards need a current view of the risks they own and the controls that address them.",
-    features: ["Risk register", "Control mapping", "Board risk reports"], customers: ["Boards and risk committees"], link: null, privacy: "To be defined before release.", illo: "grid" },
-  { id: "lunaiso", name: "LunaISO", category: "Governance, risk and compliance", status: "planned",
-    summary: "Planned management-system support for ISO-style standards: documents, audits and corrective actions.", problem: "Keeping a management system audit-ready is mostly document control and follow-up.",
-    features: ["Document control", "Internal audit planning", "Corrective action tracking"], customers: ["Organisations working towards certification"], link: null, privacy: "To be defined before release.", illo: "check" },
-  { id: "lunacomply", name: "LunaComply", category: "Governance, risk and compliance", status: "planned",
-    summary: "Planned compliance calendar and obligations register for South African companies.", problem: "Statutory deadlines (CIPC, SARS, POPIA, B-BBEE) are easy to miss across several entities.",
-    features: ["Obligations register", "Deadline reminders", "Evidence of compliance"], customers: ["Companies and groups of companies"], link: null, privacy: "To be defined before release.", illo: "cal" },
-  { id: "lunapentest", name: "LunaPentest", category: "Cybersecurity", status: "planned",
-    summary: "Planned managed penetration-testing service, built on the LCIS engine.", problem: "Organisations need periodic, independent proof that their defences work.",
-    features: ["Scoped, authorised testing only", "Findings report with remediation guidance", "Retest of fixed issues"], customers: ["Organisations with audit or insurer requirements"], link: null,
-    privacy: "No testing without signed authorisation and agreed scope.", authorisation: true, illo: "radar" },
-  { id: "lunaforge", name: "LunaForge", category: "Platform", status: "planned",
-    summary: "Planned product. A public product brief is in preparation.", problem: "Product brief in preparation.",
-    features: ["Details will be published with the product brief"], customers: ["To be confirmed"], link: null, privacy: "To be defined before release.", illo: "grid" },
-  { id: "leip", name: "LEIP", category: "Platform", status: "planned",
-    summary: "Planned product. A public product brief is in preparation.", problem: "Product brief in preparation.",
-    features: ["Details will be published with the product brief"], customers: ["To be confirmed"], link: null, privacy: "To be defined before release.", illo: "grid" },
-  { id: "lrie", name: "LRIE", category: "Platform", status: "planned",
-    summary: "Planned product. A public product brief is in preparation.", problem: "Product brief in preparation.",
-    features: ["Details will be published with the product brief"], customers: ["To be confirmed"], link: null, privacy: "To be defined before release.", illo: "grid" },
-  { id: "construction-ai", name: "Construction AI", category: "Industry AI", status: "planned",
-    summary: "Planned AI support for construction projects: quantities, progress reporting and site documentation.", problem: "Construction projects lose time and money to late reporting and incomplete records.",
-    features: ["Progress reporting support", "Document and drawing register", "Cost-to-date tracking"], customers: ["Contractors", "Lunanele Infrastructure (first user)"], link: null, privacy: "To be defined before release.", illo: "build" },
-  { id: "cfo-ai", name: "CFO AI", category: "Industry AI", status: "planned",
-    summary: "Planned finance assistant: cash-flow views, management accounts commentary and budget tracking.", problem: "Owners of small businesses often have no finance lead to explain the numbers.",
-    features: ["Cash-flow overview", "Budget versus actual", "Plain-language commentary for review by a person"], customers: ["Small and medium businesses"], link: null,
-    privacy: "To be defined before release. Not financial or tax advice.", illo: "chart" },
-  { id: "integrated-operations-centre", name: "Integrated Operations Centre", category: "Operations", status: "planned",
-    summary: "Planned single operations view across group companies: alerts, service status, incidents and key tasks.", problem: "A diversified group needs one place to see what is running, what has failed and who is responding.",
-    features: ["Service status and alerts", "Incident log", "Cross-company task view"], customers: ["Group companies (internal first)"], link: null, privacy: "To be defined before release.", illo: "eye" },
-  { id: "livestock-intelligence", name: "Livestock Intelligence", category: "Agricultural technology", status: "planned",
-    summary: "Planned analytics on livestock records to flag health, feed and productivity issues early.", problem: "Losses from disease and feed waste are often visible in records before they are visible in the herd.",
-    features: ["Early-warning indicators", "Herd and flock performance trends", "Builds on FlockSphere 360 records"], customers: ["Livestock and poultry farmers"], link: null, privacy: "To be defined before release.", illo: "leaf" },
-  { id: "rf-sensing-intelligence", name: "RF Sensing Intelligence", category: "Research", status: "planned",
-    summary: "Planned research into radio-frequency sensing for site and asset monitoring.", problem: "Remote sites need low-cost ways to detect activity and equipment faults.",
-    features: ["Research stage only"], customers: ["To be confirmed"], link: null,
-    privacy: "Any future use will be designed to comply with POPIA and the Electronic Communications Act.", illo: "radar" },
-  { id: "ip-platform", name: "Intellectual property platform (working name under review)", category: "Intellectual property", status: "restricted",
-    summary: "A planned platform for registering, valuing and licensing intellectual property.",
-    problem: "African creators and companies find it hard to record, value and license their intellectual property.",
-    features: ["Not offered. No accounts, deposits or transactions are accepted."], customers: ["Not open"], link: null,
-    privacy: "No personal information is collected for this platform.",
-    restrictedNote: "The platform is not a bank, is not licensed or approved as a financial institution, does not take deposits and must not be described as a bank.",
-    illo: "doc" },
 ];
 
 // ---------------------------------------------------------------------------------------------
@@ -359,19 +218,14 @@ export const REGULATION = [
 
 // ---------------------------------------------------------------------------------------------
 // Document registry (lunanele-holdings-db.documents + this website's own notices).
-// Only documents approved for publication are downloadable. Confidential documents (MOI,
-// ownership records, trust deed, internal agreements) are never listed with content.
+// Only documents approved and published are listed. Drafts, internal and confidential documents
+// are not listed on the public website.
 // ---------------------------------------------------------------------------------------------
 export const DOCUMENTS = [
   { name: "Website Privacy Notice", cls: "Public", version: "1.0", status: "Published on website", published: "2026-12-10", review: "2027-06-10", dept: "Information Officer", href: "/privacy-centre/" },
   { name: "Website Terms of Use", cls: "Public", version: "1.0", status: "Published on website", published: "2026-12-10", review: "2027-06-10", dept: "Executive office", href: "/website-terms/" },
   { name: "Candidate Privacy Notice", cls: "Public", version: "1.0", status: "Published on website", published: "2026-12-10", review: "2027-06-10", dept: "Information Officer", href: "/careers/#candidate-privacy" },
   { name: "Fraud and Impersonation Notice", cls: "Public", version: "1.0", status: "Published on website", published: "2026-12-10", review: "2027-06-10", dept: "Executive office", href: "/fraud-awareness/" },
-  { name: "PAIA Manual: Lunanele Holdings (Pty) Ltd", cls: "Public once approved", version: "Draft", status: "In preparation: not yet approved", published: "—", review: "—", dept: "Information Officer", href: null },
-  { name: "PAIA Manual: Lunanele subsidiaries", cls: "Public once approved", version: "Draft", status: "In preparation: not yet approved", published: "—", review: "—", dept: "Information Officer", href: null },
-  { name: "Whistleblowing Policy", cls: "Public once approved", version: "—", status: "To be drafted", published: "—", review: "—", dept: "Executive office", href: null },
-  { name: "Group Policy Manual", cls: "Internal", version: "—", status: "Internal: not published", published: "—", review: "—", dept: "Executive office", href: null },
-  { name: "Memorandum of Incorporation", cls: "Confidential", version: "Draft", status: "Not published", published: "—", review: "—", dept: "Company secretariat", href: null },
 ];
 
 export const ANNOUNCEMENTS = [
@@ -388,7 +242,7 @@ export const SUBDOMAINS = [
   ["stakeholders", "/stakeholders/", "Stakeholder engagement"], ["careers", "/careers/", "Recruitment"], ["governance", "/governance/", "Corporate governance"],
   ["compliance", "/compliance/", "Regulatory compliance"], ["privacy", "/privacy-centre/", "Information protection"], ["report", "/report/", "Confidential reporting"],
   ["procurement", "/procurement/", "Supplier and procurement centre"], ["support", "/support/", "Customer support"], ["products", "/products/", "Product catalogue"],
-  ["status", "/status/", "System availability"], ["agriculture", "/agriculture/", "Lunanele Agribusiness"], ["infrastructure", "/infrastructure/", "Lunanele Infrastructure"],
+  ["status", "/support/", "Customer support"], ["agriculture", "/agriculture/", "Lunanele Agribusiness"], ["infrastructure", "/infrastructure/", "Lunanele Infrastructure"],
   ["technology", "/technology/", "Lunanele Innovation Technology"], ["capital", "/capital/", "Lunanele Capital"], ["fx", "/fx-trading/", "Lunanele FX Trading"],
   ["mail", null, "Restricted: group mail system", "restricted"], ["identity", "/admin", "Restricted: staff sign-in", "restricted"], ["audit", "/admin", "Restricted: audit records", "restricted"],
 ];

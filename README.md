@@ -6,7 +6,7 @@ Website and admin backend for Lunanele Holdings Pty Ltd, served by one Cloudflar
 
 - `site/` — page generator (plain Node, no packages). `node site/build.mjs` writes the pages into `public/`
   - `site/data.mjs` — company facts, subsidiaries, products, email directory, subdomains
-- `public/` — the generated website (61 pages), stylesheet, app.js, logo, security headers, sitemap
+- `public/` — the generated website, stylesheet, app.js, logo, security headers, sitemap
 - `worker.js` — public API and routing
   - `POST /api/enquiry` — saves an enquiry, returns a reference and emails it to relations@lunaneleholdings.com
   - `GET /api/status` — public component health for /status/

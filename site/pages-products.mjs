@@ -1,6 +1,6 @@
-import { SITE, PRODUCTS, STATUS } from "./data.mjs";
+import { SITE, PRODUCTS } from "./data.mjs";
 import { esc } from "./layout.mjs";
-import { hero, band, list, note, contactBlock, statusTag } from "./parts.mjs";
+import { hero, band, list, contactBlock } from "./parts.mjs";
 
 // Illustration panels (clearly illustrative, not screenshots). One motif per product family.
 const MOTIF = {
@@ -23,39 +23,35 @@ const MOTIF = {
 };
 export const illo = (kind, label) => `<svg viewBox="0 0 600 240" role="img" aria-label="Illustration: ${esc(label)}" class="scene" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g-${kind}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1630"/><stop offset="1" stop-color="#111f3f"/></linearGradient><pattern id="p-${kind}" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#d4b878" stroke-opacity=".07"/></pattern></defs><rect width="600" height="240" fill="url(#g-${kind})"/><rect width="600" height="240" fill="url(#p-${kind})"/><g fill="none" stroke="#d4b878" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${MOTIF[kind] || MOTIF.grid}</g></svg>`;
 
-const ORDER = ["live", "pilot", "dev", "internal", "planned", "restricted"];
-const sorted = [...PRODUCTS].sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status));
+const sorted = [...PRODUCTS];
 
-const productCard = (p) => `<div class="card link"><div class="tags">${statusTag(p.status)}<span class="tag">${esc(p.category)}</span></div><h3 style="margin-top:8px"><a href="/products/${p.id}/">${esc(p.name)}</a></h3><p>${esc(p.summary)}</p><a class="more" href="/products/${p.id}/">Product details →</a></div>`;
+const productCard = (p) => `<div class="card link"><div class="tags"><span class="tag">${esc(p.category)}</span></div><h3 style="margin-top:8px"><a href="/products/${p.id}/">${esc(p.name)}</a></h3><p>${esc(p.summary)}</p><a class="more" href="/products/${p.id}/">Product details →</a></div>`;
 
 const catalogue = {
-  path: "/products/", title: "Technology Product Catalogue", trail: [["Products", "/products/"]],
-  description: "The technology product catalogue of Lunanele Innovation Technology: cybersecurity, business operations, procurement and agricultural software, each with its real development status.",
+  path: "/products/", title: "Products", trail: [["Products", "/products/"]],
+  description: "Products from Lunanele Innovation Technology that South African organisations can use today, starting with the Luna Cybersecurity System and its free external security check.",
   jsonld: [{ "@context": "https://schema.org", "@type": "ItemList", name: "Lunanele technology products", itemListElement: sorted.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE.origin}/products/${p.id}/` })) }],
-  body: () => `${hero({ eyebrow: "Lunanele Innovation Technology", title: "Technology product catalogue.", lead: "Every product carries a status. Live products are available today; early-access products are delivered on request; everything else is in development, internal or planned, and is labelled that way." })}
-${band(`<div class="tablewrap"><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody>${ORDER.map((k) => `<tr><td>${statusTag(k)}</td><td>${esc(STATUS[k].text)}</td></tr>`).join("")}</tbody></table></div>`, { eyebrow: "How to read this catalogue", title: "Status definitions" })}
-${ORDER.map((k, i) => { const ps = sorted.filter((p) => p.status === k); return ps.length ? band(`<div class="grid">${ps.map(productCard).join("")}</div>`, { alt: i % 2 === 0, eyebrow: STATUS[k].label, title: { live: "Available now", pilot: "Early access", dev: "In development", internal: "Internal platforms", planned: "Planned products", restricted: "Restricted" }[k], id: k }) : ""; }).join("")}
-${contactBlock({ source: "products", topics: ["Product demonstration or quote", "Early-access request", "Partnership or reseller", "Support", "Something else"], title: "Ask about a product", subject: "Product enquiry" })}`,
+  body: () => `${hero({ eyebrow: "Lunanele Innovation Technology", title: "Products.", lead: "Software that South African organisations can use today." })}
+${band(`<div class="grid">${sorted.map(productCard).join("")}</div>`, { eyebrow: "Available now", title: "Our products", id: "live" })}
+${contactBlock({ source: "products", topics: ["Product demonstration or quote", "Partnership or reseller", "Support", "Something else"], title: "Ask about a product", subject: "Product enquiry" })}`,
 };
 
 const productPage = (p) => ({
   path: `/products/${p.id}/`, title: `${p.name} | Lunanele Technology`, fullTitle: `${p.name} | Lunanele Technology`,
   trail: [["Products", "/products/"], [p.name, `/products/${p.id}/`]],
-  noindex: p.status === "planned" || p.status === "restricted",
-  description: `${p.name}: ${p.summary} Status: ${STATUS[p.status].label}. A product of Lunanele Innovation Technology.`.slice(0, 300),
-  jsonld: ["live", "pilot"].includes(p.status) ? [{ "@context": "https://schema.org", "@type": "SoftwareApplication", name: p.name, applicationCategory: "BusinessApplication", description: p.summary, url: `${SITE.origin}/products/${p.id}/`, publisher: { "@id": SITE.origin + "/#organization" } }] : [],
+  description: `${p.name}: ${p.summary} A product of Lunanele Innovation Technology.`.slice(0, 300),
+  jsonld: [{ "@context": "https://schema.org", "@type": "SoftwareApplication", name: p.name, applicationCategory: "BusinessApplication", description: p.summary, url: `${SITE.origin}/products/${p.id}/`, publisher: { "@id": SITE.origin + "/#organization" } }],
   body: () => `${hero({ eyebrow: `${p.category} · Lunanele Innovation Technology`, title: esc(p.name), lead: esc(p.summary), scene: null,
-    ctas: [...(p.link ? [[`${esc(p.linkLabel || "Open")} →`, p.link]] : []), ...(p.status !== "restricted" ? [[p.status === "planned" ? "Register interest" : "Request a demonstration", "#contact", !!p.link]] : [])] })}
+    ctas: [...(p.link ? [[`${esc(p.linkLabel || "Open")} →`, p.link]] : []), ["Request a demonstration", "#contact", !!p.link]] })}
 ${band(`<div class="grid two" style="align-items:start">
   <div>${illo(p.illo, p.name)}<p class="small muted" style="margin-top:8px">Illustration. Not a screenshot of the product.</p></div>
-  <div class="card"><p class="eyebrow" style="margin:0">Development status</p><div class="tags" style="margin-top:10px">${statusTag(p.status)}</div><p style="margin-top:10px">${esc(STATUS[p.status].text)}</p>
-  ${p.restrictedNote ? note(esc(p.restrictedNote), "stop") : ""}${p.authorisation ? note("<strong>Authorisation required.</strong> Active testing runs only on systems the client owns or controls, after signed authorisation and an agreed scope. Out-of-scope systems are never tested.", "warn") : ""}</div>
-</div>`, { eyebrow: "Overview", title: "At a glance" })}
+  <div class="prose"><h3 style="margin-top:0">The problem it addresses</h3><p>${esc(p.problem)}</p><h3>Features</h3>${list(p.features.map(esc))}</div>
+</div>`, { eyebrow: "Overview", title: "What it does" })}
 ${band(`<div class="grid two" style="align-items:start">
-  <div class="prose"><h3 style="margin-top:0">The problem it addresses</h3><p>${esc(p.problem)}</p><h3>${p.status === "planned" ? "Intended scope" : "Features"}</h3>${list(p.features.map(esc))}</div>
-  <div class="prose"><h3 style="margin-top:0">Intended customers</h3>${list(p.customers.map(esc))}<h3>Privacy</h3><p>${esc(p.privacy)} <a href="/privacy-centre/">Privacy centre</a></p><h3>Support</h3><p>${["live", "pilot"].includes(p.status) ? `Customers can get help through <a href="/support/">customer support</a> and check availability on the <a href="/status/">service status page</a>.` : "Support will be published with the product's release."}</p>${p.link ? `<h3>Application link</h3><p><a href="${p.link}">${esc(p.link.startsWith("/") ? SITE.origin.replace("https://", "") + p.link : p.link.replace("https://", ""))}</a></p>` : ""}</div>
-</div>`, { alt: true, eyebrow: "Details", title: "What it does and for whom" })}
-${p.status === "restricted" ? "" : contactBlock({ source: `product:${p.id}`, topics: [p.status === "planned" ? "Register interest" : "Demonstration or quote", "Partnership or reseller", "Support", "Something else"], title: p.status === "planned" ? "Register interest" : "Request a demonstration or quote", subject: p.name })}`,
+  <div class="prose"><h3 style="margin-top:0">Who it is for</h3>${list(p.customers.map(esc))}</div>
+  <div class="prose"><h3 style="margin-top:0">Privacy</h3><p>${esc(p.privacy)} <a href="/privacy-centre/">Privacy centre</a></p><h3>Support</h3><p>Customers can get help through <a href="/support/">customer support</a>.</p></div>
+</div>`, { alt: true, eyebrow: "Details", title: "Who it is for" })}
+${contactBlock({ source: `product:${p.id}`, topics: ["Demonstration or quote", "Partnership or reseller", "Support", "Something else"], title: "Request a demonstration or quote", subject: p.name })}`,
 });
 
 export default [catalogue, ...PRODUCTS.map(productPage)];
