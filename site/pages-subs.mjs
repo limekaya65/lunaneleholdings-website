@@ -1,4 +1,4 @@
-import { SITE, SUBSIDIARIES, PRODUCTS } from "./data.mjs";
+import { SITE, SUBSIDIARIES, LUNA_PLANS, LUNA_ONCE_OFF } from "./data.mjs";
 import { wordmark, esc } from "./layout.mjs";
 import { hero, band, cards, list, note, contactBlock, table, statusTag } from "./parts.mjs";
 
@@ -13,7 +13,7 @@ const statusTable = (rows) => table(["What we do", "What it covers"], rows.filte
 export default [
   {
     path: "/subsidiaries/", title: "Subsidiaries", trail: [["Subsidiaries", "/subsidiaries/"]],
-    description: "The five subsidiaries of Lunanele Holdings: Agribusiness, Infrastructure, Innovation Technology, Capital and FX Trading.",
+    description: "The five subsidiaries of Lunanele Holdings: Agribusiness, Infrastructure, Technology, Capital and FX Trading.",
     body: () => `${hero({ eyebrow: "Subsidiaries", title: "Five companies, each with a clear mandate.", lead: "Every subsidiary is owned by Lunanele Holdings." })}
 ${band(cards(SUBSIDIARIES.map((s) => ({ top: wordmark(s), text: esc(s.summary), href: s.path, more: `Visit ${s.short}` }))), { eyebrow: "The companies", title: "Our subsidiaries" })}`,
   },
@@ -56,14 +56,42 @@ ${band(cards([
 ${contactBlock({ source: "infrastructure", topics: ["A project to price", "Solar, energy or water", "Partnership or joint venture", "Municipality or government", "Mine or industrial operator", "Supplier or subcontractor", "Careers", "Something else"], title: "Tell us about your project.", subject: "Infrastructure enquiry" })}`,
   },
   {
-    path: "/technology/", brand: S["technology"], title: "Lunanele Innovation Technology", trail: [["Subsidiaries", "/subsidiaries/"], ["Lunanele Innovation Technology", "/technology/"]],
-    description: "Lunanele Innovation Technology builds software and cybersecurity products for South African organisations, including the Luna Cybersecurity System. A Lunanele Holdings company.",
-    jsonld: [orgLd(S.technology)],
-    body: () => `${subHero(S.technology, "Guarding what organisations build.", "Software and cybersecurity for South African organisations.", [["Our products →", "/products/"], ["Free security check", "/security", true]])}
-${idBand(S.technology)}
-${band(`<div class="grid">${PRODUCTS.map((p) => `<div class="card link"><h3><a href="/products/${p.id}/">${esc(p.name)}</a></h3><p>${esc(p.summary)}</p><a class="more" href="/products/${p.id}/">Product details →</a></div>`).join("")}</div>`, { alt: true, eyebrow: "Available now", title: "Our products" })}
+    path: "/technology/", brand: S["technology"], title: "Lunanele Technology | Luna Cybersecurity", fullTitle: "Lunanele Technology | Luna Cybersecurity",
+    trail: [["Subsidiaries", "/subsidiaries/"], ["Lunanele Technology", "/technology/"]],
+    description: "Lunanele Technology makes Luna Cybersecurity: a daily outside check of your email and website protections, with plain-language fixes. Free for one domain, paid plans from R499 a month.",
+    jsonld: [orgLd(S.technology), { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Luna Cybersecurity System", applicationCategory: "SecurityApplication", operatingSystem: "Web", url: SITE.origin + "/technology/",
+      publisher: { "@type": "Organization", name: S.technology.name },
+      offers: LUNA_PLANS.filter((p) => /^R[\d,]+$/.test(p.price)).map((p) => ({ "@type": "Offer", name: p.name, price: p.price.replace(/[R,]/g, ""), priceCurrency: "ZAR" })) }],
+    body: () => `${hero({ eyebrow: "Lunanele Technology · A Lunanele Holdings company", title: "See your organisation the way attackers do.",
+  lead: "Luna Cybersecurity checks your email and website protections from the outside every day, and tells you in plain language what to fix first. Start free with one domain.",
+  ctas: [["Run the free check →", "/security"], ["Start free", "/app/signup", true]], scene: S.technology.scene, sceneAlt: S.technology.sceneAlt,
+  facts: [["Free plan", "One domain, checked daily"], ["From R499 a month", "Paid plans for more domains"], ["Rustenburg", "North West, South Africa"]] })}
+${band(`<div class="steps"><div><h3>Enter your domain</h3><p>Type the web address your organisation uses for email and its website. The free check needs nothing else.</p></div><div><h3>Read your report</h3><p>Each finding is written in plain language, ranked by how much it matters, with the fix spelled out.</p></div><div><h3>Fix what matters first</h3><p>Do it yourself or with your IT provider, or book Lunanele fix-it support. Luna keeps checking every day and tells you when something gets worse.</p></div></div>`, { id: "how", eyebrow: "How it works", title: "Three steps, no installation." })}
+${band(cards([
+  { title: "Email that can be forged in your name", text: "Without the right email settings, anyone can send a message that looks like it came from you, such as a fake invoice with new bank details. Luna checks whether your domain is protected." },
+  { title: "Website missing basic protections", text: "Missing security settings and expiring certificates leave a website easier to attack and harder for visitors to trust. Luna lists what is missing and how to add it." },
+  { title: "Forgotten parts of your organisation online", text: "Old subdomains and services that nobody looks after are a common way in. Paid plans find them and watch them for you." },
+  { title: "Your name used against you", text: "Professional and Business plans look for lookalike and phishing domains, subdomain takeover, malware reputation and breach history." },
+]), { alt: true, eyebrow: "What Luna looks for", title: "The things attackers check first." })}
+${band(`<div class="grid">${LUNA_PLANS.map((p) => `<div class="card"><h3>${esc(p.name)}</h3><p class="price"><b>${esc(p.price)}</b>${p.per ? ` <span>${esc(p.per)}</span>` : ""}</p><p class="small"><strong>${esc(p.domains)}</strong></p><p>${esc(p.text)}</p><a class="more" href="${p.cta[1]}">${esc(p.cta[0])} →</a></div>`).join("")}</div>
+${table(["Once-off service", "Price", "What you get"], LUNA_ONCE_OFF.map(([a, b, c]) => [esc(a), esc(b), esc(c)]))}
+<p class="small muted" style="margin-top:14px">Prices are in South African rand. Monthly plans are billed each month and can be changed from your dashboard. See the <a class="inline" href="/terms">Luna terms</a> and <a class="inline" href="/privacy">Luna privacy notice</a>.</p>`, { id: "pricing", eyebrow: "Plans and prices", title: "Start free. Pay when you need more." })}
+${band(cards([
+  { title: "Professional practices", text: "Accountants, lawyers and consultants hold client information that POPIA requires them to protect, and their email is a target for invoice fraud." },
+  { title: "Schools", text: "Schools hold learner and parent records and send official messages that parents trust. A forged school email is believed." },
+  { title: "Clinics", text: "Patient records are among the most sensitive personal information there is. Luna shows the outside gaps before someone else finds them." },
+  { title: "Small and medium businesses", text: "No security team needed. Luna does the daily watching and tells you, in plain language, what to ask your IT provider to fix." },
+]), { eyebrow: "Who it's for", title: "Built for organisations without a security team." })}
+${band(`<div class="grid two" style="align-items:start">
+  <div class="prose"><h3 style="margin-top:0">Does the free check touch my systems?</h3><p>No. It reads only public DNS and website information for the domain you enter, the same information anyone on the internet can see.</p>
+  <h3>Who looks at the results?</h3><p>Luna's checks are automated. Every deep scan and code scan is also checked by a Lunanele analyst before you receive the report.</p></div>
+  <div class="prose"><h3 style="margin-top:0">What do I need to start?</h3><p>An email address and your domain. To monitor a domain on a plan, you confirm that it is yours from your dashboard.</p>
+  <h3>Can I change or stop my plan?</h3><p>Yes, from your dashboard. The free plan stays free for one domain.</p></div>
+</div>`, { alt: true, eyebrow: "Questions", title: "Before you start" })}
 ${band(note("<strong>Security testing only with permission.</strong> Lunanele never tests an organisation's systems without the owner's written authorisation and an agreed scope. Unauthorised access is an offence under the Cybercrimes Act."), { eyebrow: "Responsible technology", title: "A line we do not cross" })}
-${contactBlock({ source: "technology", topics: ["Product demonstration or quote", "Security check follow-up", "Partnership or reseller", "Support", "Careers", "Something else"], title: "Talk to Lunanele Technology", subject: "Technology enquiry" })}`,
+${band(`<div class="grid two"><div class="card"><h3>Already a customer?</h3><p>Sign in to see your domains, findings and reports.</p><a class="more" href="/app/login">Sign in →</a></div><div class="card"><h3>Prefer to talk first?</h3><p>Send a WhatsApp message and we will set up a short walkthrough of Luna for your organisation.</p><a class="more" href="${SITE.whatsapp}?text=${encodeURIComponent("Hello, I'd like a short walkthrough of Luna Cybersecurity.")}" target="_blank" rel="noopener">Book a walkthrough on WhatsApp →</a></div></div>`, { eyebrow: "Get in touch", title: "Sign in or talk to us" })}
+${contactBlock({ source: "technology", topics: ["Product demonstration or quote", "Enterprise quote", "Security check follow-up", "Partnership or reseller", "Support", "Careers", "Something else"], title: "Talk to the Lunanele Technology team", lead: "Ask for a walkthrough, an Enterprise quote or help with a finding. Every message is read by a person.", subject: "Technology enquiry" })}
+${band(`<p class="small muted">Lunanele Technology is a subsidiary of Lunanele Holdings (Pty) Ltd, registered with the CIPC under number ${esc(S.technology.cipc)}. Registration of the Lunanele Technology name with the CIPC is pending. ${esc(SITE.address)}.</p>`)}`,
   },
   {
     path: "/capital/", brand: S["capital"], title: "Lunanele Capital | Group Treasury and Capital Management", fullTitle: "Lunanele Capital | Group Treasury and Capital Management",
