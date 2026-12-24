@@ -35,7 +35,7 @@ ${band(subsidiaryCards(), { id: "group", eyebrow: "The group", title: "Five comp
 ${band(`<div class="grid">${[
   ["About the group", "Who we are, how the group is organised and the principles we hold ourselves to.", "/about/"],
   ["Governance and compliance", "How the group is governed, the laws it follows and its public documents.", "/governance/"],
-  ["Technology products", "Luna Cybersecurity and the other products of Lunanele Innovation Technology.", "/products/"],
+  ["Technology products", "Luna Cybersecurity and the other products of Lunanele Technology.", "/products/"],
   ["Procurement and suppliers", "How to register interest as a supplier or contractor, and how we buy.", "/procurement/"],
   ["Careers and traineeships", "How we recruit, our candidate privacy notice and future opportunities.", "/careers/"],
   ["Report a concern", "Fraud, impersonation, security issues, privacy complaints and whistleblowing.", "/report/"],
@@ -58,7 +58,7 @@ ${band(`<div class="prose">
   <h3>What the subsidiaries do</h3>
   <p>Each subsidiary runs its own sector with its own customers, suppliers and partners. Read about each one on the <a href="/subsidiaries/">subsidiaries page</a>.</p>
   <h3>Where we are today</h3>
-  <p>Lunanele is a young group. Lunanele Innovation Technology offers the Luna Cybersecurity System, including a free external security check. Agribusiness and Infrastructure are building their first partnerships and projects.</p>
+  <p>Lunanele is a young group. Lunanele Technology offers the Luna Cybersecurity System, including a free external security check. Agribusiness and Infrastructure are building their first partnerships and projects.</p>
 </div>`, { eyebrow: "Overview", title: "How the group works" })}
 ${band(cards([
   { title: "Integrity", text: "We say what is true about our companies and products." },

@@ -28,7 +28,7 @@ Original logos for four subsidiaries were added on 11 December 2026, in `public/
 
 On each subsidiary's own page the header and footer show that company's logo and name instead of the Lunanele Holdings logo, and link previews (`og:image`) use its full logo. All other pages keep the Holdings logo.
 
-**Still missing: Lunanele Innovation Technology** (shield, crescent, arrow, "Guardians of Wealth"). Until it is supplied, /technology/ keeps the Holdings header and a neutral pictogram. To add it:
+**Still missing: Lunanele Technology** (shield, crescent, arrow, "Guardians of Wealth"). Until it is supplied, /technology/ keeps the Holdings header and a neutral pictogram. To add it:
 
 1. Put `technology.jpg` (full logo, 512 × 512) and `technology-mark.jpg` (emblem only, 192 × 192) in `public/brand/subsidiaries/`.
 2. In `site/data.mjs`, set `logo: "/brand/subsidiaries/technology-mark.jpg", logoFull: "/brand/subsidiaries/technology.jpg"` on the technology entry.

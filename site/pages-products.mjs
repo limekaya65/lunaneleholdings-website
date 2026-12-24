@@ -29,9 +29,9 @@ const productCard = (p) => `<div class="card link"><div class="tags"><span class
 
 const catalogue = {
   path: "/products/", title: "Products", trail: [["Products", "/products/"]],
-  description: "Products from Lunanele Innovation Technology that South African organisations can use today, starting with the Luna Cybersecurity System and its free external security check.",
+  description: "Products from Lunanele Technology that South African organisations can use today, starting with the Luna Cybersecurity System and its free external security check.",
   jsonld: [{ "@context": "https://schema.org", "@type": "ItemList", name: "Lunanele technology products", itemListElement: sorted.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE.origin}/products/${p.id}/` })) }],
-  body: () => `${hero({ eyebrow: "Lunanele Innovation Technology", title: "Products.", lead: "Software that South African organisations can use today." })}
+  body: () => `${hero({ eyebrow: "Lunanele Technology", title: "Products.", lead: "Software that South African organisations can use today." })}
 ${band(`<div class="grid">${sorted.map(productCard).join("")}</div>`, { eyebrow: "Available now", title: "Our products", id: "live" })}
 ${contactBlock({ source: "products", topics: ["Product demonstration or quote", "Partnership or reseller", "Support", "Something else"], title: "Ask about a product", subject: "Product enquiry" })}`,
 };
@@ -39,9 +39,9 @@ ${contactBlock({ source: "products", topics: ["Product demonstration or quote", 
 const productPage = (p) => ({
   path: `/products/${p.id}/`, title: `${p.name} | Lunanele Technology`, fullTitle: `${p.name} | Lunanele Technology`,
   trail: [["Products", "/products/"], [p.name, `/products/${p.id}/`]],
-  description: `${p.name}: ${p.summary} A product of Lunanele Innovation Technology.`.slice(0, 300),
+  description: `${p.name}: ${p.summary} A product of Lunanele Technology.`.slice(0, 300),
   jsonld: [{ "@context": "https://schema.org", "@type": "SoftwareApplication", name: p.name, applicationCategory: "BusinessApplication", description: p.summary, url: `${SITE.origin}/products/${p.id}/`, publisher: { "@id": SITE.origin + "/#organization" } }],
-  body: () => `${hero({ eyebrow: `${p.category} · Lunanele Innovation Technology`, title: esc(p.name), lead: esc(p.summary), scene: null,
+  body: () => `${hero({ eyebrow: `${p.category} · Lunanele Technology`, title: esc(p.name), lead: esc(p.summary), scene: null,
     ctas: [...(p.link ? [[`${esc(p.linkLabel || "Open")} →`, p.link]] : []), ["Request a demonstration", "#contact", !!p.link]] })}
 ${band(`<div class="grid two" style="align-items:start">
   <div>${illo(p.illo, p.name)}<p class="small muted" style="margin-top:8px">Illustration. Not a screenshot of the product.</p></div>

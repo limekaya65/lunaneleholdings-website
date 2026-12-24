@@ -70,7 +70,7 @@ export const EMAILS = [
   { local: "developers", dept: "Developer relations", purpose: "Developer relations", page: "/products/", verified: true },
   { local: "agribusiness", dept: "Agribusiness", purpose: "Lunanele Agribusiness", page: "/agriculture/", verified: true },
   { local: "infrastructure", dept: "Infrastructure", purpose: "Lunanele Infrastructure", page: "/infrastructure/", verified: true },
-  { local: "technology", dept: "Technology", purpose: "Lunanele Innovation Technology", page: "/technology/", verified: true },
+  { local: "technology", dept: "Technology", purpose: "Lunanele Technology", page: "/technology/", verified: true },
   { local: "capital", dept: "Capital", purpose: "Lunanele Capital", page: "/capital/", verified: true },
   { local: "fxtrading", dept: "FX Trading", purpose: "Lunanele FX Trading", page: "/fx-trading/", verified: true },
   // Earlier addresses that are already referenced by pages. Kept so no existing page loses its line.
@@ -124,7 +124,7 @@ export const PRIMARY_EMAIL = email("relations");
 // as "N/A" and status "to_confirm": the site says so and never invents a number.
 // Logos: original artwork supplied 11 Dec 2026 for Agribusiness, Infrastructure, Capital and
 // FX Trading. `logo` is the emblem (small sizes), `logoFull` the full lockup (512 × 512).
-// Innovation Technology's `logo` stays null until its original file is added under /brand/subsidiaries/.
+// Lunanele Technology's `logo` stays null until its original file is added under /brand/subsidiaries/.
 // ---------------------------------------------------------------------------------------------
 export const SUBSIDIARIES = [
   {
@@ -142,7 +142,7 @@ export const SUBSIDIARIES = [
     stage: "Establishing operations", publicFacing: true,
   },
   {
-    id: "technology", path: "/technology/", name: "Lunanele Innovation Technology", short: "Technology",
+    id: "technology", path: "/technology/", name: "Lunanele Technology", short: "Technology", cipc: "2026/179103/07",
     sector: "Software and cybersecurity", logo: null, logoBrief: "Shield, crescent and arrow with the slogan “Guardians of Wealth”",
     scene: "/assets/img/scene-technology.svg", sceneAlt: "Connected network nodes and a shield outline on a navy grid",
     summary: "The group's software and cybersecurity company, building products for South African organisations.",
@@ -182,6 +182,22 @@ export const ICONS = {
 export const STATUS = {
   live: { label: "Available now", cls: "live", text: "Available to customers today." },
 };
+
+// Luna Cybersecurity plans and prices, copied from lunanele-products-db (plans table, status "live",
+// billed by Lunanele Technology) on 24 Dec 2026. Keep in step with the plans table: the Luna app bills
+// from there, and this page must never show a different price. Prices in rand.
+export const LUNA_PLANS = [
+  { name: "Free", price: "R0", per: "forever", domains: "1 domain", text: "The daily external security check for one domain, with an alert on your dashboard when something gets worse.", cta: ["Start free", "/app/signup"] },
+  { name: "Essential", price: "R499", per: "a month", domains: "Up to 3 domains", text: "The daily check, attack-surface discovery, a compliance dashboard (POPIA, ISO 27001, NIST), dashboard alerts and a periodic report.", cta: ["Get started", "/app/signup"] },
+  { name: "Professional", price: "R1,499", per: "a month", domains: "Up to 10 domains", text: "Everything in Essential, plus vulnerability management, lookalike and phishing domains, subdomain takeover, malware reputation and breach history, alerts ranked by severity, a monthly PDF report and one free website deep scan per domain a year.", cta: ["Get started", "/app/signup"] },
+  { name: "Business", price: "R4,999", per: "a month", domains: "Up to 25 domains and assets", text: "Everything in Professional, plus a monthly management report for executives and the board, and a quarterly review call with a Lunanele analyst.", cta: ["Get started", "/app/signup"] },
+  { name: "Enterprise", price: "On quote", per: "", domains: "Unlimited domains", text: "For larger organisations: endpoint and server protection, Microsoft 365 or Google Workspace security, custom controls and a support agreement.", cta: ["Ask for a quote", "#contact"] },
+];
+export const LUNA_ONCE_OFF = [
+  ["Website deep scan", "R2,490 per domain", "A scan of a domain you have verified for known vulnerabilities, exposed files and admin panels, and missing security settings. A Lunanele analyst checks every result before you receive the graded report and step-by-step fixes."],
+  ["Code and container scan", "R2,990 per repository or image", "Vulnerable dependencies, leaked passwords and keys, and Dockerfile or cloud configuration mistakes. A Lunanele analyst checks every result before you receive the report."],
+  ["Fix-it support", "R650 an hour", "Lunanele staff help you fix what your scans find, billed in 30-minute blocks."],
+];
 
 export const PRODUCTS = [
   {
@@ -243,6 +259,6 @@ export const SUBDOMAINS = [
   ["compliance", "/compliance/", "Regulatory compliance"], ["privacy", "/privacy-centre/", "Information protection"], ["report", "/report/", "Confidential reporting"],
   ["procurement", "/procurement/", "Supplier and procurement centre"], ["support", "/support/", "Customer support"], ["products", "/products/", "Product catalogue"],
   ["status", "/support/", "Customer support"], ["agriculture", "/agriculture/", "Lunanele Agribusiness"], ["infrastructure", "/infrastructure/", "Lunanele Infrastructure"],
-  ["technology", "/technology/", "Lunanele Innovation Technology"], ["capital", "/capital/", "Lunanele Capital"], ["fx", "/fx-trading/", "Lunanele FX Trading"],
+  ["technology", "/technology/", "Lunanele Technology"], ["capital", "/capital/", "Lunanele Capital"], ["fx", "/fx-trading/", "Lunanele FX Trading"],
   ["mail", null, "Restricted: group mail system", "restricted"], ["identity", "/admin", "Restricted: staff sign-in", "restricted"], ["audit", "/admin", "Restricted: audit records", "restricted"],
 ];
