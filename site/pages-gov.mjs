@@ -49,13 +49,13 @@ ${band(`<div class="prose">
 <h3 id="enquiries">Enquiry forms</h3><p>When you send an enquiry we collect your name, email address, organisation (optional), topic and message, together with the page you sent it from, your country as reported by our hosting provider, and your browser type. We use them only to reply to you and to route your enquiry to the right company. We store them in a database hosted by Cloudflare, accessible only to signed-in authorised staff, and send a copy to our corporate relations mailbox.</p>
 <p>Please do not send identity numbers, banking details, health information or other special personal information through the forms.</p>
 <h3>Lawful basis</h3><p>We process enquiry information with your consent, which you give by ticking the box on the form, and to take steps you have asked for (POPIA section 11).</p>
-<h3 id="analytics">Visit statistics</h3><p>If, and only if, you click Allow, Google Analytics counts visits and which pages are used, with IP anonymisation and advertising features switched off. Your choice is stored in your browser. You can change it at any time with the “Analytics choice” link at the bottom of every page.</p>
+<h3 id="analytics">Visit statistics</h3><p>This website does not use Google Analytics or any other analytics or advertising cookies.</p>
 <h3>WhatsApp and email</h3><p>If you contact us by WhatsApp or email, those services process your message under their own terms. We use the content only to reply.</p>
-<h3>Sharing</h3><p>We do not sell personal information. We share it only with service providers that host or deliver our systems (for example Cloudflare and Google Workspace), with a group company where your enquiry concerns it, or where the law requires. Some providers process information outside South Africa; we rely on POPIA section 72 safeguards for those transfers.</p>
+<h3>Sharing</h3><p>We do not sell personal information. We share it only with service providers that host or deliver our systems (for example Cloudflare, which hosts this website and handles our email), with a group company where your enquiry concerns it, or where the law requires. Some providers process information outside South Africa; we rely on POPIA section 72 safeguards for those transfers.</p>
 <h3>Security</h3><p>Data is encrypted in transit, access requires authentication, and changes to records are logged. If a breach affecting your information occurs, we will notify the Information Regulator and affected people as POPIA section 22 requires.</p>
 <h3>Retention</h3><p>We keep enquiry records only as long as needed to deal with your enquiry and any follow-up, or as the law requires, and then delete them. Records are reviewed for deletion at least once a year.</p>
 <h3 id="rights">Your rights</h3><p>You may ask what information we hold about you, ask us to correct or delete it, object to processing, and withdraw consent. See <a href="/popia/">POPIA information</a> for how. You may also complain to the ${IR}.</p>
-<h3 id="information-officer">Information Officer</h3><p>Under POPIA and PAIA the head of a private body is its Information Officer unless another person is designated. Privacy requests: ${emailLine("privacy", "Privacy request: attention Information Officer")}</p>
+<h3 id="information-officer">Information Officer</h3><p>The Information Officer of ${esc(SITE.legalName)} is ${esc(SITE.founder.name)}. Privacy requests: ${emailLine("privacy", "Privacy request: attention Information Officer")}</p>
 </div>`, { eyebrow: "Website privacy notice", title: "How this website uses personal information" })}
 ${band(cards([
   { title: "POPIA information", text: "Your rights and how to exercise them.", href: "/popia/" },
@@ -86,7 +86,7 @@ ${band(`${note("<strong>Our PAIA manual</strong> will be published in the <a hre
 <div class="prose"><h3>How to request a record</h3><ol>
 <li>Complete the prescribed request form for a private body (published by the <a href="https://inforegulator.org.za/">Information Regulator</a>).</li>
 <li>Say which records you want, which company holds them, and which right you need them to exercise or protect.</li>
-<li>Send it to the Information Officer: ${emailLine("informationofficer", "PAIA request: attention Information Officer")}</li>
+<li>Send it to the Information Officer, ${esc(SITE.founder.name)}: ${emailLine("informationofficer", "PAIA request: attention Information Officer")}</li>
 <li>A prescribed request fee and access fee may apply. We will tell you before any fee is payable.</li></ol>
 <h3>Records that may be refused</h3><p>PAIA protects some records, including other people's personal information, commercially confidential information, privileged legal records and records whose release could endanger security. Any refusal will give reasons and explain your options.</p></div>`, { eyebrow: "Requests", title: "Making a PAIA request" })}`,
   },

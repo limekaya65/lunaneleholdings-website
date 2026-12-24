@@ -14,9 +14,9 @@ export const SITE = {
   phone: "+27 63 419 5979",
   phoneE164: "+27634195979",
   whatsapp: "https://wa.me/27634195979",
-  ga4: "G-3S1HQHGB6S",
+  ga4: "", // Google Analytics switched off 24 Dec 2026: no Google services for group business.
   updated: "2026-12-11",
-  founder: { name: "Wesley Welile Limekaya", role: "Founder and Director, Lunanele Holdings (Pty) Ltd" },
+  founder: { name: "Wesley Welile Limekaya", role: "Founder and Executive Chairperson, Lunanele Holdings (Pty) Ltd" },
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -191,7 +191,7 @@ export const LUNA_PLANS = [
   { name: "Essential", price: "R499", per: "a month", domains: "Up to 3 domains", text: "The daily check, attack-surface discovery, a compliance dashboard (POPIA, ISO 27001, NIST), dashboard alerts and a periodic report.", cta: ["Get started", "/app/signup"] },
   { name: "Professional", price: "R1,499", per: "a month", domains: "Up to 10 domains", text: "Everything in Essential, plus vulnerability management, lookalike and phishing domains, subdomain takeover, malware reputation and breach history, alerts ranked by severity, a monthly PDF report and one free website deep scan per domain a year.", cta: ["Get started", "/app/signup"] },
   { name: "Business", price: "R4,999", per: "a month", domains: "Up to 25 domains and assets", text: "Everything in Professional, plus a monthly management report for executives and the board, and a quarterly review call with a Lunanele analyst.", cta: ["Get started", "/app/signup"] },
-  { name: "Enterprise", price: "On quote", per: "", domains: "Unlimited domains", text: "For larger organisations: endpoint and server protection, Microsoft 365 or Google Workspace security, custom controls and a support agreement.", cta: ["Ask for a quote", "#contact"] },
+  { name: "Enterprise", price: "On quote", per: "", domains: "Unlimited domains", text: "For larger organisations: unlimited domains, custom controls and a support agreement.", cta: ["Ask for a quote", "#contact"] },
 ];
 export const LUNA_ONCE_OFF = [
   ["Website deep scan", "R2,490 per domain", "A scan of a domain you have verified for known vulnerabilities, exposed files and admin panels, and missing security settings. A Lunanele analyst checks every result before you receive the graded report and step-by-step fixes."],
