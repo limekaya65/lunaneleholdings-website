@@ -1,4 +1,4 @@
-import { SITE, PRIMARY_EMAIL, SUBSIDIARIES, ICONS } from "./data.mjs";
+import { SITE, PRIMARY_EMAIL, SUBSIDIARIES, ICONS, SOCIAL } from "./data.mjs";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 
@@ -109,6 +109,7 @@ ${body}
         ${brandLink(sub, "Built by grace and purpose")}
         <p style="margin-top:14px">${esc(SITE.address)}</p>
         <p><a href="mailto:${PRIMARY_EMAIL}" style="color:var(--gold2)">${PRIMARY_EMAIL}</a><br><a href="${SITE.whatsapp}" target="_blank" rel="noopener" style="color:var(--gold2)">WhatsApp ${SITE.phone}</a></p>
+        <p class="social">Follow us: ${SOCIAL.map((x) => `<a href="${x.url}" target="_blank" rel="noopener" aria-label="Lunanele Holdings on ${x.network}" style="color:var(--gold2)">${x.network}</a>`).join(" · ")}</p>
       </div>
       ${[NAV[0], NAV[1], NAV[3], { title: "Contact and media", links: [...NAV[6].links.slice(0, 2), ["Media centre", "/media/"], ["Careers", "/careers/"], ["Procurement", "/procurement/"], ["Customer support", "/support/"]] }].map((g) => `<div><h4>${esc(g.title)}</h4><ul>${g.links.map(([t, h]) => `<li><a href="${h}">${esc(t)}</a></li>`).join("")}</ul></div>`).join("")}
     </div>

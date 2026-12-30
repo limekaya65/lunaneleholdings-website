@@ -1,4 +1,4 @@
-import { SITE, EMAILS, email, PRIMARY_EMAIL, ANNOUNCEMENTS, SUBSIDIARIES } from "./data.mjs";
+import { SITE, EMAILS, email, PRIMARY_EMAIL, ANNOUNCEMENTS, SUBSIDIARIES, SOCIAL } from "./data.mjs";
 import { esc, wordmark } from "./layout.mjs";
 import { hero, band, cards, list, note, table, emailLine, contactBlock, fmtDate } from "./parts.mjs";
 
@@ -6,7 +6,7 @@ const OFFICIAL = `<ul class="list-check">
 <li>Website: <strong>lunaneleholdings.com</strong> and its subdomains, such as tech.lunaneleholdings.com</li>
 <li>Email: addresses ending in <strong>@lunaneleholdings.com</strong>. Every genuine departmental address is listed in our <a href="/contact/">contact directory</a>; the main address is <a class="mail" href="mailto:${PRIMARY_EMAIL}">${PRIMARY_EMAIL}</a></li>
 <li>WhatsApp and phone: <strong>${SITE.phone}</strong></li>
-<li>Social media: our social-media pages are still being set up. The group's only official Instagram account is <strong>@lunaneleholdingspty</strong>. Any other account using the Lunanele name is not ours. Until our pages are ready, <strong>${SITE.phone}</strong> is the one official contact.</li>
+<li>Social media: our official pages are ${SOCIAL.map((x) => `${x.network} <a class="inline" href="${x.url}" target="_blank" rel="noopener"><strong>${esc(x.label)}</strong></a>`).join(", ").replace(/, ([^,]*)$/, " and $1")}. These pages are new and still being built up. Any other account using the Lunanele name is not ours. If you are unsure whether an account or message is genuine, confirm it on <strong>${SITE.phone}</strong>, our one official contact.</li>
 </ul>`;
 
 export default [

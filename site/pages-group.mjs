@@ -1,4 +1,4 @@
-import { SITE, SUBSIDIARIES, PRODUCTS, ANNOUNCEMENTS, PRIMARY_EMAIL } from "./data.mjs";
+import { SITE, SUBSIDIARIES, PRODUCTS, ANNOUNCEMENTS, PRIMARY_EMAIL, SOCIAL } from "./data.mjs";
 import { wordmark, esc, icon } from "./layout.mjs";
 import { hero, band, cards, list, note, contactBlock, emailLine, statusTag, fmtDate } from "./parts.mjs";
 
@@ -15,6 +15,7 @@ const orgLd = {
   areaServed: { "@type": "Country", name: "South Africa" },
   founder: { "@type": "Person", name: SITE.founder.name },
   contactPoint: [{ "@type": "ContactPoint", contactType: "corporate relations", email: PRIMARY_EMAIL, telephone: SITE.phoneE164, areaServed: "ZA", availableLanguage: ["English"] }],
+  sameAs: SOCIAL.map((x) => x.url),
   subOrganization: SUBSIDIARIES.filter((s) => s.publicFacing).map((s) => ({ "@type": "Organization", name: s.name, url: SITE.origin + s.path, description: s.summary })),
 };
 const siteLd = { "@context": "https://schema.org", "@type": "WebSite", "@id": SITE.origin + "/#website", name: "Lunanele Holdings", alternateName: SITE.legalName, url: SITE.origin + "/", publisher: { "@id": SITE.origin + "/#organization" }, inLanguage: "en-ZA" };
