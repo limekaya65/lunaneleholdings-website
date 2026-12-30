@@ -19,6 +19,17 @@ export const SITE = {
   founder: { name: "Wesley Welile Limekaya", role: "Founder and Executive Chairperson, Lunanele Holdings (Pty) Ltd" },
 };
 
+// Official social media profiles. Facebook, LinkedIn and TikTok are the pages connected to the
+// group's Buffer account (channel links read 30 Dec 2026). Instagram @lunaneleholdingspty is the
+// group's only official Instagram account. The look-alike @lunaneleholdings Instagram is NOT ours:
+// never link it.
+export const SOCIAL = [
+  { network: "Facebook", label: "Lunanele Holdings Pty Ltd", url: "https://www.facebook.com/780877048449505" },
+  { network: "LinkedIn", label: "Lunanele Holdings (Pty) Ltd", url: "https://www.linkedin.com/company/145307943" },
+  { network: "TikTok", label: "@lunanele_holdings", url: "https://www.tiktok.com/@lunanele_holdings" },
+  { network: "Instagram", label: "@lunaneleholdingspty", url: "https://www.instagram.com/lunaneleholdingspty/" },
+];
+
 // ---------------------------------------------------------------------------------------------
 // Public email directory.
 // 11 Dec 2026: all 38 register addresses routed in Google Workspace (recipient address maps) and
