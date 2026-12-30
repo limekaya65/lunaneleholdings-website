@@ -4,7 +4,7 @@ import { hero, band, cards, list, note, contactBlock, table, statusTag } from ".
 
 const S = Object.fromEntries(SUBSIDIARIES.map((s) => [s.id, s]));
 const orgLd = (s) => ({ "@context": "https://schema.org", "@type": "Organization", name: s.name, url: SITE.origin + s.path, description: s.summary, parentOrganization: { "@id": SITE.origin + "/#organization" }, address: { "@type": "PostalAddress", addressLocality: "Rustenburg", addressRegion: "North West", addressCountry: "ZA" } });
-const subHero = (s, title, lead, ctas) => hero({ eyebrow: `${s.name} · A Lunanele Holdings company`, title, lead, ctas, scene: s.scene, sceneAlt: s.sceneAlt,
+const subHero = (s, title, lead, ctas) => hero({ eyebrow: `${s.name} · A Lunanele Holdings company`, title, lead, ctas, glass: s.glass,
   facts: [["Owned by Lunanele Holdings", "Holding company"], [esc(s.sector), "Sector"], ["Rustenburg", "North West, South Africa"]] });
 const idBand = (s, extra = "") => band(`<div class="card">${wordmark(s)}<p>${esc(s.summary)}</p>${extra}</div>`, { eyebrow: "Identity", title: esc(s.name) });
 // Only activities under way today are shown. Planned activities stay off the public website.
@@ -64,7 +64,7 @@ ${contactBlock({ source: "infrastructure", topics: ["A project to price", "Solar
       offers: LUNA_PLANS.filter((p) => /^R[\d,]+$/.test(p.price)).map((p) => ({ "@type": "Offer", name: p.name, price: p.price.replace(/[R,]/g, ""), priceCurrency: "ZAR" })) }],
     body: () => `${hero({ eyebrow: "Lunanele Technology · A Lunanele Holdings company", title: "See your organisation the way attackers do.",
   lead: "Luna Cybersecurity checks your email and website protections from the outside every day, and tells you in plain language what to fix first. Start free with one domain.",
-  ctas: [["Run the free check →", "/security"], ["Start free", "/app/signup", true]], scene: S.technology.scene, sceneAlt: S.technology.sceneAlt,
+  ctas: [["Run the free check →", "/security"], ["Start free", "/app/signup", true]], glass: S.technology.glass,
   facts: [["Free plan", "One domain, checked daily"], ["From R499 a month", "Paid plans for more domains"], ["Rustenburg", "North West, South Africa"]] })}
 ${band(`<div class="steps"><div><h3>Enter your domain</h3><p>Type the web address your organisation uses for email and its website. To show it is yours, add one DNS record at your domain host; the check page shows you which.</p></div><div><h3>Read your report</h3><p>Each finding is written in plain language, ranked by how much it matters, with the fix spelled out.</p></div><div><h3>Fix what matters first</h3><p>Do it yourself or with your IT provider, or book Lunanele fix-it support. Luna keeps checking every day and tells you when something gets worse.</p></div></div>`, { id: "how", eyebrow: "How it works", title: "Three steps, no installation." })}
 ${band(cards([
@@ -106,7 +106,7 @@ ${contactBlock({ source: "capital", topics: ["Bank or institutional matter", "So
   {
     path: "/fx-trading/", brand: S["fx-trading"], title: "Lunanele FX Trading", trail: [["Subsidiaries", "/subsidiaries/"], ["Lunanele FX Trading", "/fx-trading/"]], noindex: true,
     description: "Lunanele FX Trading is a subsidiary of Lunanele Holdings that works in financial markets for the group only. It offers no services to the public and accepts no client money.",
-    body: () => `${hero({ eyebrow: "Lunanele FX Trading · A Lunanele Holdings company", title: "For the group only. No public services.", lead: "Lunanele FX Trading does not offer any services to the public.", scene: S["fx-trading"].scene, sceneAlt: S["fx-trading"].sceneAlt })}
+    body: () => `${hero({ eyebrow: "Lunanele FX Trading · A Lunanele Holdings company", title: "For the group only. No public services.", lead: "Lunanele FX Trading does not offer any services to the public.", glass: S["fx-trading"].glass })}
 ${band(note(`<strong>Lunanele FX Trading does not deal with the public.</strong>
 <ul style="margin:10px 0 0 20px">
 <li>It does not open trading accounts or accept deposits or client money.</li>

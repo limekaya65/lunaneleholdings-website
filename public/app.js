@@ -3,6 +3,7 @@
 // 2. Opt-in Google Analytics (POPIA): loads only after the visitor clicks Allow.
 // 3. Service status page (/status/) reads /api/status.
 // 4. Closes the site menu on Escape or an outside click.
+// 5. Living glass visuals: pauses their motion off-screen; on desktops, a light follows the pointer.
 (function(){
   const EMAIL='relations@lunaneleholdings.com', WA='https://wa.me/27634195979';
   const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
@@ -57,6 +58,28 @@
   if(menu){
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus();}});
     document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;});
+  }
+
+  // Living glass: pause animation when off-screen (saves battery); pointer light and tilt on desktops only.
+  const live=document.querySelectorAll('.glass-stage,.hero');
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('gs-off',!e.isIntersecting)));
+    live.forEach(el=>io.observe(el));
+  }
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches, fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if(fine&&!still){
+    document.querySelectorAll('.glass-stage,.card.link').forEach(el=>{
+      let raf=0;const tilt=el.classList.contains('glass-stage');
+      el.addEventListener('pointermove',e=>{
+        const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+        cancelAnimationFrame(raf);
+        raf=requestAnimationFrame(()=>{
+          el.style.setProperty('--px',(x*100).toFixed(1)+'%');el.style.setProperty('--py',(y*100).toFixed(1)+'%');
+          if(tilt){el.style.setProperty('--rx',((x-.5)*10).toFixed(2)+'deg');el.style.setProperty('--ry',((.5-y)*8).toFixed(2)+'deg');}
+        });
+      });
+      el.addEventListener('pointerleave',()=>{cancelAnimationFrame(raf);['--rx','--ry'].forEach(p=>el.style.removeProperty(p));});
+    });
   }
 
   // Google Analytics 4 (opt-in, POPIA). Only when <meta name="ga4-id"> holds a G- ID AND the visitor allows it.
