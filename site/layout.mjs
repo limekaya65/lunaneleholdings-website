@@ -1,4 +1,4 @@
-import { SITE, PRIMARY_EMAIL, SUBSIDIARIES, ICONS, SOCIAL } from "./data.mjs";
+import { SITE, PRIMARY_EMAIL, SUBSIDIARIES, ICONS, SOCIAL, COMPANY_CHOICES } from "./data.mjs";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 
@@ -8,6 +8,24 @@ const ver = (rel) => createHash("sha256").update(readFileSync(new URL("../public
 const CSS_V = ver("/assets/site.css"), JS_V = ver("/app.js");
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+
+// The group's identity for search engines, on every page (facts from site/data.mjs only).
+export const orgLd = {
+  "@context": "https://schema.org", "@type": "Organization", "@id": SITE.origin + "/#organization",
+  name: "Lunanele Holdings", legalName: SITE.legalName, url: SITE.origin + "/",
+  logo: { "@type": "ImageObject", url: SITE.origin + "/logo.jpg", width: 256, height: 256 }, image: SITE.origin + SITE.shareImage,
+  description: "Diversified South African holding company with five subsidiaries in agribusiness, infrastructure, technology, capital and financial-markets research.",
+  foundingDate: SITE.founded, identifier: { "@type": "PropertyValue", propertyID: "CIPC registration number", value: SITE.cipc },
+  email: PRIMARY_EMAIL, telephone: SITE.phoneE164,
+  address: { "@type": "PostalAddress", streetAddress: SITE.addressParts.street, addressLocality: SITE.addressParts.city, addressRegion: SITE.addressParts.region, postalCode: SITE.addressParts.postcode, addressCountry: "ZA" },
+  areaServed: { "@type": "Country", name: "South Africa" },
+  founder: { "@type": "Person", name: SITE.founder.name, jobTitle: "Founder and Executive Chairperson" },
+  contactPoint: [{ "@type": "ContactPoint", contactType: "corporate relations", email: PRIMARY_EMAIL, telephone: SITE.phoneE164, areaServed: "ZA", availableLanguage: ["English"] }],
+  sameAs: SOCIAL.map((x) => x.url),
+  subOrganization: SUBSIDIARIES.filter((s) => s.publicFacing).map((s) => ({ "@type": "Organization", name: s.name, url: SITE.origin + s.path, description: s.summary,
+    ...(s.logoFull ? { logo: SITE.origin + s.logoFull } : {}), ...(s.cipc ? { identifier: { "@type": "PropertyValue", propertyID: "CIPC registration number", value: s.cipc } } : {}) })),
+};
 
 export const NAV = [
   { title: "The Group", links: [["About Lunanele Holdings", "/about/"], ["Founder and leadership", "/leadership/"], ["Group structure", "/group-structure/"], ["Corporate strategy", "/strategy/"], ["Investor and institutional relations", "/investors/"], ["Strategic partnerships", "/partnerships/"], ["Stakeholder relations", "/stakeholders/"]] },
@@ -40,15 +58,19 @@ const brandLink = (b, tagline) => b && b.logo
   ? `<a class="brand" href="${b.path}"><img src="${esc(b.logo)}" alt="" width="40" height="40"><span><b>${esc(b.name)}</b><small>A Lunanele Holdings company</small></span></a>`
   : `<a class="brand" href="/"><img src="/assets/logo-96.jpg" alt="" width="40" height="40"><span><b>Lunanele Holdings</b><small>${tagline}</small></span></a>`;
 
-export function page({ path, title, description, body, trail, jsonld, noindex = false, ogType = "website", fullTitle, brand }) {
+export function page({ path, title, description, ogDescription, body, trail, jsonld, noindex = false, ogType = "website", fullTitle, brand }) {
   const sub = brand && brand.logo ? brand : null;
   const url = SITE.origin + path;
   const docTitle = fullTitle || (path === "/" ? title : `${title} | Lunanele Holdings`);
   const ld = [
     { "@context": "https://schema.org", "@type": "WebPage", "@id": url + "#webpage", url, name: docTitle, description, inLanguage: "en-ZA", isPartOf: { "@id": SITE.origin + "/#website" }, publisher: { "@id": SITE.origin + "/#organization" },
       ...(trail && trail.length ? { breadcrumb: { "@type": "BreadcrumbList", itemListElement: [["Home", "/"], ...trail].map(([n, h], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE.origin + (h || path) })) } } : {}) },
+    orgLd,
     ...(jsonld || []),
   ];
+  // Link previews (WhatsApp, LinkedIn, Facebook, X): a 1200 x 630 card made from the company's own logo.
+  const share = sub && sub.share ? { src: sub.share, alt: `${sub.name}: ${sub.sector}` } : { src: SITE.shareImage, alt: "Lunanele Holdings logo, a gold mountain peak, beside the words Diversified South African holding company" };
+  const ogDesc = ogDescription || description;
   const current = (h) => (path === h || (h !== "/" && path.startsWith(h)) ? ' aria-current="page"' : "");
   return `<!DOCTYPE html>
 <html lang="en-ZA">
@@ -67,16 +89,18 @@ ${SITE.ga4 ? `<meta name="ga4-id" content="${SITE.ga4}">\n` : ""}<meta property=
 <meta property="og:site_name" content="${sub ? esc(sub.name) : "Lunanele Holdings"}">
 <meta property="og:locale" content="en_ZA">
 <meta property="og:title" content="${esc(docTitle)}">
-<meta property="og:description" content="${esc(description)}">
+<meta property="og:description" content="${esc(ogDesc)}">
 <meta property="og:url" content="${url}">
-${sub ? `<meta property="og:image" content="${SITE.origin}${sub.logoFull}">
-<meta property="og:image:width" content="512">
-<meta property="og:image:height" content="512">
-<meta property="og:image:alt" content="${esc(sub.name)} logo">` : `<meta property="og:image" content="${SITE.origin}/logo.jpg">
-<meta property="og:image:width" content="256">
-<meta property="og:image:height" content="256">
-<meta property="og:image:alt" content="Lunanele Holdings logo: a gold mountain peak">`}
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="${SITE.origin}${share.src}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(share.alt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(docTitle)}">
+<meta name="twitter:description" content="${esc(ogDesc)}">
+<meta name="twitter:image" content="${SITE.origin}${share.src}">
+<meta name="twitter:image:alt" content="${esc(share.alt)}">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=${CSS_V}">
@@ -134,17 +158,21 @@ ${SITE.ga4 ? `<div class="consent" id="consent" hidden role="dialog" aria-label=
 
 // Standard enquiry form. `source` tells the team which page it came from; `topics` lists choices.
 // Sensitive reports (whistleblowing, data breaches) never use this form.
-export function enquiryForm({ source, topics, heading = "Send an enquiry", note = "" }) {
+// The company choice shows only on the group-wide forms; on a company's own page the page decides.
+const COMPANY_FORMS = new Set(["home", "contact", "partnerships", "stakeholders", "investors", "procurement"]);
+export function enquiryForm({ source, topics, heading = "Send an enquiry", note = "", company = COMPANY_FORMS.has(source) }) {
   return `<form class="enquiry" novalidate aria-label="${esc(heading)}">
       <h3 style="font-family:var(--serif);font-weight:500;font-size:1.35rem">${esc(heading)}</h3>
       ${note ? `<p class="small muted">${note}</p>` : ""}
       <label>Full name<input name="name" autocomplete="name" required maxlength="120"></label>
       <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
       <label>Organisation (optional)<input name="organisation" autocomplete="organization" maxlength="160"></label>
+      ${company ? `<label>Which company is this for?<select name="company">${COMPANY_CHOICES.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join("")}</select></label>` : ""}
       <label>I'm reaching out about<select name="topic">${topics.map((t) => `<option>${esc(t)}</option>`).join("")}</select></label>
       <label>Message<textarea name="message" required maxlength="4000" placeholder="A few lines on who you are and what you have in mind. Please do not include ID numbers, banking details or health information."></textarea></label>
       <input type="hidden" name="source" value="${esc(source)}">
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="opened" value="">
       <label class="check"><input type="checkbox" name="consent" value="yes" required><span>I have read the <a href="/privacy-centre/#enquiries" style="color:var(--gold2)">privacy notice</a>. Lunanele may use these details to reply to me.</span></label>
       <button class="btn" type="submit">Send enquiry →</button>
       <p class="form-status" role="status" aria-live="polite"></p>

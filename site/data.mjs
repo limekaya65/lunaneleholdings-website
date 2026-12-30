@@ -16,6 +16,7 @@ export const SITE = {
   whatsapp: "https://wa.me/27634195979",
   ga4: "", // Google Analytics switched off 24 Dec 2026: no Google services for group business.
   updated: "2026-12-11",
+  shareImage: "/assets/share/lunanele-holdings.png", // 1200 x 630 link-preview card (made from logo.jpg)
   founder: { name: "Wesley Welile Limekaya", role: "Founder and Executive Chairperson, Lunanele Holdings (Pty) Ltd" },
 };
 
@@ -127,6 +128,21 @@ export const SOURCE_ROUTES = {
   investors: "relations", fraud: "fraud",
 };
 export const DEFAULT_ROUTE = "enquiries";
+
+// "Which company is this for?" on the enquiry forms. A chosen company decides where a general
+// enquiry goes (partnership, product, government, funding or something else). Specific topics
+// (fraud, privacy, security, careers, suppliers, tenders, billing, support, complaints, media)
+// still go to their own department. FX Trading is not public-facing, so it is not offered.
+export const COMPANY_CHOICES = [
+  ["", "Not sure, or the whole group"],
+  ["agribusiness", "Lunanele Agribusiness"],
+  ["infrastructure", "Lunanele Infrastructure"],
+  ["technology", "Lunanele Technology"],
+  ["capital", "Lunanele Capital"],
+];
+export const COMPANY_ROUTES = { agribusiness: "agribusiness", infrastructure: "infrastructure", technology: "technology", capital: "capital" };
+// Departments a chosen company may replace (general enquiries only).
+export const GENERAL_ROUTES = ["partnerships", "government", "finance", "sales", "governance", "relations", "enquiries"];
 export const email = (local) => `${local}@lunaneleholdings.com`;
 export const PRIMARY_EMAIL = email("relations");
 
@@ -140,14 +156,14 @@ export const PRIMARY_EMAIL = email("relations");
 export const SUBSIDIARIES = [
   {
     id: "agribusiness", path: "/agriculture/", name: "Lunanele Agribusiness", short: "Agribusiness",
-    sector: "Agriculture and food value chain", logo: "/brand/subsidiaries/agribusiness-mark.jpg", logoFull: "/brand/subsidiaries/agribusiness.jpg", logoBrief: "Three-leaf seedling above agricultural field rows",
+    sector: "Agriculture and food value chain", logo: "/brand/subsidiaries/agribusiness-mark.jpg", logoFull: "/brand/subsidiaries/agribusiness.jpg", share: "/assets/share/agribusiness.png", logoBrief: "Three-leaf seedling above agricultural field rows",
     glass: { motif: "leaf", tint: "agri", alt: "Moving frosted-glass panel with a gold seedling outline on drifting green and gold light" },
     summary: "Crop and livestock production, procurement, storage, cold chain, agro-processing and wholesale distribution, from the North West to South African tables.",
     stage: "Establishing operations", publicFacing: true,
   },
   {
     id: "infrastructure", path: "/infrastructure/", name: "Lunanele Infrastructure", short: "Infrastructure",
-    sector: "Civil, energy and industrial infrastructure", logo: "/brand/subsidiaries/infrastructure-mark.jpg", logoFull: "/brand/subsidiaries/infrastructure.jpg", logoBrief: "Four towers with a curved foundation",
+    sector: "Civil, energy and industrial infrastructure", logo: "/brand/subsidiaries/infrastructure-mark.jpg", logoFull: "/brand/subsidiaries/infrastructure.jpg", share: "/assets/share/infrastructure.png", logoBrief: "Four towers with a curved foundation",
     glass: { motif: "solar", tint: "infra", alt: "Moving frosted-glass panel with a gold solar panel and sun outline on drifting amber and blue light" },
     summary: "Civil works, construction, renewable energy, water infrastructure, warehousing and cold storage, with project feasibility and development.",
     stage: "Establishing operations", publicFacing: true,
@@ -161,14 +177,14 @@ export const SUBSIDIARIES = [
   },
   {
     id: "capital", path: "/capital/", name: "Lunanele Capital", short: "Capital",
-    sector: "Group capital", logo: "/brand/subsidiaries/capital-mark.jpg", logoFull: "/brand/subsidiaries/capital.jpg", logoBrief: "Rising sun behind a mountain peak",
+    sector: "Group capital", logo: "/brand/subsidiaries/capital-mark.jpg", logoFull: "/brand/subsidiaries/capital.jpg", share: "/assets/share/capital.png", logoBrief: "Rising sun behind a mountain peak",
     glass: { motif: "chart", tint: "capital", alt: "Moving frosted-glass panel with a gold rising-line outline on drifting gold and deep blue light" },
     summary: "Looks after the Lunanele group's own capital. It offers no financial services to the public.",
     stage: "Internal group mandate", publicFacing: true,
   },
   {
     id: "fx-trading", path: "/fx-trading/", name: "Lunanele FX Trading", short: "FX Trading",
-    sector: "Financial markets", logo: "/brand/subsidiaries/fx-trading-mark.jpg", logoFull: "/brand/subsidiaries/fx-trading.jpg", logoBrief: "Trading candlesticks, crescent and upward arrow",
+    sector: "Financial markets", logo: "/brand/subsidiaries/fx-trading-mark.jpg", logoFull: "/brand/subsidiaries/fx-trading.jpg", share: "/assets/share/fx-trading.png", logoBrief: "Trading candlesticks, crescent and upward arrow",
     glass: { motif: "candles", tint: "fx", alt: "Moving frosted-glass panel with gold chart candles on drifting indigo and green light" },
     summary: "Offers no services to the public and accepts no client money.",
     stage: "Restricted: not public-facing", publicFacing: false,
@@ -221,6 +237,20 @@ export const PRODUCTS = [
     privacy: "The free check reads only public DNS and website information for the domain you enter. See the Luna Cybersecurity privacy notice at /privacy.",
     illo: "shield",
   },
+];
+
+// Software Lunanele Technology has built that is NOT for sale yet, shown on /products/ in its own
+// clearly labelled section ("Built for the group") with no prices, sign-up or demo buttons.
+// Checked against each repository on 30 Dec 2026: LunaCore (lunanele-ai), LunaTax
+// (lunatax-intelligence), LCIS (lcis-luna, development stage). Move one to PRODUCTS only once it is
+// finished and offered to customers.
+export const GROUP_SYSTEMS = [
+  { id: "lunacore", name: "LunaCore Enterprise", category: "Operations system", status: "Used inside the Lunanele group. Not offered to customers yet.",
+    summary: "The group's own operations system: one command centre for the holding company and each subsidiary, with customer records, quotes and invoices, financial records and a tamper-evident audit trail. Its AI assistants prepare drafts, and a person approves every email, payment or document before anything happens." },
+  { id: "lunatax", name: "LunaTax Intelligence", category: "Tax and compliance", status: "Used inside the Lunanele group. Not offered to customers yet.",
+    summary: "The group's tax and compliance workspace: it imports a company's trial balance, maps each account, and prepares draft VAT201 returns and provisional-tax estimates for review. Each company's records sit in a separate vault, and the person who prepares a figure cannot approve it." },
+  { id: "lcis", name: "LCIS deep-scan engine", category: "Cybersecurity", status: "In development.",
+    summary: "The engine behind Luna Cybersecurity's deep scans. With a customer's permission, it scans their own domain and sends signed results to their Luna dashboard. Website deep scans are already sold through Luna Cybersecurity, with a Lunanele analyst checking every result." },
 ];
 
 // ---------------------------------------------------------------------------------------------

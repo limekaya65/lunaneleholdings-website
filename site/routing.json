@@ -82,6 +82,21 @@
     "investors": "relations",
     "fraud": "fraud"
   },
+  "companies": {
+    "agribusiness": "agribusiness",
+    "infrastructure": "infrastructure",
+    "technology": "technology",
+    "capital": "capital"
+  },
+  "general": [
+    "partnerships",
+    "government",
+    "finance",
+    "sales",
+    "governance",
+    "relations",
+    "enquiries"
+  ],
   "fallback": "enquiries",
   "mailboxes": {
     "relations": {

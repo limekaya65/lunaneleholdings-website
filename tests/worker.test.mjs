@@ -269,3 +269,31 @@ test("an unlisted product page redirects to the product list, and /status/ to su
   assert.equal(status.status, 301);
   assert.equal(new URL(status.headers.get("Location")).pathname, "/support/");
 });
+
+test("enquiry: a chosen company routes general enquiries, never specific ones", () => {
+  assert.equal(W.routeDepartment("Business or government partnership", "home", "agribusiness").local, "agribusiness");
+  assert.equal(W.routeDepartment("Something else", "contact", "infrastructure").local, "infrastructure");
+  assert.equal(W.routeDepartment("Our products and services", "home", "technology").local, "technology");
+  assert.equal(W.routeDepartment("Careers", "home", "capital").local, "careers");
+  assert.equal(W.routeDepartment("Supplier or vendor", "procurement", "agribusiness").local, "suppliers");
+  assert.equal(W.routeDepartment("Media", "home", "technology").local, "media");
+  assert.equal(W.routeDepartment("Something else", "home", "fx-trading").local, "enquiries", "FX Trading is not offered");
+  assert.equal(W.routeDepartment("Something else", "home", "").local, "enquiries");
+});
+
+test("enquiry: sent within 3 seconds is silently dropped; slower or unmeasured is kept", async () => {
+  const { env: e, calls } = env();
+  const res = await worker.fetch(post({ ...good, elapsed: 800 }), e, ctx);
+  assert.ok(res.status < 300);
+  assert.ok(!calls.db.some((s) => /insert/i.test(s)));
+  assert.equal(W.looksAutomated({ elapsed: 12000 }), false);
+  assert.equal(W.looksAutomated({}), false);
+  assert.equal((await worker.fetch(post({ ...good, elapsed: 15000 }), env().env, ctx)).status, 200);
+});
+
+test("enquiry: more than three links is refused with a clear message", async () => {
+  const { env: e, calls } = env();
+  const res = await worker.fetch(post({ ...good, message: "see http://a.example http://b.example http://c.example www.d.example now" }), e, ctx);
+  assert.equal(res.status, 400);
+  assert.ok(!calls.db.some((s) => /insert/i.test(s)));
+});

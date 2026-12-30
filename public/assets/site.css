@@ -243,3 +243,13 @@ footer.site .legal a{color:var(--gold2)}
 @media(max-width:620px){.gs-orb{backdrop-filter:none;-webkit-backdrop-filter:none}.gs-aura{filter:blur(28px)}.gs-pane{inset:16% 14%}}
 .gs-off *,.gs-off span,.hero.gs-off .hero-light span,.hero.gs-off .hero-glass span{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){.hero-light span,.hero-glass span,.glass-stage *{animation:none!important}.gs-motif g>*{stroke-dashoffset:0}.card.link:hover{transform:none}}
+
+/* Founder's message (homepage) */
+.founder{margin:0;max-width:860px}
+.founder blockquote{margin:0;padding:28px 30px;border-left:3px solid var(--gold);background:linear-gradient(155deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 60%);border-radius:0 var(--r) var(--r) 0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.founder blockquote p{font-family:var(--serif);font-size:1.22rem;line-height:1.6;color:var(--text);margin:0 0 14px}
+.founder blockquote p:last-child{margin-bottom:0}
+.founder figcaption{display:flex;align-items:center;gap:14px;margin-top:18px}
+.founder figcaption .mark svg{width:40px;height:40px;stroke:var(--gold);fill:none;stroke-width:1.5}
+.founder figcaption b{display:block;color:var(--text)}
+.founder figcaption small{color:var(--fog)}

@@ -1,4 +1,4 @@
-import { SITE, PRODUCTS } from "./data.mjs";
+import { SITE, PRODUCTS, GROUP_SYSTEMS } from "./data.mjs";
 import { esc } from "./layout.mjs";
 import { hero, band, list, contactBlock, glassStage } from "./parts.mjs";
 
@@ -8,14 +8,17 @@ export const illo = (kind, label) => glassStage({ motif: kind, tint: "tech", alt
 
 const sorted = [...PRODUCTS];
 
+const systemCard = (p) => `<div class="card"><div class="tags"><span class="tag">${esc(p.category)}</span><span class="tag">${esc(p.status.split(".")[0])}</span></div><h3 style="margin-top:8px">${esc(p.name)}</h3><p>${esc(p.summary)}</p><p class="small muted" style="margin-top:10px">${esc(p.status)}</p></div>`;
+
 const productCard = (p) => `<div class="card link"><div class="tags"><span class="tag">${esc(p.category)}</span></div><h3 style="margin-top:8px"><a href="/products/${p.id}/">${esc(p.name)}</a></h3><p>${esc(p.summary)}</p><a class="more" href="/products/${p.id}/">Product details →</a></div>`;
 
 const catalogue = {
   path: "/products/", title: "Products", trail: [["Products", "/products/"]],
-  description: "Products from Lunanele Technology that South African organisations can use today, starting with the Luna Cybersecurity System and its free external security check.",
+  description: "Products from Lunanele Technology that South African organisations can use today, starting with the Luna Cybersecurity System and its free external security check, and the software the group builds and uses itself.",
   jsonld: [{ "@context": "https://schema.org", "@type": "ItemList", name: "Lunanele technology products", itemListElement: sorted.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE.origin}/products/${p.id}/` })) }],
   body: () => `${hero({ eyebrow: "Lunanele Technology", title: "Products.", lead: "Software that South African organisations can use today." })}
 ${band(`<div class="grid">${sorted.map(productCard).join("")}</div>`, { eyebrow: "Available now", title: "Our products", id: "live" })}
+${band(`<div class="grid">${GROUP_SYSTEMS.map(systemCard).join("")}</div><p class="small muted" style="margin-top:18px">These systems are not for sale. We describe them so partners can see what Lunanele Technology builds and uses itself. When one is ready for customers, it will be listed above with its price.</p>`, { alt: true, eyebrow: "Built for the group", title: "Software we use ourselves", id: "group-systems" })}
 ${contactBlock({ source: "products", topics: ["Product demonstration or quote", "Partnership or reseller", "Support", "Something else"], title: "Ask about a product", subject: "Product enquiry" })}`,
 };
 

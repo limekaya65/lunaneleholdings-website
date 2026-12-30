@@ -10,10 +10,12 @@
 
   document.querySelectorAll('form.enquiry').forEach(form=>{
     const status=form.querySelector('.form-status');
+    const opened=form.querySelector('input[name=opened]');if(opened)opened.value=String(Date.now());
     form.addEventListener('submit',async e=>{
       e.preventDefault();
       const d=Object.fromEntries(new FormData(form));
       d.consent=!!form.querySelector('input[name=consent]:checked');
+      if(d.opened){d.elapsed=Date.now()-Number(d.opened);}delete d.opened;
       status.className='form-status';
       if(!(d.name||'').trim()||!okEmail(d.email||'')||(d.message||'').trim().length<10){
         status.className='form-status err';status.textContent='Please add your name, a valid email address and a short message.';return;

@@ -35,12 +35,29 @@ export const CONFIDENTIAL_TOPIC = /whistle|breach|corrupt|bribe|protected disclo
 
 // Departmental routing (site/data.mjs → site/routing.json). Returns { local, dept, address }.
 const TOPIC_RULES = ROUTING.topics.map(([re, local]) => [new RegExp(re, "i"), local]);
-export function routeDepartment(topic, source) {
+export function routeDepartment(topic, source, company) {
   const hit = TOPIC_RULES.find(([re]) => re.test(topic || ""));
-  const local = hit?.[1] || ROUTING.sources[String(source || "").split(":")[0]] || ROUTING.fallback;
+  const bySource = ROUTING.sources[String(source || "").split(":")[0]];
+  const byCompany = (ROUTING.companies || {})[String(company || "")];
+  const general = ROUTING.general || [];
+  // A chosen company wins over general departments, never over specific ones (fraud, privacy, careers...).
+  let local = hit?.[1];
+  if (byCompany && (!local || general.includes(local))) local = byCompany;
+  local = local || bySource || ROUTING.fallback;
   const box = ROUTING.mailboxes[local];
   return { local, dept: box.dept, address: `${local}@${APEX}`, verified: box.verified };
 }
+
+// Spam signs that need no outside service: a form sent within 3 seconds of the page opening
+// (people take longer to type), or a message that is mostly links.
+export const MIN_FORM_MS = 3000;
+// The browser measures the time itself (elapsed, in ms), so a wrong clock on either side can't drop a real enquiry.
+export function looksAutomated(body) {
+  if (body.elapsed === undefined || body.elapsed === null || body.elapsed === "") return false;
+  const ms = Number(body.elapsed);
+  return Number.isFinite(ms) && ms >= 0 && ms < MIN_FORM_MS;
+}
+export const tooManyLinks = (message) => (String(message).match(/https?:\/\/|www\./gi) || []).length > 3;
 
 // Emails relations@ via the lunanele-email worker (service binding, never public internet).
 async function notify(env, e) {
@@ -192,6 +209,7 @@ const site = {
       }
       if (!body || typeof body !== "object") return json({ error: "Invalid request" }, 400);
       if (body.website) return json({ ok: true }); // honeypot: silently drop bots
+      if (looksAutomated(body)) return json({ ok: true }); // sent too fast to be a person: silently drop
 
       const name = clean(body.name, 120);
       const email = clean(body.email, 200);
@@ -199,12 +217,16 @@ const site = {
       const topic = clean(body.topic, 80);
       const source = clean(body.source, 60).replace(/[^a-z0-9:_-]/gi, "");
       const message = clean(body.message, 4000);
+      const company = clean(body.company, 30).replace(/[^a-z-]/g, "");
 
       if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 10) {
         return json({ error: "Please provide your name, a valid email and a message." }, 400);
       }
       if (body.consent !== true && body.consent !== "yes") {
         return json({ error: "Please confirm you have read the privacy notice so we can reply to you." }, 400);
+      }
+      if (tooManyLinks(message)) {
+        return json({ error: "Please send no more than three links in your message." }, 400);
       }
       if (CONFIDENTIAL_TOPIC.test(topic)) {
         return json({ error: "Confidential reports cannot be sent through this form. Please follow the instructions at lunaneleholdings.com/report/." }, 400);
@@ -218,8 +240,8 @@ const site = {
         return json({ error: "Too many enquiries. Please try again later or WhatsApp us." }, 429);
       }
 
-      const route = routeDepartment(topic, source);
-      const storedTopic = `${source ? `${topic} [${source}]` : topic} → ${route.local}`.slice(0, 160);
+      const route = routeDepartment(topic, source, company);
+      const storedTopic = `${source ? `${topic} [${source}]` : topic}${company && ROUTING.companies?.[company] ? ` {${company}}` : ""} → ${route.local}`.slice(0, 160);
       try {
         const res = await env.DB.prepare(
           "INSERT INTO enquiries (name, email, organisation, topic, message, country, user_agent) VALUES (?, ?, ?, ?, ?, ?, ?)"
