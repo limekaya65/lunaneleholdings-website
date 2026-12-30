@@ -1,38 +1,47 @@
 import { SITE, SUBSIDIARIES, PRODUCTS, ANNOUNCEMENTS, PRIMARY_EMAIL, SOCIAL } from "./data.mjs";
-import { wordmark, esc, icon } from "./layout.mjs";
-import { hero, band, cards, list, note, contactBlock, emailLine, statusTag, fmtDate } from "./parts.mjs";
+import { wordmark, esc, icon, orgLd } from "./layout.mjs";
+import { hero, band, cards, list, note, contactBlock, emailLine, statusTag, fmtDate, glassStage } from "./parts.mjs";
+
+// Founder's message on the homepage. DRAFT words written for Wesley's approval (30 Dec 2026);
+// only facts already on this site. Do not publish changes to it without his approval.
+const FOUNDER_MESSAGE = [
+  "I started Lunanele in Rustenburg in 2025 to build South African companies that last: in food, in the infrastructure that stores and moves it, in the technology that protects it, and in the careful management of our own capital.",
+  "We are a young group. Lunanele Technology already offers Luna Cybersecurity, including a free security check, and our other companies are building their first partnerships and projects. We will only tell you what is true about our companies, and each one will grow as fast as its people, controls and capital allow.",
+  "If you are a partner, a supplier, a customer or someone who wants to build with us, I would be glad to hear from you.",
+];
 
 const GENERAL_TOPICS = ["Business or government partnership", "Our products and services", "Supplier or vendor", "Careers", "Media", "Something else"];
 
-const orgLd = {
-  "@context": "https://schema.org", "@type": "Organization", "@id": SITE.origin + "/#organization",
-  name: "Lunanele Holdings", legalName: SITE.legalName, url: SITE.origin + "/",
-  logo: { "@type": "ImageObject", url: SITE.origin + "/logo.jpg", width: 256, height: 256 }, image: SITE.origin + "/logo.jpg",
-  description: "Diversified South African holding company with five subsidiaries in agribusiness, infrastructure, technology, capital and financial-markets research.",
-  foundingDate: SITE.founded, identifier: { "@type": "PropertyValue", propertyID: "CIPC registration number", value: SITE.cipc },
-  email: PRIMARY_EMAIL, telephone: SITE.phoneE164,
-  address: { "@type": "PostalAddress", streetAddress: SITE.addressParts.street, addressLocality: SITE.addressParts.city, addressRegion: SITE.addressParts.region, postalCode: SITE.addressParts.postcode, addressCountry: "ZA" },
-  areaServed: { "@type": "Country", name: "South Africa" },
-  founder: { "@type": "Person", name: SITE.founder.name },
-  contactPoint: [{ "@type": "ContactPoint", contactType: "corporate relations", email: PRIMARY_EMAIL, telephone: SITE.phoneE164, areaServed: "ZA", availableLanguage: ["English"] }],
-  sameAs: SOCIAL.map((x) => x.url),
-  subOrganization: SUBSIDIARIES.filter((s) => s.publicFacing).map((s) => ({ "@type": "Organization", name: s.name, url: SITE.origin + s.path, description: s.summary })),
-};
 const siteLd = { "@context": "https://schema.org", "@type": "WebSite", "@id": SITE.origin + "/#website", name: "Lunanele Holdings", alternateName: SITE.legalName, url: SITE.origin + "/", publisher: { "@id": SITE.origin + "/#organization" }, inLanguage: "en-ZA" };
 
 const subsidiaryCards = () => cards(SUBSIDIARIES.map((s) => ({ top: wordmark(s), text: esc(s.summary), href: s.path, more: `Visit ${s.short}` })));
 
 export default [
   {
-    path: "/", fullTitle: "Lunanele Holdings | Diversified South African Holding Company",
+    path: "/", fullTitle: "Lunanele Holdings | South African holding company",
     title: "Lunanele Holdings",
     description: "Lunanele Holdings (Pty) Ltd is a diversified South African holding company. It owns and governs five subsidiaries in agribusiness, infrastructure, technology, capital and financial-markets research.",
-    jsonld: [orgLd, siteLd],
+    ogDescription: "Five South African companies in agribusiness, infrastructure, technology and capital, governed from Rustenburg. Start with Luna Cybersecurity's free security check.",
+    jsonld: [siteLd],
     body: () => `${hero({ home: true, eyebrow: "Diversified South African holding company", title: 'Building <span style="white-space:nowrap">long-term</span> value across five companies.',
       lead: "Lunanele Holdings owns and governs South African companies in agribusiness, infrastructure, technology and capital. The holding company sets direction, governance and capital discipline; each subsidiary runs its own sector.",
       ctas: [["Explore the group →", "/subsidiaries/"], ["Contact the group", "/contact/", true]],
       facts: [[`CIPC Reg. ${SITE.cipc}`, "Incorporated 2025"], ["5 subsidiaries", "Owned by the holding company"], ["Rustenburg", "North West, South Africa"]] })}
 ${band(subsidiaryCards(), { id: "group", eyebrow: "The group", title: "Five companies. One long-term plan.", lead: "Each company has a clear mandate and its own customers and partners." })}
+${band(`<div class="grid two" style="align-items:center">
+  <div>${glassStage({ motif: "shield", tint: "tech", alt: "Moving frosted-glass panel with a gold shield outline on drifting cyan and violet light" })}</div>
+  <div>
+    <p class="lead" style="margin-top:0">Luna Cybersecurity, from Lunanele Technology, shows your organisation the way an attacker sees it from the outside: whether your email can be forged in your name, whether your website is missing basic protections, and what to fix first.</p>
+    ${list(["Free for one domain, with a plain-language report", "Reads only public DNS and website information for the domain you enter", "Paid plans cover more domains and add deeper checks, from R499 a month"])}
+    <div class="ctas"><a class="btn" href="/security">Run the free check →</a><a class="btn ghost" href="/products/luna-cybersecurity/">See plans and prices</a></div>
+  </div>
+</div>`, { id: "security-check", eyebrow: "Free security check", title: "Is your organisation easy to impersonate?" })}
+${band(`<figure class="founder">
+  <blockquote>
+    <p>${FOUNDER_MESSAGE.map(esc).join("</p><p>")}</p>
+  </blockquote>
+  <figcaption><span class="mark">${icon("holdings")}</span><span><b>${esc(SITE.founder.name)}</b><small>Founder and Executive Chairperson, Lunanele Holdings</small></span></figcaption>
+</figure>`, { alt: true, id: "founder", eyebrow: "A message from our founder", title: "Why we are building Lunanele." })}
 ${band(`<div class="grid">${[
   ["About the group", "Who we are, how the group is organised and the principles we hold ourselves to.", "/about/"],
   ["Governance and compliance", "How the group is governed, the laws it follows and its public documents.", "/governance/"],
