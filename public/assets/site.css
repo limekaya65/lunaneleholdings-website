@@ -253,3 +253,12 @@ footer.site .legal a{color:var(--gold2)}
 .founder figcaption .mark svg{width:40px;height:40px;stroke:var(--gold);fill:none;stroke-width:1.5}
 .founder figcaption b{display:block;color:var(--text)}
 .founder figcaption small{color:var(--fog)}
+
+/* What we're working on (homepage) */
+.progress{list-style:none;margin:0;padding:0;max-width:860px;border-left:1px solid var(--line2)}
+.progress li{position:relative;padding:0 0 22px 26px}
+.progress li::before{content:"";position:absolute;left:-6px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--ink2);border:2px solid var(--gold)}
+.progress li.now::before{background:var(--gold);box-shadow:0 0 0 6px rgba(212,184,120,.18)}
+.progress time{display:block;color:var(--gold2);font-size:.85rem;font-weight:600;margin-bottom:4px}
+.progress p{margin:0;color:var(--text)}
+@media(prefers-reduced-motion:no-preference){.progress li.now::before{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(212,184,120,0)}}}

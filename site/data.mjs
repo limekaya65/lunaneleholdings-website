@@ -285,6 +285,19 @@ export const DOCUMENTS = [
   { name: "Fraud and Impersonation Notice", cls: "Public", version: "1.0", status: "Published on website", published: "2026-12-10", review: "2027-06-10", dept: "Executive office", href: "/fraud-awareness/" },
 ];
 
+// "What we're working on" (homepage). Dated, checked progress only: each line comes from this
+// website's own change history or announcements. No forecasts, customers, figures or outside
+// parties unless the founder approves them. Newest first. Drafted 30 Dec 2026 for his approval.
+export const PROGRESS = [
+  { date: "2026-12", now: true, text: "Lunanele Agribusiness and Lunanele Infrastructure are building their first partnerships and projects." },
+  { date: "2026-12-30", text: "This website gained a new design, large link previews and enquiries that go straight to the right company." },
+  { date: "2026-12-30", text: "Our official Facebook, LinkedIn, TikTok and Instagram profiles were listed here, so visitors can tell them apart from look-alikes.", href: "/fraud-awareness/" },
+  { date: "2026-12-24", text: "Lunanele Technology published Luna Cybersecurity's plans and prices, from a free plan for one domain upwards.", href: "/products/luna-cybersecurity/" },
+  { date: "2026-12-10", text: "The group's institutional website opened, with governance, compliance, privacy, procurement, careers and reporting pages.", href: "/governance/" },
+  { date: "2026-11-27", text: "Agribusiness, Infrastructure and Capital each got their own page describing what they do.", href: "/subsidiaries/" },
+  { date: "2026-11-26", text: "Luna Cybersecurity's free external security check launched, with customer accounts to follow each domain.", href: "/security" },
+];
+
 export const ANNOUNCEMENTS = [
   { date: "2026-12-10", type: "Corporate announcement", title: "Lunanele Holdings opens its institutional website", body: "lunaneleholdings.com now brings the holding company and its five subsidiaries together in one place, with governance, compliance, privacy, procurement, careers and reporting information and a single verified contact channel.", href: "/announcements/#website" },
   { date: "2026-11-27", type: "Subsidiary update", title: "Agribusiness, Infrastructure and Capital pages published", body: "Each subsidiary now has its own page describing what it does, who it works with and how to start a conversation.", href: "/subsidiaries/" },

@@ -1,4 +1,4 @@
-import { SITE, SUBSIDIARIES, PRODUCTS, ANNOUNCEMENTS, PRIMARY_EMAIL, SOCIAL } from "./data.mjs";
+import { SITE, SUBSIDIARIES, PRODUCTS, ANNOUNCEMENTS, PROGRESS, PRIMARY_EMAIL, SOCIAL } from "./data.mjs";
 import { wordmark, esc, icon, orgLd } from "./layout.mjs";
 import { hero, band, cards, list, note, contactBlock, emailLine, statusTag, fmtDate, glassStage } from "./parts.mjs";
 
@@ -9,6 +9,8 @@ const FOUNDER_MESSAGE = [
   "We are a young group. Lunanele Technology already offers Luna Cybersecurity, including a free security check, and our other companies are building their first partnerships and projects. We will only tell you what is true about our companies, and each one will grow as fast as its people, controls and capital allow.",
   "If you are a partner, a supplier, a customer or someone who wants to build with us, I would be glad to hear from you.",
 ];
+
+const monthYear = (ym) => new Date(ym + "-01T00:00:00Z").toLocaleDateString("en-ZA", { month: "long", year: "numeric", timeZone: "UTC" });
 
 const GENERAL_TOPICS = ["Business or government partnership", "Our products and services", "Supplier or vendor", "Careers", "Media", "Something else"];
 
@@ -50,7 +52,7 @@ ${band(`<div class="grid">${[
   ["Careers and traineeships", "How we recruit, our candidate privacy notice and future opportunities.", "/careers/"],
   ["Report a concern", "Fraud, impersonation, security issues, privacy complaints and whistleblowing.", "/report/"],
 ].map(([t, p, h]) => `<div class="card link"><h3><a href="${h}">${t}</a></h3><p>${p}</p><a class="more" href="${h}">Open →</a></div>`).join("")}</div>`, { alt: true, eyebrow: "Institutional information", title: "Everything in one place." })}
-${band(`<div class="grid">${ANNOUNCEMENTS.map((a) => `<div class="card"><p class="eyebrow" style="margin-bottom:6px">${esc(a.type)} · ${fmtDate(a.date)}</p><h3><a href="${a.href}">${esc(a.title)}</a></h3><p>${esc(a.body)}</p></div>`).join("")}</div><p style="margin-top:22px"><a class="prose-link" href="/announcements/">All announcements →</a></p>`, { eyebrow: "Latest", title: "Announcements" })}
+${band(`<ol class="progress">${PROGRESS.map((p) => `<li${p.now ? ' class="now"' : ""}><time datetime="${p.date}">${p.now ? "Now · " + esc(monthYear(p.date)) : fmtDate(p.date)}</time><p>${esc(p.text)}${p.href ? ` <a class="prose-link" href="${p.href}">More →</a>` : ""}</p></li>`).join("")}</ol><p style="margin-top:22px"><a class="prose-link" href="/announcements/">All announcements →</a></p>`, { id: "progress", eyebrow: "What we're working on", title: "Progress, dated and checked.", lead: "A short record of what the group has actually done. We add a line only when it has happened." })}
 ${band(`<div class="steps">
   <div><h3>Send an enquiry</h3><p>Use the form below, WhatsApp or email. It takes about two minutes.</p></div>
   <div><h3>We reply within five business days</h3><p>A member of our team replies and puts you in touch with the right company.</p></div>
