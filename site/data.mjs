@@ -291,7 +291,7 @@ export const DOCUMENTS = [
 export const PROGRESS = [
   { date: "2026-12", now: true, text: "Lunanele Agribusiness and Lunanele Infrastructure are building their first partnerships and projects." },
   { date: "2026-12-30", text: "This website gained a new design, large link previews and enquiries that go straight to the right company." },
-  { date: "2026-12-30", text: "Our official Facebook, LinkedIn, TikTok and Instagram profiles were listed here, so visitors can tell them apart from look-alikes.", href: "/fraud-awareness/" },
+  { date: "2026-12-30", text: "Our official Facebook, LinkedIn and TikTok profiles were listed here, so visitors can tell them apart from look-alikes.", href: "/fraud-awareness/" },
   { date: "2026-12-24", text: "Lunanele Technology published Luna Cybersecurity's plans and prices, from a free plan for one domain upwards.", href: "/products/luna-cybersecurity/" },
   { date: "2026-12-10", text: "The group's institutional website opened, with governance, compliance, privacy, procurement, careers and reporting pages.", href: "/governance/" },
   { date: "2026-11-27", text: "Agribusiness, Infrastructure and Capital each got their own page describing what they do.", href: "/subsidiaries/" },
