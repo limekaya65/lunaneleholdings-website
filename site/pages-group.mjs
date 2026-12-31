@@ -34,7 +34,7 @@ ${band(`<div class="grid two" style="align-items:center">
   <div>${glassStage({ motif: "shield", tint: "tech", alt: "Moving frosted-glass panel with a gold shield outline on drifting cyan and violet light" })}</div>
   <div>
     <p class="lead" style="margin-top:0">Luna Cybersecurity, from Lunanele Technology, shows your organisation the way an attacker sees it from the outside: whether your email can be forged in your name, whether your website is missing basic protections, and what to fix first.</p>
-    ${list(["Free for one domain, with a plain-language report", "Reads only public DNS and website information for the domain you enter", "Paid plans cover more domains and add deeper checks, from R499 a month"])}
+    ${list(["Free for one domain, with a plain-language report", "Reads only public DNS and website information for the domain you enter", "To protect other people's domains, it checks a domain only after its owner adds one short DNS record, which the check shows you", "Paid plans cover more domains and add deeper checks, from R499 a month"])}
     <div class="ctas"><a class="btn" href="/security">Run the free check →</a><a class="btn ghost" href="/products/luna-cybersecurity/">See plans and prices</a></div>
   </div>
 </div>`, { id: "security-check", eyebrow: "Free security check", title: "Is your organisation easy to impersonate?" })}
