@@ -30,14 +30,14 @@ export const orgLd = {
 export const NAV = [
   { title: "The Group", links: [["About Lunanele Holdings", "/about/"], ["Founder and leadership", "/leadership/"], ["Group structure", "/group-structure/"], ["Corporate strategy", "/strategy/"], ["Investor and institutional relations", "/investors/"], ["Strategic partnerships", "/partnerships/"], ["Stakeholder relations", "/stakeholders/"]] },
   { title: "Subsidiaries", links: [["All subsidiaries", "/subsidiaries/"], ...SUBSIDIARIES.map((s) => [s.name, s.path])] },
-  { title: "Products and services", links: [["Products", "/products/"], ["Free security check", "/security"], ["Customer support", "/support/"], ["Procurement and suppliers", "/procurement/"]] },
+  { title: "Working with us", links: [["Procurement and suppliers", "/procurement/"], ["Strategic partnerships", "/partnerships/"], ["Careers", "/careers/"]] },
   { title: "Governance", links: [["Corporate governance", "/governance/"], ["Regulatory compliance", "/compliance/"], ["Documents and publications", "/documents/"], ["Privacy centre", "/privacy-centre/"], ["POPIA information", "/popia/"], ["PAIA information", "/paia/"], ["Website terms of use", "/website-terms/"]] },
   { title: "News and media", links: [["Communications centre", "/communications/"], ["Media centre", "/media/"], ["Corporate announcements", "/announcements/"]] },
   { title: "Careers", links: [["Careers portal", "/careers/"], ["Internships and traineeships", "/careers/traineeships/"]] },
   { title: "Contact and reporting", links: [["Contact directory", "/contact/"], ["Report a concern", "/report/"], ["Whistleblowing", "/report/whistleblowing/"], ["Data breach reporting", "/report/data-breach/"], ["Security and abuse", "/report/security/"], ["Fraud and impersonation", "/fraud-awareness/"]] },
 ];
 
-const PRIMARY = [["Group", "/about/"], ["Subsidiaries", "/subsidiaries/"], ["Products", "/products/"], ["Governance", "/governance/"], ["Media", "/media/"], ["Careers", "/careers/"]];
+const PRIMARY = [["Group", "/about/"], ["Subsidiaries", "/subsidiaries/"], ["Governance", "/governance/"], ["Media", "/media/"], ["Careers", "/careers/"]];
 
 export const icon = (key, label = "") =>
   `<svg viewBox="0 0 24 24" aria-hidden="true"${label ? ` aria-label="${esc(label)}"` : ""} stroke-linecap="round" stroke-linejoin="round">${ICONS[key] || ICONS.holdings}</svg>`;
@@ -135,7 +135,7 @@ ${body}
         <p><a href="mailto:${PRIMARY_EMAIL}" style="color:var(--gold2)">${PRIMARY_EMAIL}</a><br><a href="${SITE.whatsapp}" target="_blank" rel="noopener" style="color:var(--gold2)">WhatsApp ${SITE.phone}</a></p>
         <p class="social">Follow us: ${SOCIAL.map((x) => `<a href="${x.url}" target="_blank" rel="noopener" aria-label="Lunanele Holdings on ${x.network}" style="color:var(--gold2)">${x.network}</a>`).join(" · ")}</p>
       </div>
-      ${[NAV[0], NAV[1], NAV[3], { title: "Contact and media", links: [...NAV[6].links.slice(0, 2), ["Media centre", "/media/"], ["Careers", "/careers/"], ["Procurement", "/procurement/"], ["Customer support", "/support/"]] }].map((g) => `<div><h4>${esc(g.title)}</h4><ul>${g.links.map(([t, h]) => `<li><a href="${h}">${esc(t)}</a></li>`).join("")}</ul></div>`).join("")}
+      ${[NAV[0], NAV[1], NAV[3], { title: "Contact and media", links: [...NAV[6].links.slice(0, 2), ["Media centre", "/media/"], ["Careers", "/careers/"], ["Procurement", "/procurement/"]] }].map((g) => `<div><h4>${esc(g.title)}</h4><ul>${g.links.map(([t, h]) => `<li><a href="${h}">${esc(t)}</a></li>`).join("")}</ul></div>`).join("")}
     </div>
     <div class="legal">
       <span>© 2026 ${esc(SITE.legalName)} · CIPC Reg. ${SITE.cipc} · Republic of South Africa</span>
