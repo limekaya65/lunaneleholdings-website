@@ -21,9 +21,9 @@ export const SITE = {
 };
 
 // Official social media profiles. Facebook, LinkedIn and TikTok are the pages connected to the
-// group's Buffer account (channel links read 30 Dec 2026). Instagram @lunaneleholdingspty is the
-// group's only official Instagram account. The look-alike @lunaneleholdings Instagram is NOT ours:
-// never link it.
+// group's Buffer account (channel links read 30 Dec 2026). Instagram: Wesley confirmed on 31 Dec 2026
+// that both @lunaneleholdingspty and @lunaneleholdings are his. The site links @lunaneleholdingspty
+// only; link @lunaneleholdings only if he asks for it.
 export const SOCIAL = [
   { network: "Facebook", label: "Lunanele Holdings Pty Ltd", url: "https://www.facebook.com/780877048449505" },
   { network: "LinkedIn", label: "Lunanele Holdings (Pty) Ltd", url: "https://www.linkedin.com/company/145307943" },
@@ -291,7 +291,7 @@ export const DOCUMENTS = [
 export const PROGRESS = [
   { date: "2026-12", now: true, text: "Lunanele Agribusiness and Lunanele Infrastructure are building their first partnerships and projects." },
   { date: "2026-12-30", text: "This website gained a new design, large link previews and enquiries that go straight to the right company." },
-  { date: "2026-12-30", text: "Our official Facebook, LinkedIn and TikTok profiles were listed here, so visitors can tell them apart from look-alikes.", href: "/fraud-awareness/" },
+  { date: "2026-12-30", text: "Our official Facebook, LinkedIn, TikTok and Instagram profiles were listed here, so visitors can tell them apart from look-alikes.", href: "/fraud-awareness/" },
   { date: "2026-12-24", text: "Lunanele Technology published Luna Cybersecurity's plans and prices, from a free plan for one domain upwards.", href: "/products/luna-cybersecurity/" },
   { date: "2026-12-10", text: "The group's institutional website opened, with governance, compliance, privacy, procurement, careers and reporting pages.", href: "/governance/" },
   { date: "2026-11-27", text: "Agribusiness, Infrastructure and Capital each got their own page describing what they do.", href: "/subsidiaries/" },
