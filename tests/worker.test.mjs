@@ -113,17 +113,22 @@ test("old addresses redirect", async () => {
   assert.equal(new URL(res.headers.get("Location")).pathname, "/capital/");
 });
 
-test("gateway paths still go to the gateway service", async () => {
+test("gateway page visits go to the Technology site; posts still go to the gateway service", async () => {
   const { env: e } = env();
-  const res = await worker.fetch(new Request("https://lunaneleholdings.com/security"), e, ctx);
-  assert.equal(await res.text(), "gateway");
+  const res = await worker.fetch(new Request("https://lunaneleholdings.com/security?d=example.co.za"), e, ctx);
+  assert.equal(res.status, 302);
+  assert.equal(res.headers.get("Location"), "https://tech.lunaneleholdings.com/security?d=example.co.za");
+  const app = await worker.fetch(new Request("https://lunaneleholdings.com/app/login"), e, ctx);
+  assert.equal(app.headers.get("Location"), "https://tech.lunaneleholdings.com/app/login");
+  const post = await worker.fetch(new Request("https://lunaneleholdings.com/security/deep-scan", { method: "POST", body: "{}" }), e, ctx);
+  assert.equal(await post.text(), "gateway");
 });
 
-test("/products API is admin-only and sends visitors to the catalogue", async () => {
+test("/products API is admin-only and sends visitors to the Technology site's products", async () => {
   const { env: e } = env();
   const res = await worker.fetch(new Request("https://lunaneleholdings.com/products"), e, ctx);
   assert.equal(res.status, 301);
-  assert.equal(new URL(res.headers.get("Location")).pathname, "/products/");
+  assert.equal(res.headers.get("Location"), "https://tech.lunaneleholdings.com/products");
 });
 
 test("enquiry: wrong content type, missing consent and confidential topics are refused", async () => {
@@ -257,17 +262,15 @@ test("the Worker's security headers match public/_headers", () => {
 });
 
 
-test("an unlisted product page redirects to the product list, and /status/ to support", async () => {
-  const assets = { fetch: async (req) => { const p = new URL(req.url).pathname; if (p === "/404.html") return new Response("<h1>404</h1>", { status: 200 }); if (p === "/products/luna-cybersecurity/") return new Response("ok", { status: 200 }); return new Response("missing", { status: 404 }); } };
+test("old product and support pages move to the Technology site; /status/ goes to Technology", async () => {
+  const assets = { fetch: async (req) => { const p = new URL(req.url).pathname; if (p === "/404.html") return new Response("<h1>404</h1>", { status: 200 }); return new Response("missing", { status: 404 }); } };
   const e = { ASSETS: assets };
-  const gone = await worker.fetch(new Request("https://lunaneleholdings.com/products/old-product/"), e, ctx);
-  assert.equal(gone.status, 301);
-  assert.equal(new URL(gone.headers.get("Location")).pathname, "/products/");
-  const live = await worker.fetch(new Request("https://lunaneleholdings.com/products/luna-cybersecurity/"), e, ctx);
-  assert.equal(live.status, 200);
-  const status = await worker.fetch(new Request("https://lunaneleholdings.com/status/"), e, ctx);
-  assert.equal(status.status, 301);
-  assert.equal(new URL(status.headers.get("Location")).pathname, "/support/");
+  const loc = async (path) => { const r = await worker.fetch(new Request("https://lunaneleholdings.com" + path), e, ctx); assert.equal(r.status, 301, path); return r.headers.get("Location"); };
+  assert.equal(await loc("/products/"), "https://tech.lunaneleholdings.com/products");
+  assert.equal(await loc("/products/luna-cybersecurity/"), "https://tech.lunaneleholdings.com/products/luna-cybersecurity");
+  assert.equal(await loc("/products/old-product/"), "https://tech.lunaneleholdings.com/products");
+  assert.equal(await loc("/support/"), "https://tech.lunaneleholdings.com/contact");
+  assert.equal(new URL(await loc("/status/")).pathname, "/technology/");
 });
 
 test("enquiry: a chosen company routes general enquiries, never specific ones", () => {

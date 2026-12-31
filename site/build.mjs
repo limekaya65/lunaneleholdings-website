@@ -8,13 +8,12 @@ import { page } from "./layout.mjs";
 import { SITE, SUBDOMAINS, EMAILS, TOPIC_ROUTES, SOURCE_ROUTES, DEFAULT_ROUTE, COMPANY_ROUTES, GENERAL_ROUTES } from "./data.mjs";
 import group from "./pages-group.mjs";
 import subs from "./pages-subs.mjs";
-import products from "./pages-products.mjs";
 import gov from "./pages-gov.mjs";
 import misc from "./pages-misc.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "public");
 const CHECK = process.argv.includes("--check");
-export const PAGES = [...group, ...subs, ...products, ...gov, ...misc];
+export const PAGES = [...group, ...subs, ...gov, ...misc];
 
 const outputs = new Map();
 const emit = (rel, content) => outputs.set(rel, content);
@@ -30,11 +29,10 @@ for (const p of PAGES) {
 
 // Sitemap: indexable pages only (noindex pages and the 404 page are left out).
 const urls = PAGES.filter((p) => !p.noindex && p.sitemap !== false).map((p) => p.path);
-urls.push("/security");
 emit("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE.origin}${u}</loc><lastmod>${SITE.updated}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 
 // Robots: keep restricted and internal systems out of search indexes.
-emit("robots.txt", `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /app/\nDisallow: /products/*?\n\nSitemap: ${SITE.origin}/sitemap.xml\n`);
+emit("robots.txt", `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /app/\n\nSitemap: ${SITE.origin}/sitemap.xml\n`);
 
 // RFC 9116 security.txt
 emit(".well-known/security.txt", `Contact: mailto:security@lunaneleholdings.com\nExpires: 2027-12-10T00:00:00.000Z\nPreferred-Languages: en\nCanonical: ${SITE.origin}/.well-known/security.txt\nPolicy: ${SITE.origin}/report/security/\n`);

@@ -1,4 +1,4 @@
-import { SITE, SUBSIDIARIES, PRODUCTS, ANNOUNCEMENTS, PROGRESS, PRIMARY_EMAIL, SOCIAL } from "./data.mjs";
+import { SITE, SUBSIDIARIES, ANNOUNCEMENTS, PROGRESS, PRIMARY_EMAIL, SOCIAL } from "./data.mjs";
 import { wordmark, esc, icon, orgLd } from "./layout.mjs";
 import { hero, band, cards, list, note, contactBlock, emailLine, statusTag, fmtDate, glassStage } from "./parts.mjs";
 
@@ -23,21 +23,13 @@ export default [
     path: "/", fullTitle: "Lunanele Holdings | South African holding company",
     title: "Lunanele Holdings",
     description: "Lunanele Holdings (Pty) Ltd is a diversified South African holding company. It owns and governs five subsidiaries in agribusiness, infrastructure, technology, capital and financial-markets research.",
-    ogDescription: "Five South African companies in agribusiness, infrastructure, technology and capital, governed from Rustenburg. Start with Luna Cybersecurity's free security check.",
+    ogDescription: "Five South African companies in agribusiness, infrastructure, technology and capital, owned and governed from Rustenburg.",
     jsonld: [siteLd],
     body: () => `${hero({ home: true, eyebrow: "Diversified South African holding company", title: 'Building <span style="white-space:nowrap">long-term</span> value across five companies.',
       lead: "Lunanele Holdings owns and governs South African companies in agribusiness, infrastructure, technology and capital. The holding company sets direction, governance and capital discipline; each subsidiary runs its own sector.",
       ctas: [["Explore the group →", "/subsidiaries/"], ["Contact the group", "/contact/", true]],
       facts: [[`CIPC Reg. ${SITE.cipc}`, "Incorporated 2025"], ["5 subsidiaries", "Owned by the holding company"], ["Rustenburg", "North West, South Africa"]] })}
 ${band(subsidiaryCards(), { id: "group", eyebrow: "The group", title: "Five companies. One long-term plan.", lead: "Each company has a clear mandate and its own customers and partners." })}
-${band(`<div class="grid two" style="align-items:center">
-  <div>${glassStage({ motif: "shield", tint: "tech", alt: "Moving frosted-glass panel with a gold shield outline on drifting cyan and violet light" })}</div>
-  <div>
-    <p class="lead" style="margin-top:0">Luna Cybersecurity, from Lunanele Technology, shows your organisation the way an attacker sees it from the outside: whether your email can be forged in your name, whether your website is missing basic protections, and what to fix first.</p>
-    ${list(["Free for one domain, with a plain-language report", "Reads only public DNS and website information for the domain you enter", "To protect other people's domains, it checks a domain only after its owner adds one short DNS record, which the check shows you", "Paid plans cover more domains and add deeper checks, from R499 a month"])}
-    <div class="ctas"><a class="btn" href="/security">Run the free check →</a><a class="btn ghost" href="/products/luna-cybersecurity/">See plans and prices</a></div>
-  </div>
-</div>`, { id: "security-check", eyebrow: "Free security check", title: "Is your organisation easy to impersonate?" })}
 ${band(`<figure class="founder">
   <blockquote>
     <p>${FOUNDER_MESSAGE.map(esc).join("</p><p>")}</p>
@@ -47,7 +39,7 @@ ${band(`<figure class="founder">
 ${band(`<div class="grid">${[
   ["About the group", "Who we are, how the group is organised and the principles we hold ourselves to.", "/about/"],
   ["Governance and compliance", "How the group is governed, the laws it follows and its public documents.", "/governance/"],
-  ["Technology products", "Luna Cybersecurity and the other products of Lunanele Technology.", "/products/"],
+  ["Our subsidiaries", "What each of the five companies does, and how to reach it.", "/subsidiaries/"],
   ["Procurement and suppliers", "How to register interest as a supplier or contractor, and how we buy.", "/procurement/"],
   ["Careers and traineeships", "How we recruit, our candidate privacy notice and future opportunities.", "/careers/"],
   ["Report a concern", "Fraud, impersonation, security issues, privacy complaints and whistleblowing.", "/report/"],

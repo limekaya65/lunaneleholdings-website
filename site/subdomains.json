@@ -60,15 +60,15 @@
     "restricted": false
   },
   "support": {
-    "path": "/support/",
+    "path": "/technology/",
     "restricted": false
   },
   "products": {
-    "path": "/products/",
+    "path": "/technology/",
     "restricted": false
   },
   "status": {
-    "path": "/support/",
+    "path": "/technology/",
     "restricted": false
   },
   "agriculture": {

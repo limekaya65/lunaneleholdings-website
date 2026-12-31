@@ -3,6 +3,5 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 Disallow: /app/
-Disallow: /products/*?
 
 Sitemap: https://lunaneleholdings.com/sitemap.xml

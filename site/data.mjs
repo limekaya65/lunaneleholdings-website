@@ -14,6 +14,7 @@ export const SITE = {
   phone: "+27 63 419 5979",
   phoneE164: "+27634195979",
   whatsapp: "https://wa.me/27634195979",
+  tech: "https://tech.lunaneleholdings.com", // Lunanele Technology's own site: its products, prices, free check and customer sign-in
   ga4: "", // Google Analytics switched off 24 Dec 2026: no Google services for group business.
   updated: "2026-12-11",
   shareImage: "/assets/share/lunanele-holdings.png", // 1200 x 630 link-preview card (made from logo.jpg)
@@ -67,10 +68,10 @@ export const EMAILS = [
   { local: "tenders", dept: "Tender management", purpose: "Tender management", page: "/procurement/", verified: true },
   { local: "finance", dept: "Finance", purpose: "Finance", page: "/investors/", verified: true },
   { local: "accounts", dept: "Accounting", purpose: "Accounts payable and receivable", page: "/investors/", verified: true },
-  { local: "billing", dept: "Customer billing", purpose: "Customer billing", page: "/support/", verified: true },
+  { local: "billing", dept: "Customer billing", purpose: "Customer billing", page: "/contact/", verified: true },
   { local: "treasury", dept: "Treasury", purpose: "Treasury", page: "/capital/", verified: true },
-  { local: "sales", dept: "Sales", purpose: "Sales, demonstrations and quotes", page: "/products/", verified: true },
-  { local: "support", dept: "Customer support", purpose: "Customer support", page: "/support/", verified: true },
+  { local: "sales", dept: "Sales", purpose: "Sales, demonstrations and quotes", page: "/technology/", verified: true },
+  { local: "support", dept: "Customer support", purpose: "Customer support", page: "/technology/", verified: true },
   { local: "complaints", dept: "Complaints", purpose: "Complaints", page: "/stakeholders/", verified: true },
   { local: "partnerships", dept: "Strategic partnerships", purpose: "Strategic partnerships", page: "/partnerships/", verified: true },
   { local: "media", dept: "Media relations", purpose: "Media and press centre", page: "/media/", verified: true },
@@ -79,7 +80,7 @@ export const EMAILS = [
   { local: "projects", dept: "Project development", purpose: "Project development", page: "/infrastructure/", verified: true },
   { local: "research", dept: "Research", purpose: "Research", page: "/technology/", verified: true },
   { local: "innovation", dept: "Innovation", purpose: "Innovation", page: "/technology/", verified: true },
-  { local: "developers", dept: "Developer relations", purpose: "Developer relations", page: "/products/", verified: true },
+  { local: "developers", dept: "Developer relations", purpose: "Developer relations", page: "/technology/", verified: true },
   { local: "agribusiness", dept: "Agribusiness", purpose: "Lunanele Agribusiness", page: "/agriculture/", verified: true },
   { local: "infrastructure", dept: "Infrastructure", purpose: "Lunanele Infrastructure", page: "/infrastructure/", verified: true },
   { local: "technology", dept: "Technology", purpose: "Lunanele Technology", page: "/technology/", verified: true },
@@ -201,57 +202,13 @@ export const ICONS = {
   holdings: '<path d="M3 20h18"/><path d="M5 20l7-14 7 14"/><path d="M9 14h6"/>',
 };
 
-// ---------------------------------------------------------------------------------------------
-// Technology product catalogue: finished products that customers can use today, and nothing else.
-// Products still in development, early access, internal tools and planned work are not listed on
-// the public website. Add a product here only once it is finished and publicly available.
-// ---------------------------------------------------------------------------------------------
 export const STATUS = {
   live: { label: "Available now", cls: "live", text: "Available to customers today." },
 };
 
-// Luna Cybersecurity plans and prices, copied from lunanele-products-db (plans table, status "live",
-// billed by Lunanele Technology) on 24 Dec 2026. Keep in step with the plans table: the Luna app bills
-// from there, and this page must never show a different price. Prices in rand.
-export const LUNA_PLANS = [
-  { name: "Free", price: "R0", per: "forever", domains: "1 domain", text: "The daily external security check for one domain, with an alert on your dashboard when something gets worse.", cta: ["Start free", "/app/signup"] },
-  { name: "Essential", price: "R499", per: "a month", domains: "Up to 3 domains", text: "The daily check, attack-surface discovery, a compliance dashboard (POPIA, ISO 27001, NIST), dashboard alerts and a periodic report.", cta: ["Get started", "/app/signup"] },
-  { name: "Professional", price: "R1,499", per: "a month", domains: "Up to 10 domains", text: "Everything in Essential, plus vulnerability management, lookalike and phishing domains, subdomain takeover, malware reputation and breach history, alerts ranked by severity, a monthly PDF report and one free website deep scan per domain a year.", cta: ["Get started", "/app/signup"] },
-  { name: "Business", price: "R4,999", per: "a month", domains: "Up to 25 domains and assets", text: "Everything in Professional, plus a monthly management report for executives and the board, and a quarterly review call with a Lunanele analyst.", cta: ["Get started", "/app/signup"] },
-  { name: "Enterprise", price: "On quote", per: "", domains: "Unlimited domains", text: "For larger organisations: unlimited domains, custom controls and a support agreement.", cta: ["Ask for a quote", "#contact"] },
-];
-export const LUNA_ONCE_OFF = [
-  ["Website deep scan", "R2,490 per domain", "A scan of a domain you have verified for known vulnerabilities, exposed files and admin panels, and missing security settings. A Lunanele analyst checks every result before you receive the graded report and step-by-step fixes."],
-  ["Code and container scan", "R2,990 per repository or image", "Vulnerable dependencies, leaked passwords and keys, and Dockerfile or cloud configuration mistakes. A Lunanele analyst checks every result before you receive the report."],
-  ["Fix-it support", "R650 an hour", "Lunanele staff help you fix what your scans find, billed in 30-minute blocks."],
-];
-
-export const PRODUCTS = [
-  {
-    id: "luna-cybersecurity", name: "Luna Cybersecurity System", category: "Cybersecurity", status: "live",
-    summary: "See your organisation the way attackers see it from the outside, and fix what matters first.",
-    problem: "Many attacks start with things anyone can see: email that can be forged in your name, a website missing basic protections, or a forgotten subdomain.",
-    features: ["Free external check of a domain's email and website protections", "Plain-language report with prioritised fixes", "Customer dashboard for monitored domains"],
-    customers: ["Small and medium businesses", "Professional practices", "Schools, clinics and non-profits"],
-    link: "/security", linkLabel: "Run the free check",
-    privacy: "The free check reads only public DNS and website information for the domain you enter. See the Luna Cybersecurity privacy notice at /privacy.",
-    illo: "shield",
-  },
-];
-
-// Software Lunanele Technology has built that is NOT for sale yet, shown on /products/ in its own
-// clearly labelled section ("Built for the group") with no prices, sign-up or demo buttons.
-// Checked against each repository on 30 Dec 2026: LunaCore (lunanele-ai), LunaTax
-// (lunatax-intelligence), LCIS (lcis-luna, development stage). Move one to PRODUCTS only once it is
-// finished and offered to customers.
-export const GROUP_SYSTEMS = [
-  { id: "lunacore", name: "LunaCore Enterprise", category: "Operations system", status: "Used inside the Lunanele group. Not offered to customers yet.",
-    summary: "The group's own operations system: one command centre for the holding company and each subsidiary, with customer records, quotes and invoices, financial records and a tamper-evident audit trail. Its AI assistants prepare drafts, and a person approves every email, payment or document before anything happens." },
-  { id: "lunatax", name: "LunaTax Intelligence", category: "Tax and compliance", status: "Used inside the Lunanele group. Not offered to customers yet.",
-    summary: "The group's tax and compliance workspace: it imports a company's trial balance, maps each account, and prepares draft VAT201 returns and provisional-tax estimates for review. Each company's records sit in a separate vault, and the person who prepares a figure cannot approve it." },
-  { id: "lcis", name: "LCIS deep-scan engine", category: "Cybersecurity", status: "In development.",
-    summary: "The engine behind Luna Cybersecurity's deep scans. With a customer's permission, it scans their own domain and sends signed results to their Luna dashboard. Website deep scans are already sold through Luna Cybersecurity, with a Lunanele analyst checking every result." },
-];
+// Products, prices, the free security check and customer sign-in belong to Lunanele Technology's own
+// site (SITE.tech, served by the lunanele-gateway Worker), not to this holding-company website.
+// Wesley, 31 Dec 2026: "the holdings need to be pure". Do not add product catalogues, plans or prices here.
 
 // ---------------------------------------------------------------------------------------------
 // Official regulatory sources (links checked during the build — see docs/DEPLOYMENT_REPORT.md).
@@ -292,16 +249,15 @@ export const PROGRESS = [
   { date: "2026-12", now: true, text: "Lunanele Agribusiness and Lunanele Infrastructure are building their first partnerships and projects." },
   { date: "2026-12-30", text: "This website gained a new design, large link previews and enquiries that go straight to the right company." },
   { date: "2026-12-30", text: "Our official Facebook, LinkedIn, TikTok and Instagram profiles were listed here, so visitors can tell them apart from look-alikes.", href: "/fraud-awareness/" },
-  { date: "2026-12-24", text: "Lunanele Technology published Luna Cybersecurity's plans and prices, from a free plan for one domain upwards.", href: "/products/luna-cybersecurity/" },
   { date: "2026-12-10", text: "The group's institutional website opened, with governance, compliance, privacy, procurement, careers and reporting pages.", href: "/governance/" },
   { date: "2026-11-27", text: "Agribusiness, Infrastructure and Capital each got their own page describing what they do.", href: "/subsidiaries/" },
-  { date: "2026-11-26", text: "Luna Cybersecurity's free external security check launched, with customer accounts to follow each domain.", href: "/security" },
+  { date: "2026-11-26", text: "Lunanele Technology launched its first product, Luna Cybersecurity.", href: "/technology/" },
 ];
 
 export const ANNOUNCEMENTS = [
   { date: "2026-12-10", type: "Corporate announcement", title: "Lunanele Holdings opens its institutional website", body: "lunaneleholdings.com now brings the holding company and its five subsidiaries together in one place, with governance, compliance, privacy, procurement, careers and reporting information and a single verified contact channel.", href: "/announcements/#website" },
   { date: "2026-11-27", type: "Subsidiary update", title: "Agribusiness, Infrastructure and Capital pages published", body: "Each subsidiary now has its own page describing what it does, who it works with and how to start a conversation.", href: "/subsidiaries/" },
-  { date: "2026-11-26", type: "Product announcement", title: "Free external security check from Luna Cybersecurity", body: "Organisations can check how their email and website protections look from the outside, free of charge, at lunaneleholdings.com/security.", href: "/products/luna-cybersecurity/" },
+  { date: "2026-11-26", type: "Product announcement", title: "Free external security check from Luna Cybersecurity", body: "Lunanele Technology launched Luna Cybersecurity, starting with a free external check of an organisation's email and website protections. Lunanele Technology's products are on its own site, tech.lunaneleholdings.com.", href: "/technology/" },
 ];
 
 // Subdomain plan. `live` reflects what resolved on 10 Dec 2026.
@@ -311,8 +267,8 @@ export const SUBDOMAINS = [
   ["communications", "/communications/", "Corporate communications"], ["media", "/media/", "News and media"], ["partnerships", "/partnerships/", "Partnerships"],
   ["stakeholders", "/stakeholders/", "Stakeholder engagement"], ["careers", "/careers/", "Recruitment"], ["governance", "/governance/", "Corporate governance"],
   ["compliance", "/compliance/", "Regulatory compliance"], ["privacy", "/privacy-centre/", "Information protection"], ["report", "/report/", "Confidential reporting"],
-  ["procurement", "/procurement/", "Supplier and procurement centre"], ["support", "/support/", "Customer support"], ["products", "/products/", "Product catalogue"],
-  ["status", "/support/", "Customer support"], ["agriculture", "/agriculture/", "Lunanele Agribusiness"], ["infrastructure", "/infrastructure/", "Lunanele Infrastructure"],
+  ["procurement", "/procurement/", "Supplier and procurement centre"], ["support", "/technology/", "Lunanele Technology"], ["products", "/technology/", "Lunanele Technology"],
+  ["status", "/technology/", "Lunanele Technology"], ["agriculture", "/agriculture/", "Lunanele Agribusiness"], ["infrastructure", "/infrastructure/", "Lunanele Infrastructure"],
   ["technology", "/technology/", "Lunanele Technology"], ["capital", "/capital/", "Lunanele Capital"], ["fx", "/fx-trading/", "Lunanele FX Trading"],
   ["mail", null, "Restricted: group mail system", "restricted"], ["identity", "/admin", "Restricted: staff sign-in", "restricted"], ["audit", "/admin", "Restricted: audit records", "restricted"],
 ];

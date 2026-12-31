@@ -97,15 +97,26 @@ async function forwardToLunaCore(env, e) {
 }
 
 // Luna Cybersecurity's free check, customer accounts (/app) and linked pages live on the lunanele-gateway
-// Worker. Serving them here keeps visitors on lunaneleholdings.com, which is the
-// address on the flyer and QR code. The gateway sees the original URL, so links it
-// builds (such as emailed report links) also use lunaneleholdings.com.
+// Worker, which is Lunanele Technology's own site (tech.lunaneleholdings.com). The holding company's
+// site sells nothing (Wesley, 31 Dec 2026), so a visitor who opens one of these pages here (for example
+// from the flyer's QR code, lunaneleholdings.com/security) is sent on to the same page on the
+// Technology site. Other requests (form posts, signed deep-scan results) are still passed straight
+// through, so nothing that posts to the old address breaks.
 const GATEWAY_ORIGIN = "https://tech.lunaneleholdings.com";
 const GATEWAY_PATHS = new Set(["/security", "/quote", "/pricing", "/privacy", "/terms"]);
 
 export function isGatewayPath(pathname) {
   const p = pathname.replace(/\/+$/, "") || "/";
   return GATEWAY_PATHS.has(p) || p.startsWith("/security/") || p === "/app" || p.startsWith("/app/");
+}
+
+// Holdings product pages that moved to Lunanele Technology's site.
+export function techRedirect(pathname) {
+  if (pathname === "/products/" || pathname === "/catalogue") return GATEWAY_ORIGIN + "/products";
+  const m = pathname.match(/^\/products\/([a-z0-9-]+)\/$/);
+  if (m) return GATEWAY_ORIGIN + (m[1] === "luna-cybersecurity" ? "/products/luna-cybersecurity" : "/products");
+  if (pathname === "/support/" || pathname === "/support") return GATEWAY_ORIGIN + "/contact";
+  return null;
 }
 
 async function toGateway(request, env, url) {
@@ -119,8 +130,8 @@ export const REDIRECTS = {
   "/financial": "/capital/", "/financial/": "/capital/",
   "/fx": "/fx-trading/", "/agribusiness": "/agriculture/", "/agribusiness/": "/agriculture/",
   "/privacy-policy": "/privacy-centre/", "/whistleblowing": "/report/whistleblowing/",
-  "/terms-and-conditions": "/website-terms/", "/catalogue": "/products/",
-  "/status": "/support/", "/status/": "/support/",
+  "/terms-and-conditions": "/website-terms/",
+  "/status": "/technology/", "/status/": "/technology/",
 };
 
 // Hostname routing for institutional subdomains (site/subdomains.json). Public subdomains redirect
@@ -172,6 +183,10 @@ const site = {
     if (toll) return toll;
 
     if (isGatewayPath(url.pathname)) {
+      // Page visits go to the same page on Lunanele Technology's site (the test copy keeps its own gateway).
+      if ((request.method === "GET" || request.method === "HEAD") && !isTestCopy(env)) {
+        return new Response(null, { status: 302, headers: { Location: GATEWAY_ORIGIN + url.pathname + url.search, "Cache-Control": "no-store" } });
+      }
       try {
         return await toGateway(request, env, url);
       } catch (err) {
@@ -193,6 +208,8 @@ const site = {
     }
 
     if (REDIRECTS[url.pathname]) return Response.redirect(ORIGIN + REDIRECTS[url.pathname], 301);
+    const moved = (request.method === "GET" || request.method === "HEAD") && techRedirect(url.pathname);
+    if (moved) return Response.redirect(moved, 301);
 
     if (url.pathname === "/.well-known/security.txt") return new Response(SECURITY_TXT, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=86400" } });
 
@@ -271,7 +288,7 @@ const site = {
     // (/products runs Worker-first so this API is not shadowed by the /products/ catalogue page;
     // visitors without admin credentials are sent to the catalogue.)
     if (url.pathname === "/products" && request.method === "GET") {
-      if (!(await isAdmin(request, env))) return Response.redirect(ORIGIN + "/products/", 301);
+      if (!(await isAdmin(request, env))) return Response.redirect(GATEWAY_ORIGIN + "/products", 301);
       const { results } = await env.DB.prepare(
         "SELECT * FROM products ORDER BY updated_at DESC"
       ).all();
@@ -299,8 +316,6 @@ const site = {
     if (url.pathname.endsWith("/") && (request.method === "GET" || request.method === "HEAD") && env.ASSETS) {
       const page = await env.ASSETS.fetch(request);
       if (page.status !== 404) return page;
-      // A product page that is no longer listed: send old links to the product list.
-      if (/^\/products\/[a-z0-9-]+\/$/.test(url.pathname)) return Response.redirect(ORIGIN + "/products/", 301);
     }
 
     // Anything else that isn't a static file: a real 404 (previously the homepage was returned

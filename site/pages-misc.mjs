@@ -83,17 +83,6 @@ ${band(`<p class="lead">There are no open procurement notices at present. Notice
 ${contactBlock({ source: "procurement", topics: ["Supplier registration: agricultural", "Supplier registration: infrastructure contractor", "Supplier registration: technology", "Supplier registration: professional services", "Procurement enquiry", "Institutional procurement partnership"], title: "Register your interest as a supplier", lead: "In your message, include your company name and registration number, CSD number if you have one, category, regions served and capacity. Do not send banking details.", subject: "Supplier registration" })}`,
   },
   {
-    path: "/support/", title: "Customer Support", trail: [["Products", "/products/"], ["Customer support", "/support/"]],
-    description: "Customer support for Lunanele products and services: how to get help and how to sign in to your account.",
-    body: () => `${hero({ eyebrow: "Customer support", title: "Help with our products and services.", lead: "Existing customers can sign in to their account or contact us. We aim to reply within five business days." })}
-${band(cards([
-  { title: "Sign in to your account", text: "Luna Cybersecurity customer accounts.", href: "/app/login", more: "Sign in" },
-  { title: "Products", text: "Product details and documentation.", href: "/products/", more: "Browse products" },
-  { title: "Security concern", text: "Report a vulnerability or a suspected incident.", href: "/report/security/", more: "Report" },
-]), { eyebrow: "Self-service", title: "Start here" })}
-${contactBlock({ source: "support", topics: ["Luna Cybersecurity account", "Billing", "Something else"], title: "Contact support", lead: "Tell us the product, your account email and what happened. Never send passwords.", subject: "Customer support" })}`,
-  },
-  {
     path: "/contact/", title: "Contact Directory", trail: [["Contact", "/contact/"]],
     description: "Contact Lunanele Holdings: verified email, WhatsApp, address and the purpose of every public contact channel.",
     body: () => `${hero({ eyebrow: "General contact directory", title: "Contact the group.", lead: "Every department has its own address. Every enquiry is read by a person." })}
@@ -163,6 +152,6 @@ ${contactBlock({ source: "fraud", topics: ["Report impersonation", "Verify a mes
   {
     path: "/404.html", title: "Page not found", noindex: true, sitemap: false,
     description: "The page you were looking for on the Lunanele Holdings website could not be found.",
-    body: () => `${hero({ eyebrow: "404", title: "We could not find that page.", lead: "It may have moved. Try the menu, or start from one of these.", ctas: [["Home", "/"], ["Contact directory", "/contact/", true], ["Products", "/products/", true]] })}`,
+    body: () => `${hero({ eyebrow: "404", title: "We could not find that page.", lead: "It may have moved. Try the menu, or start from one of these.", ctas: [["Home", "/"], ["Contact directory", "/contact/", true], ["Subsidiaries", "/subsidiaries/", true]] })}`,
   },
 ];
