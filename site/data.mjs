@@ -151,8 +151,8 @@ export const PRIMARY_EMAIL = email("relations");
 // Group structure (lunanele-holdings-db.entities). Subsidiary registration numbers are recorded
 // as "N/A" and status "to_confirm": the site says so and never invents a number.
 // Logos: original artwork supplied 11 Dec 2026 for Agribusiness, Infrastructure, Capital and
-// FX Trading. `logo` is the emblem (small sizes), `logoFull` the full lockup (512 × 512).
-// Lunanele Technology's `logo` stays null until its original file is added under /brand/subsidiaries/.
+// FX Trading, and on 1 Jan 2027 for Lunanele Technology. `logo` is the emblem (small sizes),
+// `logoFull` the full lockup (512 × 512).
 // ---------------------------------------------------------------------------------------------
 export const SUBSIDIARIES = [
   {
@@ -171,7 +171,7 @@ export const SUBSIDIARIES = [
   },
   {
     id: "technology", path: "/technology/", name: "Lunanele Technology", short: "Technology", cipc: "2026/179103/07",
-    sector: "Software and cybersecurity", logo: null, logoBrief: "Shield, crescent and arrow with the slogan “Guardians of Wealth”",
+    sector: "Software and cybersecurity", logo: "/brand/subsidiaries/technology-mark.jpg", logoFull: "/brand/subsidiaries/technology.jpg", share: "/assets/share/technology.png", logoBrief: "Shield, crescent and arrow with the slogan “Guardians of Wealth”",
     glass: { motif: "shield", tint: "tech", alt: "Moving frosted-glass panel with a gold shield outline on drifting cyan and violet light" },
     summary: "The group's software and cybersecurity company, building products for South African organisations.",
     stage: "Trading: early commercial release", publicFacing: true,

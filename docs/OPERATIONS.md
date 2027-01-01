@@ -17,22 +17,19 @@
 
 ## Subsidiary logos
 
-Original logos for four subsidiaries were added on 11 December 2026, in `public/brand/subsidiaries/`:
+Original logos for four subsidiaries were added on 11 December 2026, and Lunanele Technology's on 1 January 2027, in `public/brand/subsidiaries/`:
 
 | Company | Emblem (header, cards) | Full logo (media kit, link previews) |
 |---|---|---|
 | Lunanele Agribusiness | `agribusiness-mark.jpg` | `agribusiness.jpg` |
 | Lunanele Infrastructure | `infrastructure-mark.jpg` | `infrastructure.jpg` |
+| Lunanele Technology | `technology-mark.jpg` | `technology.jpg` |
 | Lunanele Capital | `capital-mark.jpg` | `capital.jpg` |
 | Lunanele FX Trading | `fx-trading-mark.jpg` | `fx-trading.jpg` |
 
 On each subsidiary's own page the header and footer show that company's logo and name instead of the Lunanele Holdings logo, and link previews (`og:image`) use its full logo. All other pages keep the Holdings logo.
 
-**Still missing: Lunanele Technology** (shield, crescent, arrow, "Guardians of Wealth"). Until it is supplied, /technology/ keeps the Holdings header and a neutral pictogram. To add it:
-
-1. Put `technology.jpg` (full logo, 512 × 512) and `technology-mark.jpg` (emblem only, 192 × 192) in `public/brand/subsidiaries/`.
-2. In `site/data.mjs`, set `logo: "/brand/subsidiaries/technology-mark.jpg", logoFull: "/brand/subsidiaries/technology.jpg"` on the technology entry.
-3. Run `node site/build.mjs`, commit and push.
+Lunanele Technology's artwork reads "Innovation Technology Pty Ltd" under the wordmark; the site keeps the name Lunanele Technology as registered. The emblem is the shield alone, cropped from the supplied image.
 
 ## Institutional subdomains
 
